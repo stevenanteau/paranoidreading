@@ -79,7 +79,7 @@ var KEY = 'paranoid_index_read_v1', done = new Set(), okLS = true;
 try { var raw = localStorage.getItem(KEY); if (raw) done = new Set(JSON.parse(raw)); } catch (_) { okLS = false; }
 function save() { if (okLS) try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); } catch (_) { okLS = false; } }
 var SECT = J.sections, SK = Object.keys(SECT);
-var SHORT = {'TrueAnon':'TrueAnon','Death Is Just Around the Corner':'DIJATC','Matt Christman':'Christman','Eyes Wide Open':'EWO','4th Reich Archaeology':'4th Reich','William T. Vollmann':'Vollmann','Ali Winston':'Winston','Current Academic Work':'Academic'};
+var SHORT = {'TrueAnon':'TrueAnon','Death Is Just Around the Corner':'DIJATC','Matt Christman':'Christman','Eyes Wide Open':'EWO','4th Reich Archaeology':'4th Reich','William T. Vollmann':'Vollmann','Ali Winston':'Winston','Ghost Stories for the End of the World':'GSFTEW','Current Academic Work':'Academic'};
 var E = J.entries.map(function (e) { return {e: e, rid: e.zid || (e.id.indexOf('z-') === 0 ? e.id.slice(2) : e.id), tp: (e.tp || []).concat(e.wk || []), tg: e.tg || []}; });
 var TCNT = {}, GCNT = {};
 E.forEach(function (x) { x.tp.forEach(function (t) { TCNT[t] = (TCNT[t] || 0) + 1; }); x.tg.forEach(function (t) { GCNT[t] = (GCNT[t] || 0) + 1; }); });

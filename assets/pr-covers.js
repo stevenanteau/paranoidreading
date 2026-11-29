@@ -1,7 +1,7 @@
 /* Covers and grid view for the section pages. Loads /data/covers.json ({id: "file.jpg"}); entries with no cover get a typographic placeholder. */
 (function () {
   var MAP = {}, E = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  var SHORT = {'TrueAnon':'TrueAnon','Death Is Just Around the Corner':'DIJATC','Matt Christman':'Christman','Eyes Wide Open':'EWO','4th Reich Archaeology':'4th Reich','William T. Vollmann':'Vollmann','Ali Winston':'Winston','Current Academic Work':'Academic'};
+  var SHORT = {'TrueAnon':'TrueAnon','Death Is Just Around the Corner':'DIJATC','Matt Christman':'Christman','Eyes Wide Open':'EWO','4th Reich Archaeology':'4th Reich','William T. Vollmann':'Vollmann','Ali Winston':'Winston','Ghost Stories for the End of the World':'GSFTEW','Current Academic Work':'Academic'};
   function badges(e) {
     var pl = e.pl || []; if (!pl.length) return '';
     var shown = pl.slice(0, 2).map(function (p) { return '<span title="' + E(p.n) + '">' + E(SHORT[p.n] || p.n) + '</span>'; }).join('');
