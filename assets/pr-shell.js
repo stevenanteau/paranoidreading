@@ -24,6 +24,16 @@
       ['Pre-Made Curriculums', '/curriculums/', '^/curriculums'],
       ['Gladio Dossier', '/dossiers/gladio/', '^/dossiers'],
       ['Current Academic Work', '/current/', '^/current']]],
+    ['Podcasts & Authors', [
+      ['4th Reich Archaeology', '/#list=4th%20Reich%20Archaeology', '^$never'],
+      ['Ali Winston', '/#list=Ali%20Winston', '^$never'],
+      ['Death Is Just Around the Corner', '/#list=Death%20Is%20Just%20Around%20the%20Corner', '^$never'],
+      ['Eyes Wide Open', '/#list=Eyes%20Wide%20Open', '^$never'],
+      ['Ghost Stories for the End of the World', '/#list=Ghost%20Stories%20for%20the%20End%20of%20the%20World', '^$never'],
+      ['Matt Christman', '/#list=Matt%20Christman', '^$never'],
+      ['Plastic Pills', '/#list=Plastic%20Pills', '^$never'],
+      ['TrueAnon', '/#list=TrueAnon', '^$never'],
+      ['William T. Vollmann', '/#list=William%20T.%20Vollmann', '^$never']]],
     ['Tools', [
       ['Build a Curriculum', '/library/', '^/library'],
       ['Random Pick', '/random/', '^/random'],

@@ -236,6 +236,12 @@ function getPLD() {
       lp.scrollIntoView({behavior: 'smooth', block: 'start'});
     });
   });
+  function fromHash() {
+    var m = /^#list=(.+)$/.exec(location.hash); if (!m) return;
+    var n = decodeURIComponent(m[1]), btn = document.querySelector('.x-lbtn[data-list="' + n.replace(/"/g, '') + '"]');
+    if (btn) btn.click();
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
   document.getElementById('lpx').addEventListener('click', function () { lp.hidden = true; });
   document.getElementById('lpq').addEventListener('input', draw);
 })();
