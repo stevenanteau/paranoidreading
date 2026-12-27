@@ -1,11 +1,11 @@
 {
- "name": "2027 Reading Calendar",
+ "name": "Paranoid Fiction, 2027",
  "short_name": "Reading 2027",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f4f1ea",
- "theme_color": "#111111",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",
