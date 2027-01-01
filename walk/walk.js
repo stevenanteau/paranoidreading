@@ -16,6 +16,9 @@ import { SEMINAR, night } from './seminar.js';
 import { extras, restricted } from './extras.js';
 import { SIZE as HUGE, VAULT } from './vault.js';
 import { SIZE as STUDIO, AUTOPSY } from './autopsy.js';
+import { SIZE as RAILS, YARD } from './yard.js';
+import { SIZE as GARDEN, LAWN } from './lawn.js';
+const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN }, SHOWN = { autopsy: AUTOPSY, boxcar: YARD, backyard: LAWN };      // rooms with a size and a set of their own
 import { ROOMS, LOOKS, makeRooms, loadLettering } from './rooms.js';
 
 const $ = id => document.getElementById(id);
@@ -62,7 +65,7 @@ const slots = [], slotOf = new Array(B.length), places = [], FLOORS = [];
 const count = s => s.topics.reduce((a, t) => a + t[1], 0), [FIC, NON, SCR] = DB.sections;
 
 function makeFloor(no) {
-const huge = DENS[no - TOP - 1]?.kind === 'gladio', studio = DENS[no - TOP - 1]?.kind === 'secret', { WX, CEIL, NAVE, ROWGAP } = huge ? HUGE : studio ? STUDIO : { WX: 9.8, CEIL: 4.5, NAVE: 1.7, ROWGAP: 3.4 };   // one room is a warehouse
+const huge = DENS[no - TOP - 1]?.kind === 'gladio', studio = SIZED[DENS[no - TOP - 1]?.look], { WX, CEIL, NAVE, ROWGAP } = huge ? HUGE : studio || { WX: 9.8, CEIL: 4.5, NAVE: 1.7, ROWGAP: 3.4 };   // one room is a warehouse
 const den = DENS[no - TOP - 1], ground = no === 0, up = !den && no < TOP, down = !den && no > 0;
 /* the library packs books tight; the year floors show fewer, larger ones */
 const rowZ = i => -2.2 - i * ROWGAP - (ground && i > 1 ? HALL : 0), big = ground || den?.n > 100, cols = den ? den.topics.reduce((a, t) => a + Math.ceil(t[1] / 3), 0) : 0;
@@ -85,7 +88,7 @@ function plan(sec, start) {                        // pour topics into runs of R
 const YEAR = ground ? null : den || DB.floors[no - 1], book = k => den ? den.items[k] : k;
 /* a room fills its far wall first, then double sided rows in front of it */
 const all = ground ? [] : plan(YEAR, den ? 0 : YEAR.start), R1 = ground ? plan(FIC, 0) : den ? all.slice(huge ? 0 : 2).filter((_, k) => k % 2 === 0) : [], R2 = ground ? plan(NON, count(FIC)) : den ? all.slice(huge ? 0 : 2).filter((_, k) => k % 2) : [], R3 = ground ? plan(SCR, count(FIC) + count(NON)) : huge ? [] : den ? all.slice(0, 2).filter(p => p.length) : all;
-const ROWS = Math.ceil(Math.max(R1.length, R2.length) / 2), NORTH = studio ? STUDIO.NORTH : ROWS ? rowZ(ROWS - 1) - 4.4 : -2.6, END = ground ? SCR : YEAR, endStyle = ground ? 'film' : 'red';
+const ROWS = Math.ceil(Math.max(R1.length, R2.length) / 2), NORTH = studio ? studio.NORTH : ROWS ? rowZ(ROWS - 1) - 4.4 : -2.6, END = ground ? SCR : YEAR, endStyle = ground ? 'film' : 'red';
 
 const hall = ground ? hallPlan((rowZ(1) + rowZ(2)) / 2, WX) : null;
 const boxes = [], annex = [], signs = [], solid = [], blocks = hall ? marxBlocks(hall) : [], mySlots = [], doors = [], order = [], art = [];
@@ -178,7 +181,7 @@ if (ground) for (const [x, w, text, style] of [[-3.9, 3.4, 'Fiction', 'red'], [3
 if (hall) for (const [x, w, text, style] of [[-5.3, 3.6, 'Reading pit', 'red'], [5.9, 3.6, 'Evidence', 'white']]) { for (const f of [0, Math.PI]) signs.push({ w, h: .62, x, y: 3.5, z: hall.S + .3 + (f ? -.035 : .035), ry: f, style, text, big: 1 }); box(x, 3.5, hall.S + .3, w + .06, .68, .06, '#0a0a0a'); for (const k of [-1, 1]) box(x + k * w * .42, 4.15, hall.S + .3, .02, .7, .02, '#444444'); }
 /* monthly picks on plinths */
 (ground ? DB.picks.map(([kind, when, i]) => [kind + ' of the Month', when, i]) : YEAR.best.map((i, n) => huge ? ['On display', den.show[n], i] : den?.kind === 'picks' ? ['Top marks', `${B[i].sc} out of 5`, i] : den ? ['Start here', B[i].pl.length > 1 ? `On ${B[i].pl.length} of the lists` : 'From this list', i] : B[i].sc == null ? ['Just finished', 'No score yet', i] : ['Top marks', `${B[i].sc} out of 5`, i])).forEach(([head, when, i], n) => {
-  const x = huge ? 3.5 + n * 1.35 : (n ? 1 : -1) * (studio ? 2.6 : 3.6), z = studio ? -5.4 : 1.2; box(x, .5, z, .85, 1, .6, '#e4e4e4'); box(x, 1.01, z, .89, .03, .64, '#d7263d');
+  const x = huge ? 3.5 + n * 1.35 : (n ? 1 : -1) * (studio ? (studio.plinth || [2.6])[0] : 3.6), z = studio ? (studio.plinth || [0, -5.4])[1] : 1.2; box(x, .5, z, .85, 1, .6, '#e4e4e4'); box(x, 1.01, z, .89, .03, .64, '#d7263d');
   put(i, x, 1.03, z + .02, 0, ground ? 2.3 : huge ? 2.1 : 1.6, true); solid.push([x - .43, z - .3, x + .43, z + .3]);
   signs.push({ w: .8, h: .6, x, y: .55, z: z + .315, ry: 0, style: 'plinth', text: head, sub: when });
 });
@@ -208,7 +211,7 @@ if (ground) arrange({ SOUTH, box, signs, solid, art });
 if (!den && !ground) art.push(...({ bayou: BAYOU, alley: ALLEY })[lookFor(YEAR.label)] || []);
 if (den?.kind === 'picks') art.push(...CAFE);
 if (den?.kind === 'gallery') art.push(...STORE);
-if (studio) art.push(...AUTOPSY);
+if (studio) art.push(...SHOWN[den.look]);
 if (huge) { art.push(...VAULT(NORTH)); SEMINAR.ids.forEach((id, k) => { const i = B.findIndex(b => b.id === id); if (i >= 0) put(i, 14.86, .875, 2.42 + k * .79, -Math.PI / 2, 1.5, true); }); }
 return { no, up, down, den, WX, CEIL, NAVE, ROWGAP, art, doors, order, title: ground ? 'the library' : den ? den.label : YEAR.label, ROWS, NORTH, midZ, deepZ, boxes, annex, signs, solid, blocks, pins, slots: mySlots, west: !!R3[2], meshes: [], rowZ, hall, show: hall ? [DESK, ...hall.exhibits, ...marxSpots(hall), ...clubSpots(hall), ...art] : [] };
 }
@@ -483,7 +486,10 @@ const cites = b => { const c = PRCite({ ...b, src: b.from }); return `<section c
 function exhibit(v) { shut(); const el = $('film'), on = v.ids ? v.ids.map(id => B.findIndex(b => b.id === id)).filter(i => i >= 0).map(i => [B[i], i]) : B.slice(0, CATN).map((b, i) => [b, i]).filter(([b]) => v.q.test([b.t, b.s, ...b.tg].join(' '))).slice(0, 4);
   el.innerHTML = `<button class="btn x">Close</button><h2>${esc(v.t)}</h2><p class="mut">${esc(v.d)}</p><p>${esc(v.note)}</p>${v.link ? `<div class="acts"><a class="btn red wide" target="_blank" rel="noopener" href="${v.link[1]}">${esc(v.link[0])}</a></div>` : ''}${on.length ? `<p class="by" style="margin:20px 0 4px">${v.ids ? 'The reading' : 'On the shelves'}</p><ul class="pile">${on.map(([b, i]) => `<li><button class="go" data-i="${i}">${esc(b.t)}<small>${esc(by(b))}</small></button></li>`).join('')}</ul>` : ''}`;
   el.querySelector('.x').onclick = () => { shut(); canvas.focus(); relock(); }; for (const b of el.querySelectorAll('.go')) b.onclick = () => { canvas.focus(); visit(+b.dataset.i, true); }; el.hidden = false; el.scrollTop = 0; unlock(); el.querySelector('.x').focus({ preventScroll: true }); Sound.cue('page'); }
-function video(v) { if (v.note) { exhibit(v); return; } shut(); const el = $('film'), u = 'https://www.youtube.com/watch?v=' + v.id; el.innerHTML = `<button class="btn x">Close</button><h2>${esc(v.t)}</h2><p class="mut">${esc([v.len, v.d ? new Date(v.d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''].filter(Boolean).join(', '))}</p><div class="acts"><a class="btn red wide" target="_blank" rel="noopener" href="${u}">Watch on YouTube</a><a class="btn wide" target="_blank" rel="noopener" href="https://www.youtube.com/@ParanoidReading?sub_confirmation=1">Subscribe to Paranoid Reading</a></div>`; el.querySelector('.x').onclick = () => { shut(); canvas.focus(); relock(); }; el.hidden = false; unlock(); el.querySelector('a').focus({ preventScroll: true }); Sound.cue('page'); }
+/* things that do something when clicked get a few tools */
+const DO = { esc, tell: shout, Sound, visit: i => { shut(); canvas.focus(); if (i >= 0) visit(i, true); }, find: id => B.findIndex(b => b.id === id), any: () => F.order[Math.random() * F.order.length | 0].i, panel: (h, f) => X.panel(h, f), close() { shut(); canvas.focus(); relock(); }, seen: () => ({ pile: pile.length, texts: TEXTS.filter(x => read.includes(x.t)).length, all: TEXTS.length, club: !!keep('club'), solved: !!keep('solved') }) };
+addEventListener('pr-train', () => { if (F.den?.look === 'boxcar') Sound.cue('train'); });
+function video(v) { if (v.act) { v.act(DO); return; } if (v.note) { exhibit(v); return; } shut(); const el = $('film'), u = 'https://www.youtube.com/watch?v=' + v.id; el.innerHTML = `<button class="btn x">Close</button><h2>${esc(v.t)}</h2><p class="mut">${esc([v.len, v.d ? new Date(v.d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''].filter(Boolean).join(', '))}</p><div class="acts"><a class="btn red wide" target="_blank" rel="noopener" href="${u}">Watch on YouTube</a><a class="btn wide" target="_blank" rel="noopener" href="https://www.youtube.com/@ParanoidReading?sub_confirmation=1">Subscribe to Paranoid Reading</a></div>`; el.querySelector('.x').onclick = () => { shut(); canvas.focus(); relock(); }; el.hidden = false; unlock(); el.querySelector('a').focus({ preventScroll: true }); Sound.cue('page'); }
 /* something on show: what it is, and what to read about it */
 /* the librarian: three questions, then a title */
 const offered = new Set();
@@ -554,7 +560,8 @@ function reach(x, y) { const a = aim(x, y); if (a?.slot || a && a.d < 1) return 
 let hot = null;
 function hover(s) { if (s === hot) return; hot = s; for (const m of atlases) m.material.uniforms.hot.value = s ? s.id : -1; canvas.classList.toggle('book', !!s); say(); }
 function tell(t) { near = t; say(); clearTimeout(note); note = setTimeout(() => { near = ''; say(); }, 7000); }
-function say() { const b = hot && B[hot.i]; $('say').textContent = b ? `${b.t}, ${by(b)}` : gate ? gate === 'key' ? 'A key' : gate.v ? gate.v.t : gate.head ? gate.head : gate.to ? FLOORS[gate.to].den.kind === 'secret' ? X.solved ? 'Enter the Restricted Section' : 'Restricted. Nobody gets in.' : FLOORS[gate.to].den.locked ? hasKey ? 'Unlock the door' : 'No such department. It is locked.' : /room|gallery|picks|video|キャフェー/i.test(FLOORS[gate.to].title) ? `Enter ${FLOORS[gate.to].title}` : `Enter the ${FLOORS[gate.to].title} room` : 'Back to the library' : near; }
+let loud = '', hushAt = 0; function shout(t) { loud = t; say(); clearTimeout(hushAt); hushAt = setTimeout(() => { loud = ''; say(); }, 3600); }      // an answer to a click, shown over the name of the thing
+function say() { if (loud) { $('say').textContent = loud; return; } const b = hot && B[hot.i]; $('say').textContent = b ? `${b.t}, ${by(b)}` : gate ? gate === 'key' ? 'A key' : gate.v ? gate.v.t : gate.head ? gate.head : gate.to ? FLOORS[gate.to].den.kind === 'secret' ? X.solved ? 'Enter the Restricted Section' : 'Restricted. Nobody gets in.' : FLOORS[gate.to].den.locked ? hasKey ? 'Unlock the door' : 'No such department. It is locked.' : /room|gallery|picks|video|キャフェー/i.test(FLOORS[gate.to].title) ? `Enter ${FLOORS[gate.to].title}` : `Enter the ${FLOORS[gate.to].title} room` : 'Back to the library' : near; }
 let gate = null, note = 0, near = '', drag = null, last = null, lastAim = 0;
 /* browsers refuse to capture a pointer that is already locked to the page, which is fine: every event comes here anyway */
 const grab = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) {} };
@@ -655,7 +662,7 @@ let prev = performance.now(), bob = 0;
 function frame(now) {
   const dt = Math.min(.2, (now - prev) / 1000); prev = now; for (let i = 0, n = Math.ceil(dt / .03); i < n; i++) step(dt / n);
   const v = path ? 3 : Math.hypot(vel.f, vel.s); const stride = Math.floor(bob / 3.1); bob += v * dt * 2.1; if (open && v > .6 && Math.floor(bob / 3.1) !== stride) Sound.step(); { const g = keyGroup.getObjectByName('glint'); g.scale.setScalar(.5 + .2 * Math.sin(now * .004)); }
-  X.tick(now, open); pace(now, dt); cam.position.set(me.x, (X.sat ? (X.sat.floor ? .95 : 1.2) + (X.sat.y ?? rise()) : 1.62 + rise()) + (still ? 0 : Math.sin(bob * 2) * .008 * Math.min(1, v)), me.z); cam.rotation.set(me.pitch, me.yaw + (open || still ? 0 : Math.sin(now / 5200) * .09), F.den?.look === 'boxcar' && !still ? Math.sin(now * .0021) * .006 + Math.sin(now * .011) * .0015 : 0); cam.updateMatrixWorld();
+  X.tick(now, open); pace(now, dt); cam.position.set(me.x, (X.sat ? (X.sat.floor ? .95 : 1.2) + (X.sat.y ?? rise()) : 1.62 + rise()) + (still ? 0 : Math.sin(bob * 2) * .008 * Math.min(1, v)), me.z); cam.rotation.set(me.pitch, me.yaw + (open || still ? 0 : Math.sin(now / 5200) * .09), F.den?.look === 'boxcar' && me.x < -10.3 && Math.abs(me.z + 23.1) < 2.2 && !still ? Math.sin(now * .0021) * .006 + Math.sin(now * .011) * .0015 : 0); cam.updateMatrixWorld();
   moveHand(dt); if (open) person(now, dt, v);
   F.rooms.tick(now, cam.position, still);
   if (now - lastAim > 80 && open) { lastAim = now; if (mode === 'lock') last = [innerWidth / 2, innerHeight / 2]; if (!drag?.far && !held && !path && last) { const a = reach(...last); hover(a?.slot && a.d < 7 ? a.slot : null); if (!hot) { const key = onKey(), d = key ? 'key' : artAt(...last, a?.d) || doorAt(...last, a?.d); canvas.classList.toggle('book', !!d); if (d !== gate) { gate = d; say(); } } else gate = null; } drawMap(); }

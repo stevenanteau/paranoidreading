@@ -52,6 +52,7 @@ export function extras(W) {
   let draw = () => {};
   const tune = b => { if (b.dataset.off) { trouble = ''; stop(); draw(); return true; } if (b.dataset.st) { const [i, j] = b.dataset.st.split(','), [n, , u] = STATIONS[i][1][j]; if (playing === n) { trouble = ''; stop(); } else play(n, u); draw(); return true; } return false; };
   const knob = el => { const v = el.querySelector('#vol'); if (v) v.oninput = () => { vol = +v.value; keep('vol', vol); if (audio) audio.volume = vol; }; };
+  X.panel = panel;
   X.radio = () => { draw = () => { const y = $('film').scrollTop, el = panel(`<h2>The radio</h2><p>It picks up three kinds of station down here. The room goes quiet while it plays, and it keeps playing when you walk away.</p>${radioHTML()}`, tune); el.scrollTop = y; knob(el); }; draw(); Sound.cue('page'); };
   /* the set itself, on the rim of the reading pit */
   const lam = (c, o) => new T.MeshLambertMaterial({ color: c, ...o }), unit = new T.BoxGeometry(1, 1, 1), set = new T.Group(), part = (g, geo, m, p, s) => { const q = new T.Mesh(geo, m); q.position.set(...p); q.scale.set(...s); g.add(q); return q; }, lit = new T.MeshBasicMaterial({ color: '#6b4a22' });
