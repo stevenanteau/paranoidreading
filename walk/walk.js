@@ -39,7 +39,9 @@ const FOG = new T.Color('#050505'), NEAR = 9, FAR = 34;
 const scene = new T.Scene(); scene.background = FOG; scene.fog = new T.Fog(FOG, NEAR, FAR);
 const cam = new T.PerspectiveCamera(62, 1, .05, 60); cam.rotation.order = 'YXZ'; scene.add(cam);
 
-const DB = await (await fetch('library.json')).json();
+/* version marks from stamp.py, so a refresh never mixes old files with new ones */
+const ver = u => globalThis.VER?.[u] ? `${u}?v=${globalThis.VER[u]}` : u; T.DefaultLoadingManager.setURLModifier(ver);
+const DB = await (await fetch(ver('library.json'))).json();
 await Promise.all(['900 40px "Inter Tight"', '600 40px "Inter Tight"'].map(f => document.fonts.load(f))).catch(() => {});
 const B = DB.books, [CW, CH, SIZE, ACOL, AROW] = DB.cell, PER = ACOL * AROW;
 let n0 = 0;
