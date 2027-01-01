@@ -114,7 +114,7 @@ def cover(e, i, band='ACADEMIC PAPER'):
         if len(L) * s * 1.2 <= tall and max(d.textlength(l, font=f) for l in L) <= W - 80: break
     y = top
     for l in L[:int(tall / (s * 1.2)) or 1]: d.text((40, y), l, font=f, fill=ink); y += s * 1.2
-    who = ' '.join(x for x in ((e.get('by') or '').strip(), str(e.get('y') or '')) if x); who = (e.get('by') or '') + (f", {e['y']}" if e.get('by') and e.get('y') else str(e.get('y') or ''))
+    who = ' '.join(x for x in ((e.get('by') or '').strip(), str(e.get('y') or '')) if x); who = ' '.join(x for x in ((e.get('by') or '').strip(), f"({e.get('y') or 'n.d.'})") if x)
     f = face(who, BOOK, 27); L = wrap(d, who, f, W - 80); L = L[:1] + ([L[1] + ('...' if len(L) > 2 else '')] if len(L) > 1 else [])
     d.rectangle((40, 922, W - 40, 925), fill=ink); y = 936
     for l in L: d.text((40, y), l, font=f, fill=ink); y += 36

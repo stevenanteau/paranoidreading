@@ -50,7 +50,7 @@ canvas.px{image-rendering:pixelated}
 .panel h2{font-size:32px;line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;overflow-wrap:anywhere}
 .panel .x{position:absolute;top:14px;right:14px}
 .panel p{margin:0 0 14px}.by{font-size:18px;font-weight:600}.mut{color:var(--mid);font-size:15px}.acad b{display:inline-block;background:#142a54;color:#fff;padding:3px 9px;margin-right:6px}
-.talk{font-size:20px;line-height:1.35;font-weight:600}.btn[disabled]{opacity:.35;cursor:default}#film .rv h2{font-size:28px}#film .rv{margin-top:14px;padding-top:16px}
+.panel h4{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;font-size:16px}.panel h4 .btn{height:36px}.ref{font-size:15px;overflow-wrap:anywhere;user-select:text}.talk{font-size:20px;line-height:1.35;font-weight:600}.btn[disabled]{opacity:.35;cursor:default}#film .rv h2{font-size:28px}#film .rv{margin-top:14px;padding-top:16px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}.tags li{border:1px solid var(--line);padding:3px 9px;font-size:14px}
 .tags.on li{border-color:var(--red)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 14px}.acts .wide{grid-column:1/-1}
@@ -104,17 +104,17 @@ canvas.px{image-rendering:pixelated}
 <aside class="panel" id="menu" hidden aria-label="Menu">
   <button class="btn x">Close</button><h2>Menu</h2>
   <h3>Go to</h3><select id="floor" aria-label="Go to a floor or room"></select><div class="acts" style="margin-top:8px"><button class="btn wide" id="bDir">Directory of every shelf</button><button class="btn red wide" id="bAsk">Ask the librarian for a book</button><button class="btn wide" id="bWeek">The Marxist shelf</button></div>
-  <h3>Stay a while</h3><div class="acts"><button class="btn" id="bSit">Sit and read</button><button class="btn" id="bRadio">Radio</button><button class="btn wide" id="bCase">The case of file 314A</button><button class="btn wide" id="bLink">Copy a link to this spot</button></div>
+  <h3>Stay a while</h3><div class="acts"><button class="btn" id="bSit">Sit and read</button><button class="btn" id="bRadio">Radio</button><button class="btn red wide" id="bBoard">My string board</button><button class="btn wide" id="bCase">The case of file 314A</button><button class="btn wide" id="bLink">Copy a link to this spot</button></div>
   <h3>Light up a list</h3><select id="list" aria-label="Light up a reading list"><option value="">All the shelves</option></select>
   <div id="look"><h3>Library style</h3><select id="room" aria-label="Library style"></select></div>
   <h3>Who you are</h3><div class="who"></div>
   <h3>Switches</h3><div class="acts"><button class="btn" data-t="sound">Sound</button><button class="btn" data-t="mouse">Mouse look</button><button class="btn" data-t="map">Map</button><button class="btn" data-t="hands">Show my hands</button></div>
-  <h3>Keys</h3><dl><dt>W A S D</dt><dd>Walk. Hold Shift to hurry</dd><dt>Q E</dt><dd>Turn</dd><dt>F R</dt><dd>Turn a book over, start or stop its spin</dd><dt>V M N</dt><dd>Mouse look, sound, map</dd><dt>C H</dt><dd>Change character, show or hide hands</dd><dt>X B J</dt><dd>Sit down or get up, radio, the case</dd><dt>G</dt><dd>Back to the library</dd><dt>/</dt><dd>Find a title</dd><dt>Esc</dt><dd>Show the buttons. So does moving the mouse to the top or bottom edge</dd></dl>
+  <h3>Keys</h3><dl><dt>W A S D</dt><dd>Walk. Hold Shift to hurry</dd><dt>Q E</dt><dd>Turn</dd><dt>F R</dt><dd>Turn a book over, start or stop its spin</dd><dt>V M N</dt><dd>Mouse look, sound, map</dd><dt>C H</dt><dd>Change character, show or hide hands</dd><dt>T</dt><dd>My string board</dd><dt>X B J</dt><dd>Sit down or get up, radio, the case</dd><dt>G</dt><dd>Back to the library</dd><dt>/</dt><dd>Find a title</dd><dt>Esc</dt><dd>Show the buttons. So does moving the mouse to the top or bottom edge</dd></dl>
 </aside>
 <div id="dusk"></div><div id="fade"></div>
 <div id="in">
   <h1>Walk the Paranoid Library</h1>
-  <p id="how">Every novel, book and film on file, face out. Walk with W A S D, drag to look around, and click a cover to take it off the shelf. The things on show can be clicked too. Two doors are locked, and a file is missing.</p>
+  <p id="how">Every novel, book and film on file, face out. Walk with W A S D, drag to look around, and click a cover to take it off the shelf. The things on show can be clicked too. Two doors are locked, and a file is missing. Pin what you find to a string board and send it to somebody.</p>
   <p class="lab">Who goes in?</p><div class="who"></div>
   <p class="lab">Library style</p><div class="row" id="rooms" role="group" aria-label="Library style"></div>
   <div class="row"><button class="btn red" id="go" disabled>Walk in</button><button class="btn" id="goSound" disabled>Walk in with sound</button><a class="btn" id="flat" href="https://paranoidreading.com/novels/">Browse as a list</a><span id="load">Unlocking the doors</span></div>

@@ -43,6 +43,7 @@ a{color:var(--red)}
 .x-entry:hover{border-color:var(--gray)}
 .x-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gray)}
 .x-top .x-k{color:var(--red)}
+.x-cite p{overflow-wrap:anywhere}.x-cite button{background:none;border:1px solid var(--line);color:var(--ink);font:600 12px/1 inherit;padding:6px 10px;margin-left:6px;cursor:pointer}.x-cite button:hover{border-color:var(--ink)}
 .x-acad{display:inline-block;background:#142a54;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;margin-right:8px}
 .x-yrb{font-size:13px;color:var(--ink);letter-spacing:.04em}
 .x-title{font-size:19px;line-height:1.15;font-weight:800;letter-spacing:-.015em;margin:2px 0 0;color:var(--ink);overflow-wrap:anywhere}
@@ -99,6 +100,7 @@ a{color:var(--red)}
   <div class="x-list" id="list"></div>
   <div class="x-more" id="more"><button type="button" class="x-btn red" id="moreBtn">Show more</button></div>
 </main>
+<script src="/assets/cite.js"></script>
 <script>
 const SEC = {"creator": "Author", "unit": "entries", "key": "article"};
 prData().then(function (J) {
@@ -161,6 +163,8 @@ function filtered() {
   }[s.sort || 'title'];
   return r.sort(by);
 }
+function cites(e) { const c = PRCite(e); return '<details class="x-note x-cite"><summary>Cite this paper</summary>' + [['Chicago', 'chicago'], ['APA', 'apa']].map(([n, k]) => '<p><b>' + n + '</b> <button type="button" data-cite="' + k + '" data-id="' + esc(e.id) + '">Copy</button><br>' + c[k + 'HTML'] + '</p>').join('') + '<p>' + (c.thin ? 'Some details of this paper are not on file. Check it against the source.' : 'Check it against the source before you hand it in.') + '</p></details>'; }
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-cite]'); if (!b) return; const c = PRCite(DATA.find(e => e.id === b.dataset.id)), k = b.dataset.cite; PRCite.copy(c[k + 'HTML'], c[k]).then(ok => { b.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(() => b.textContent = 'Copy', 2200); }); });
 function card(e) {
   const by = e.by ? '<div class="x-by">' + (e._p.length ? esc(e.by).replace(/^(Dir\.|Created by)\s*/, m => '<span style="color:var(--gray)">' + m + '</span>') : esc(e.by)) + '</div>' : '';
   const byHtml = e.by ? '<div class="x-by">' + (/^(Dir\.|Created by)/.test(e.by) ? '<span style="color:var(--gray)">' + esc(e.by.match(/^(Dir\.|Created by)/)[0]) + '</span> ' : '') +
@@ -170,13 +174,14 @@ function card(e) {
   if (e.c) meta.push(esc(e.c));
   if (e.g && e.g !== 'Fiction') meta.push('Evidence: <b>' + esc(e.g) + '</b>');
   return '<article class="x-entry">' +
-    '<div class="x-top"><span class="x-k">' + (e.ap ? '<b class="x-acad">Academic paper</b>' : '') + esc(e.k) + '</span><span class="x-yrb">' + yr(e.y) + '</span></div>' +
+    '<div class="x-top"><span class="x-k">' + (e.ap ? '<b class="x-acad">Academic paper</b>' : '') + esc(e.k) + '</span><span class="x-yrb">' + (e.ap ? '(' + yr(e.y) + ')' : yr(e.y)) + '</span></div>' +
     '<h3 class="x-title">' + esc(e.t) + '</h3>' + (e._p.length ? byHtml : by) +
     '<p class="x-sum' + (e.pending ? ' pend' : '') + '">' + esc(e.s) + '</p>' +
     (meta.length ? '<div class="x-meta">' + meta.join(' · ') + '</div>' : '') +
     (e.pl && e.pl.length ? '<div class="x-pls">' + e.pl.map(p => '<div class="x-plrow"><button type="button" class="x-pl" data-pl="' + esc(p.n) + '" title="Show everything on the ' + esc(p.n) + ' list">' + esc(p.n) + '</button>' + (p.d ? '<span class="x-pld">' + esc(p.d) + '</span>' : '') + '</div>').join('') + '</div>' : '') +
     (e.kw && e.kw.length ? '<div class="x-kws">' + e.kw.map(k => '<button type="button" data-kw="' + esc(k) + '">' + esc(k) + '</button>').join('') + '</div>' : '') +
     (e.tg && e.tg.length ? '<div class="x-tgs">' + e.tg.map(t => '<button type="button" data-tag="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' : '') +
+    (e.ap ? cites(e) : '') +
     (e.note ? '<details class="x-note"><summary>Reader\'s note</summary><p>' + esc(e.note) + '</p></details>' : '') +
     (e.url ? '<a class="x-link" href="' + esc(e.url) + '" target="_blank" rel="noopener">Open source ↗</a>' : '') +
     '</article>';

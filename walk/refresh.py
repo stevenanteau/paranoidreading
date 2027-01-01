@@ -10,5 +10,5 @@ h = hashlib.sha256()
 for f in ('data/catalogue.json', 'data/covers.json', 'index.html', 'dossiers/gladio/index.html', 'walk/pagebound.json', 'walk/youtube.json', 'walk/synopses.json', 'walk/build_walk.py', 'walk/paper_covers.py'): h.update(open(P(f), 'rb').read())
 now, mark = h.hexdigest(), P('walk/built.txt'); was = open(mark).read().strip() if os.path.exists(mark) else ''
 if now == was: print('Nothing new.'); raise SystemExit
-if '--mark' not in sys.argv: subprocess.run([sys.executable, P('walk/build_walk.py')], check=True)
+if '--mark' not in sys.argv: [subprocess.run([sys.executable, P('walk', f)], check=True) for f in ('build_walk.py', 'finding_aid.py')]
 open(mark, 'w').write(now + '\n'); print('Rebuilt.')

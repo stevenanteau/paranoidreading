@@ -19,7 +19,8 @@
       ['Film and TV', '/film-tv/', '^/film-tv'],
       ['Non-Fiction', '/nonfiction/', '^/nonfiction'],
       ['Articles and Journals', '/articles/', '^/articles'],
-      ['The Index, by topic', '/topics/', '^/topics']]],
+      ['The Index, by topic', '/topics/', '^/topics'],
+      ['Finding Aid', '/finding-aid/', '^/finding-aid']]],
     ['Lists', [
       ['Podcast & Author Lists', '/#podcast-lists', '^$never'],
       ['Pre-Made Curriculums', '/curriculums/', '^/curriculums'],

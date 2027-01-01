@@ -220,7 +220,8 @@ def paper(e, d=None):
     for a in ('url', 'doi'):
         if e.get(a): row[a] = e[a]
     if e.get('pl'): row['pl'] = sorted({p['n'] for p in e['pl']})
-    if e.get('ap'): row.update(ap=1, pub=(e.get('src') or '').split(', vol')[0].split('. vol')[0][:90])
+    if e.get('ap'): row.update({'ap': 1, 'from': e.get('src') or '', 'pub': (e.get('bk') or e.get('src') or '').split(', vol')[0].split('. vol')[0].split(', no.')[0][:90]})
+    if e.get('bk'): row['bk'] = e['bk']
     if d: row.update(note=d['note'], grade=d['grade'])
     shelf(row, None, {**e, 'grade': d and d['grade']}, True)
 held, left = collections.OrderedDict(), []
