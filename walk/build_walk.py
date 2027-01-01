@@ -256,7 +256,7 @@ for k in range(0, len(hi), 20):
     sh.save(P(f'walk/large-{k // 20}.webp'), quality=80, method=5)
 front = open(P('index.html')).read()
 picks = []
-for m in re.finditer(r'(Book|Movie) of the Month · ([A-Z][a-z]+ \d{4}).*?#id=([\w-]+)', front, re.S):
+for m in re.finditer(r'(Book|Movie|TV Show) of the Month · ([A-Z][a-z]+ \d{4}).*?#id=([\w-]+)', front, re.S):
     if m[3] in index: picks.append([m[1], m[2], index[m[3]]])
 def board(names, k):
     c = [i for i, b in enumerate(out) if not b.get('ph') and any(t in names for t in b.get('tp', []))]
