@@ -26,7 +26,7 @@ h2{font-size:21px;font-weight:600;border-bottom:1px solid var(--fg);padding-bott
 .stp{display:flex;align-items:center;gap:7px}.stp button{height:44px;flex:1}.stp div{min-width:52px;text-align:center;font-size:30px;font-weight:600}
 [hidden]{display:none!important}#gi{font:inherit;color:var(--fg);background:var(--bg);width:100%;height:44px;padding:0 10px;border:1px solid var(--ft);border-radius:0;-webkit-appearance:none;margin-top:11px}textarea{width:100%;padding:9px 10px;border-color:var(--ft);margin-top:11px;resize:vertical;display:block}#nt{min-height:88px}
 .st{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:8px}.st b{display:block;font-size:29px;font-weight:600;line-height:1.15}
-.hm{padding-top:10px;display:grid;gap:3px}.mr{display:flex;gap:3px;align-items:center}.mr span{width:34px;font-size:15px;line-height:1}.mr i{flex:1;max-width:11px;aspect-ratio:1;border:1px solid var(--ln)}.mr i.p{background:var(--ln)}.mr i.f{background:var(--fg);border-color:var(--fg)}.mr i.cur{outline:2px solid var(--fg);outline-offset:1px}
+.hm{padding-top:10px;display:grid;gap:3px}.mr{display:flex;gap:3px;align-items:center}.mr span{width:34px;font-size:15px;line-height:1}.mr i{flex:1;max-width:11px;aspect-ratio:1;border:1px solid var(--ln)}.mr i.p{background:var(--ln)}.mr i.f{background:var(--fg);border-color:var(--fg)}.mr i.m{background:radial-gradient(circle,var(--fg) 1.3px,transparent 1.8px)}.mr i.cur{outline:2px solid var(--fg);outline-offset:1px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.tools button{height:44px;padding:0 14px}#bx{height:84px;font-size:16px}.s{color:var(--mu);padding-top:8px;font-size:17px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,90px);background:var(--fg);color:var(--bg);padding:9px 16px;transition:transform .2s,opacity .2s;white-space:nowrap;opacity:0}.toast.s1{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -53,7 +53,7 @@ function toast(t){const e=$("ts");e.textContent=t;e.classList.add("s1");clearTim
 const todayIdx=()=>{const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2027,0,1))/864e5)};
 const clamp=n=>Math.min(364,Math.max(0,n)),fmt=n=>n.toLocaleString("en-US");let cur=clamp(todayIdx());
 // the weekly reading is one tick shared by all seven days: S.wk[week]=day it was ticked on, plus 1
-function mig(){S.wk=S.wk||{};S.wt=S.wt||{};for(const n in S.days){const s=S.days[n],w=D.days[n]&&D.days[n][7];if(s.d&&w&&!S.wk[w])S.wk[w]=+n+1;delete s.d}}mig();
+function mig(){S.wk=S.wk||{};S.wt=S.wt||{};S.dt=S.dt||{};for(const n in S.days){const s=S.days[n],w=D.days[n]&&D.days[n][7];if(s.d&&w&&!S.wk[w])S.wk[w]=+n+1;delete s.d}}mig();
 const has=(n,k)=>k==="d"?!!S.wk[D.days[n][7]]:!!(S.days[n]||{})[k];
 const st=n=>S.days[n]||(S.days[n]={}),keys=n=>D.days[n][7]?["b","f","d"]:["b","f"];
 const full=n=>n>=0&&keys(n).every(k=>has(n,k)),part=n=>has(n,"b")||has(n,"f")||S.wk[D.days[n][7]]===n+1;
@@ -61,11 +61,11 @@ const row=(k,a,b,on)=>`<button class="r ${on?"on":""}" data-k="${k}" aria-presse
 function draw(){const [m,d,w,bi,p1,p2,fo,wk,due]=D.days[cur],s=S.days[cur]||{},[t,a]=D.books[bi],[v,f1,f2]=fo;
  $("h").textContent=FULL[m]+" "+d;$("wd").textContent=WD[w];$("dn").textContent=`Day ${cur+1} of 365`;
  $("rows").innerHTML=row("b",`${a}, <i>${t}</i>`,`pp. ${p1} to ${p2}`,s.b)+row("f",`Vollmann, <i>Fortune</i>`,`vol. ${v}, pp. ${fmt(f1)} to ${fmt(f2)}`,s.f)+(wk?row("d",D.theory[wk][1],`week of ${D.theory[wk][0]}, one tick for the week`,has(cur,"d")):"")+(due?row("p",due,"due today",s.p):"");
- document.querySelectorAll(".r").forEach(b=>b.onclick=()=>{const s=st(cur),k=b.dataset.k,was=full(cur);if(k==="d"){const w=D.days[cur][7];if(S.wk[w])delete S.wk[w];else S.wk[w]=cur+1;S.wt[w]=Date.now()}else{s[k]=s[k]?0:1;if(k!=="p")S.pt=Date.now()}save();soon();draw();if(!was&&full(cur))toast("Day complete")});
- const goal=p2-p1+1+f2-f1+1,pg=s.pg||0;$("pn").textContent=pg;$("pb").style.width=Math.min(100,pg/goal*100)+"%";$("gl").textContent=pg>=goal?"done":"of "+goal;$("nt").value=s.nt||"";
+ document.querySelectorAll(".r").forEach(b=>b.onclick=()=>{const s=st(cur),k=b.dataset.k,was=full(cur);if(k==="d"){const w=D.days[cur][7];if(S.wk[w])delete S.wk[w];else S.wk[w]=cur+1;S.wt[w]=Date.now()}else{s[k]=s[k]?0:1;if(k!=="p")S.dt[k+":"+cur]=Date.now()}save();soon();draw();if(!was&&full(cur))toast("Day complete")});
+ const goal=p2-p1+1+f2-f1+1,pg=s.pg||0;$("pn").textContent=pg;$("pb").style.width=Math.min(100,pg/goal*100)+"%";$("gl").textContent=pg>=goal?"done":"of "+goal;if($("nt").value!==(s.nt||""))$("nt").value=s.nt||"";
  const n=todayIdx();$("pre").hidden=n>=0;$("pre").textContent=n<0?`Starts in ${-n} day${n==-1?"":"s"}`:"";
  let fd=0,pt=0,k=0;for(let i=0;i<365;i++){if(full(i))fd++;pt+=(S.days[i]||{}).pg||0}let i=clamp(n);if(!full(i))i--;while(full(i)){k++;i--}$("s1").textContent=k;$("s2").textContent=fd;$("s3").textContent=fmt(pt);
- let h="",j=0;for(let q=0;q<12;q++){h+=`<div class="mr"><span>${FULL[q].slice(0,3)}</span>`;for(;j<365&&D.days[j][0]===q;j++)h+=`<i data-n="${j}" class="${full(j)?"f":part(j)?"p":""}${j===cur?" cur":""}"></i>`;h+="</div>"}$("hm").innerHTML=h}
+ let h="",j=0;for(let q=0;q<12;q++){h+=`<div class="mr"><span>${FULL[q].slice(0,3)}</span>`;for(;j<365&&D.days[j][0]===q;j++)h+=`<i data-n="${j}" class="${full(j)?"f":part(j)?"p":j<n?"m":""}${j===cur?" cur":""}"></i>`;h+="</div>"}$("hm").innerHTML=h}
 $("hm").onclick=e=>{const n=e.target.dataset.n;if(n!=null)go(+n)};
 function go(n){cur=clamp(n);draw();scrollTo(0,0)}
 $("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);$("td").onclick=()=>go(todayIdx());
@@ -76,14 +76,18 @@ addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0]
 addEventListener("keydown",e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 $("ex").onclick=async()=>{const t=JSON.stringify(S);$("bx").value=t;try{await navigator.clipboard.writeText(t);toast("Backup copied")}catch(e){$("bx").select();toast("Select the box and copy it")}};
 $("im").onclick=()=>{try{const o=JSON.parse($("bx").value);if(!o.days)throw 0;S=o;mig();allnew();save();soon();draw();toast("Restored")}catch(e){toast("That is not a valid backup")}};
-$("rs").onclick=()=>{const b=$("rs");if(b.dataset.c){S={days:{},wk:{}};allnew();save();soon();draw();b.textContent="Reset";delete b.dataset.c;toast("Reset")}else{b.dataset.c=1;b.textContent="Tap again to erase all";setTimeout(()=>{b.textContent="Reset";delete b.dataset.c},3000)}};
+$("rs").onclick=()=>{const b=$("rs");if(b.dataset.c){S={days:{},wk:{}};mig();allnew();save();soon();draw();b.textContent="Reset";delete b.dataset.c;toast("Reset")}else{b.dataset.c=1;b.textContent="Tap again to erase all";setTimeout(()=>{b.textContent="Reset";delete b.dataset.c},3000)}};
 let last=todayIdx();function roll(){const t=todayIdx();if(t!==last){const was=cur===clamp(last);last=t;if(was||document.hidden===false&&roll.back)go(t)}}
 setInterval(()=>{roll.back=false;roll()},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){roll.back=true;roll()}});
 try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
-function pos(){const b={},v=[0,0,0,0];D.days.forEach(([,,,bi,,p2,[vo,,f2]],i)=>{const s=S.days[i]||{};if(s.b){const k=D.books[bi][0].replace("&amp;","&"),o=b[k]||(b[k]=[0,0,i,i]);if(p2>o[0]){o[0]=p2;o[3]=i}if(D.days.every(d=>d[3]!==bi||d[5]<=p2))o[1]=1}if(s.f)v[vo-1]=Math.max(v[vo-1],f2)});return{b,v}}
-function gloc(){const o={};for(const w in D.theory)if(S.wk[w]||S.wt[w])o["w:"+w]=[S.wk[w]||0,S.wt[w]||1];if(S.pt||Object.values(S.days).some(s=>s.b||s.f))o.pos=[pos(),S.pt||1];return o}
-function gapply(M){let ch=0;for(const w in D.theory){const m=M["w:"+w];if(!m||m[1]<=(S.wt[w]||0))continue;const v=+m[0]||0;if(!!S.wk[w]!==!!v)ch=1;if(v)S.wk[w]=v;else delete S.wk[w];S.wt[w]=m[1]}save();if(ch)draw()}
-const allnew=()=>{const t=Date.now();S.pt=t;S.wt={};for(const w in D.theory)S.wt[w]=t};
+function gloc(){const o={};if(S.rt)o.x=[0,S.rt];for(const w in D.theory)if(S.wk[w]||S.wt[w])o["w:"+w]=[S.wk[w]||0,S.wt[w]||1];
+ for(let i=0;i<365;i++)for(const k of "bf"){const on=(S.days[i]||{})[k],t=S.dt[k+":"+i];if(on||t)o[k+":"+i]=[on?1:0,t||S.pt||1]}return o}
+// by now M holds everything from this phone too, so the ticks here become exactly what M says
+function gapply(M){let ch=0;S.rt=M.x?M.x[1]:0;for(const w in D.theory){const m=M["w:"+w],v=m?+m[0]||0:0;if(!!S.wk[w]!==!!v)ch=1;if(v)S.wk[w]=v;else delete S.wk[w];if(m)S.wt[w]=m[1];else delete S.wt[w]}
+ for(let i=0;i<365;i++)for(const k of "bf"){const q=k+":"+i,m=M[q],v=m&&m[0]?1:0;if(!!(S.days[i]||{})[k]!==!!v){st(i)[k]=v;ch=1}if(m)S.dt[q]=m[1];else delete S.dt[q]}
+ save();if(ch)draw()}
+// reset or restore: everything older, on any device, is dropped
+function allnew(){const t=Date.now();S.rt=t;S.wt={};S.dt={};for(const w in S.wk)S.wt[w]=t+1;for(const i in S.days)for(const k of "bf")if(S.days[i][k])S.dt[k+":"+i]=t+1}
 // Sync: one small secret gist shared by the phone app and the dashboard. Newest change to each item wins.
 const GF="reading-2027-sync.json",GK="rc2027-gh";let G={};try{G=JSON.parse(localStorage.getItem(GK))||{}}catch(e){}
 const gsave=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
@@ -95,6 +99,7 @@ async function sync(){if(!G.k)return;if(gbusy){gagain=1;return}gbusy=1;const key
    const id=l?l.id:(await gh("/gists",{method:"POST",body:JSON.stringify({description:"2027 reading sync",public:false,files:{[GF]:{content:"{}"}}})})).id;if(G.k!==key)return;G.id=id;gsave()}
   const f=(await gh("/gists/"+G.id)).files[GF],R=f?JSON.parse(f.content):{};if(G.k!==key)return;
   const L=gloc(),M={...R};let up=0;for(const k in L)if(!M[k]||L[k][1]>M[k][1]){M[k]=L[k];up=1}
+  const x=M.x?M.x[1]:0;for(const k in M)if(k==="pos"||k!=="x"&&M[k][1]<=x){delete M[k];up=1}
   gapply(M);if(up)await gh("/gists/"+G.id,{method:"PATCH",body:JSON.stringify({files:{[GF]:{content:JSON.stringify(M)}}})});
   if(G.k===key)gui("Synced "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}))}
  catch(e){if(G.k!==key)return;if(e.s===401){G={};gsave();gui("GitHub did not accept that key")}else if((e.s===404||e.s===403)&&!G.id){G={};gsave();gui("That key cannot use gists")}else if(e.s===404){delete G.id;gsave();gui("Sync file missing, tap Sync now")}else gui(e.s?"GitHub error "+e.s+", will retry":"Offline, will retry")}
