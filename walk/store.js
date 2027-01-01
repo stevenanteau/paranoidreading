@@ -41,7 +41,7 @@ export function storeSet(kit) {
     card(shot(900, 135, (g, w, h) => { g.fillStyle = '#fffdf5'; g.fillRect(0, 0, w, h); g.fillStyle = BLUE; g.fillRect(0, 0, 16, h); g.textBaseline = 'middle'; g.fillStyle = '#14161c'; const t = a.v.t.split(/ \| |: /)[0]; let z = 50; do { g.font = `800 ${z}px ${inter}`; z -= 2; } while (g.measureText(t).width > w - 210); g.fillText(t, 40, h / 2 + 3); g.textAlign = 'right'; g.font = `800 42px ${inter}`; g.fillStyle = '#c8202c'; g.fillText(a.v.len || '', w - 24, h / 2 + 3); }), a.w, lab, a.x, a.y - a.h / 2 - lab / 2, a.z, a.ry); if (big) halo(a.x, a.y + a.h / 2 + .16, a.z + .3, 2.4, .7, '#fff0c8', .3); }
   card(say('New on the channel', 1600, 100, '#c8202c', '#ffffff', 78), 4.6, .2875, 0, 2.5, NORTH + .17); list.push([0, 2.5, NORTH + .1, 4.7, .34, .12, 'plain', '#8f1520']);
   const side = tapes.filter(a => a.w < 2), UP = [.24, 1.0035, 1.767, 2.53], IN = Array.from({ length: 10 }, (_, i) => .03 + i * .262);
-  list.push([W + .02, 1.4, 2.2, .03, 2.76, 8.6, 'plain', '#1b2550'], [WX - .02, 1.4, 2.2, .03, 2.76, 8.6, 'plain', '#1b2550']);
+  list.push([W + .015, 1.4, 2.2, .03, 2.76, 8.6, 'plain', '#1b2550'], [WX - .02, 1.4, 2.2, .03, 2.76, 8.6, 'plain', '#1b2550']);
   for (const y of UP) list.push([W + .2, y, 2.2, .4, .035, 8.5, 'plain', rack]); for (const y of [...IN, 2.66]) list.push([WX - .16, y, 2.2, .3, .022, 8.5, 'plain', rack]);
   for (let i = 0; i < 5; i++) list.push([WX - .16, 1.35, 6.45 - i * 2.125, .31, 2.66, .05, 'plain', k(rack, .8)]); for (const z of [6.45, -2.05]) list.push([W + .2, 1.27, z, .41, 2.54, .05, 'plain', k(rack, .8)]);
   ['Horror', 'Noir', 'Cover-ups', 'The sea'].forEach((t, i) => card(say(t, 600, 90, GOLD, BLUE, 70), 1.2, .18, WX - .3, 2.735, 5.39 - i * 2.125, -H));

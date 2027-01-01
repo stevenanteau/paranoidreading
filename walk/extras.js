@@ -6,7 +6,7 @@ import { DOOR, ICON } from './dens.js';
 const BASE = 'https://paranoidreading.com/walk/', H = Math.PI / 2, slug = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* a stamped door for the Restricted Section */
-DOOR.dungeon = ['#3a1016', '#d9c08a']; ICON.dungeon = g => { g.beginPath(); g.arc(0, 0, .95, 0, 7); g.stroke(); g.beginPath(); g.arc(0, -.2, .3, 0, 7); g.fill(); g.beginPath(); g.moveTo(-.16, -.05); g.lineTo(.16, -.05); g.lineTo(.28, .58); g.lineTo(-.28, .58); g.fill(); };
+DOOR.autopsy = ['#3a1016', '#d9c08a']; ICON.autopsy = g => { g.beginPath(); g.arc(0, 0, .95, 0, 7); g.stroke(); g.beginPath(); g.arc(0, -.2, .3, 0, 7); g.fill(); g.beginPath(); g.moveTo(-.16, -.05); g.lineTo(.16, -.05); g.lineTo(.28, .58); g.lineTo(-.28, .58); g.fill(); };
 
 /* ---------- the radio: real stations, streamed from their own servers. Each keeps a link to its own page. ---------- */
 export const STATIONS = [
@@ -34,7 +34,7 @@ const CALLS = ['\u201cThe books on the third shelf have been moved. Do not move 
 /* the room behind the second key: the books that keep turning up on other people\u2019s lists */
 export function restricted(B, n) {
   const L = B.slice(0, n).map((b, i) => [i, (b.pl || []).length, b]).filter(x => x[1] > 1 && x[2].sec.path !== 'film-tv').sort((a, b) => b[1] - a[1] || a[0] - b[0]), three = L.filter(x => x[1] > 2), two = L.filter(x => x[1] === 2).slice(0, Math.max(0, 90 - three.length)), all = [...three, ...two];
-  return { label: 'The Restricted Section', look: 'dungeon', kind: 'secret', locked: 1, unit: 'books that several lists agree on', topics: [['On three lists or more', three.length], ['On two lists', two.length]].filter(t => t[1]), items: all.map(x => x[0]), n: all.length, best: all.slice(0, 2).map(x => x[0]), blurb: 'File 314A turned out to be a reading list. These are the books that different podcasts and authors all point to, without agreeing on anything else.' };
+  return { label: 'The Restricted Section', look: 'autopsy', kind: 'secret', locked: 1, unit: 'books that several lists agree on', topics: [['On three lists or more', three.length], ['On two lists', two.length]].filter(t => t[1]), items: all.map(x => x[0]), n: all.length, best: all.slice(0, 2).map(x => x[0]), blurb: 'File 314A turned out to be a reading list. These are the books that different podcasts and authors all point to. They are kept at the back of a film studio, where nobody looks.' };
 }
 
 export function extras(W) {

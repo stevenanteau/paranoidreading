@@ -14,6 +14,7 @@ import { stringBoard } from './board.js';
 import { SEMINAR, night } from './seminar.js';
 import { extras, restricted } from './extras.js';
 import { SIZE as HUGE, VAULT } from './vault.js';
+import { SIZE as STUDIO, AUTOPSY } from './autopsy.js';
 import { ROOMS, LOOKS, makeRooms, loadLettering } from './rooms.js';
 
 const $ = id => document.getElementById(id);
@@ -58,7 +59,7 @@ const slots = [], slotOf = new Array(B.length), places = [], FLOORS = [];
 const count = s => s.topics.reduce((a, t) => a + t[1], 0), [FIC, NON, SCR] = DB.sections;
 
 function makeFloor(no) {
-const huge = DENS[no - TOP - 1]?.kind === 'gladio', { WX, CEIL, NAVE, ROWGAP } = huge ? HUGE : { WX: 9.8, CEIL: 4.5, NAVE: 1.7, ROWGAP: 3.4 };   // one room is a warehouse
+const huge = DENS[no - TOP - 1]?.kind === 'gladio', studio = DENS[no - TOP - 1]?.kind === 'secret', { WX, CEIL, NAVE, ROWGAP } = huge ? HUGE : studio ? STUDIO : { WX: 9.8, CEIL: 4.5, NAVE: 1.7, ROWGAP: 3.4 };   // one room is a warehouse
 const den = DENS[no - TOP - 1], ground = no === 0, up = !den && no < TOP, down = !den && no > 0;
 /* the library packs books tight; the year floors show fewer, larger ones */
 const rowZ = i => -2.2 - i * ROWGAP - (ground && i > 1 ? HALL : 0), big = ground || den?.n > 100, cols = den ? den.topics.reduce((a, t) => a + Math.ceil(t[1] / 3), 0) : 0;
@@ -81,7 +82,7 @@ function plan(sec, start) {                        // pour topics into runs of R
 const YEAR = ground ? null : den || DB.floors[no - 1], book = k => den ? den.items[k] : k;
 /* a room fills its far wall first, then double sided rows in front of it */
 const all = ground ? [] : plan(YEAR, den ? 0 : YEAR.start), R1 = ground ? plan(FIC, 0) : den ? all.slice(huge ? 0 : 2).filter((_, k) => k % 2 === 0) : [], R2 = ground ? plan(NON, count(FIC)) : den ? all.slice(huge ? 0 : 2).filter((_, k) => k % 2) : [], R3 = ground ? plan(SCR, count(FIC) + count(NON)) : huge ? [] : den ? all.slice(0, 2).filter(p => p.length) : all;
-const ROWS = Math.ceil(Math.max(R1.length, R2.length) / 2), NORTH = ROWS ? rowZ(ROWS - 1) - 4.4 : -2.6, END = ground ? SCR : YEAR, endStyle = ground ? 'film' : 'red';
+const ROWS = Math.ceil(Math.max(R1.length, R2.length) / 2), NORTH = studio ? STUDIO.NORTH : ROWS ? rowZ(ROWS - 1) - 4.4 : -2.6, END = ground ? SCR : YEAR, endStyle = ground ? 'film' : 'red';
 
 const hall = ground ? hallPlan((rowZ(1) + rowZ(2)) / 2, WX) : null;
 const boxes = [], annex = [], signs = [], solid = [], blocks = hall ? marxBlocks(hall) : [], mySlots = [], doors = [], order = [], art = [];
@@ -116,7 +117,7 @@ for (const [R, side, sec, style] of [[R1, -1, FIC, 'red'], [R2, 1, NON, 'white']
   if (R[g * 2]) run(R[g * 2], x0, z + .01, 0, style, sec);
   if (R[g * 2 + 1]) run(R[g * 2 + 1], x0 + LEN, z - .01, Math.PI, style, sec);
   const ex = side * (NAVE - .035), names = [...new Set([...(R[g * 2] || []), ...(R[g * 2 + 1] || [])].map(p => p.name))];
-  box(side * (NAVE - .005), 1.15, z, .03, 2.3, DEEP, '#101010'); box(side * (NAVE + LEN + .005), 1.15, z, .03, 2.3, DEEP, '#101010');
+  box(side * (NAVE - .0075), 1.15, z, .025, 2.3, DEEP, '#101010'); box(side * (NAVE + LEN + .0075), 1.15, z, .025, 2.3, DEEP, '#101010');
   signs.push({ w: DEEP - .02, h: 2.2, x: ex, y: 1.16, z, ry: -side * Math.PI / 2, style: 'end', bg: style, text: String(g * 2 + (side < 0 ? 1 : 2)), names });
   solid.push([x0, z - DEEP / 2, x0 + LEN, z + DEEP / 2]); blocks.push([mid, 1.15, z, LEN, 2.3, .06]);
 }
@@ -143,10 +144,10 @@ function door(x, z, ry, to) {
 }
 /* the picks and the gallery open off the entrance hall; the last room is behind the door at the far end */
 if (ground) DENS.forEach((d, k) => { const to = TOP + 1 + k; if (d.kind === 'picks') return door(-5, SOUTH, Math.PI, to); if (d.kind === 'gallery') return door(5, SOUTH, Math.PI, to); if (d.kind === 'gladio') return doors.push({ x: 0, z: NORTH + .1, ry: 0, nx: 0, nz: 1, to }); if (d.kind === 'secret') return door(WX, rowZ(ROWS - 1) - 2.2, -Math.PI / 2, to); const side = k % 2 ? 1 : -1, i = k >> 1; door(side * WX, i < ROWS ? rowZ(i) + ROWGAP / 2 : rowZ(ROWS - 1) - 2.2, -side * Math.PI / 2, TOP + 1 + k); });
-if (den) { door(0, SOUTH, Math.PI, 0); R3.forEach((_, i) => box((i ? 1 : -1) * (1.5 + RL / 2), 1.14, NORTH + .045, RL, 2.28, .03, '#0d0d0d')); if (huge) { box(0, 4.3, rowZ(0) + .83, 5.8, 1.3, .07, '#0a0a0a'); for (const k of [-2.6, 2.6]) box(k, 8.5, rowZ(0) + .83, .04, 7.2, .04, '#444444'); } else { box(0, 3.42, NORTH - .0, 7.8, 1.7, .07, '#0a0a0a'); for (const k of [-3.7, 3.7]) box(k, 2.1, NORTH - .04, .1, 4.2, .08, '#444444'); } if (!den.art && !huge) box(WX + .01, 2, 3.9, .05, 2.6, 6.3, '#0a0a0a'); }
+if (den) { door(0, SOUTH, Math.PI, 0); R3.forEach((_, i) => box((i ? 1 : -1) * (1.5 + RL / 2), 1.14, NORTH + .045, RL, 2.28, .03, '#0d0d0d')); if (huge) { box(0, 4.3, rowZ(0) + .83, 5.8, 1.3, .07, '#0a0a0a'); for (const k of [-2.6, 2.6]) box(k, 8.5, rowZ(0) + .83, .04, 7.2, .04, '#444444'); } else { box(0, 3.42, NORTH - .0, 7.8, 1.7, .07, '#0a0a0a'); if (!den.art) for (const k of [-3.7, 3.7]) box(k, 2.1, NORTH - .02, .1, 4.2, .08, '#444444'); } if (!den.art && !huge && !studio) box(WX + .01, 2, 3.9, .05, 2.6, 6.3, '#0a0a0a'); }
 /* the stairwell itself. It has no reflection, since flights go down through where that would be. */
 if (!den) { const put = (x, y, z, w, h, d, c) => annex.push([x, y, z, w, h, d, c]), n = 13, dz = ST.run / n, rise = ST.half / n, fx = (ST.w + ST.mid) / 2, fw = ST.w - ST.mid, zc = (SOUTH + ST.end) / 2;
-  for (const k of [-1, 1]) put(k * (ST.w + .1), 2, zc + .1, .2, 15, ST.end - SOUTH, '#3c3c3c'); put(0, 2, ST.end + .1, ST.w * 2 + .4, 15, .2, '#3c3c3c');
+  for (const k of [-1, 1]) put(k * (ST.w + .105), 2, zc + .1, .2, 15, ST.end - SOUTH, '#3c3c3c'); put(0, 2, ST.end + .1, ST.w * 2 + .4, 15, .2, '#3c3c3c');
   put(0, 2, (SOUTH + .2 + ST.z1) / 2, ST.mid * 2, 15, ST.z1 - SOUTH - .2, '#3c3c3c');
   put(0, -2.9, SOUTH + .17, ST.w * 2, 5.6, .2, '#1b1b1b'); put(0, 7, SOUTH + .13, ST.w * 2, 5, .2, '#1b1b1b'); put(0, -.1, SOUTH + .3, ST.w * 2, .2, .2, '#4d4d4d');
   for (let f = Math.max(-1, -no); f < Math.min(2, TOP - no); f++) { const y0 = f * ST.half * 2;
@@ -158,7 +159,7 @@ if (!den) { const put = (x, y, z, w, h, d, c) => annex.push([x, y, z, w, h, d, c
 box(0, CEIL / 2, NORTH - .1, 0.01, .01, .01, '#1b1b1b');
 box(-WX - .1, CEIL / 2, midZ, .2, CEIL, deepZ, '#202020'); box(WX + .1, CEIL / 2, midZ, .2, CEIL, deepZ, '#202020');
 box(0, CEIL + .05, midZ, WX * 2, .1, deepZ, '#0b0b0b');
-for (const s of [-1, 1]) box(s * (WX - .01), .06, midZ, .03, .12, deepZ, '#5e101c');
+if (!(!den && !ground && lookFor(YEAR.label))) for (const s of [-1, 1]) box(s * (WX - .01), .06, midZ, .03, .12, deepZ, '#5e101c');      // the painted walls of the year floors reach the ground, and a skirting in the same plane flickers
 for (let i = 0; i <= ROWS; i++) box(0, CEIL - .09, rowZ(i) + ROWGAP / 2 - 1, WX * 2, .18, .16, '#151515');
 if (ground) {
 /* the door at the end of the nave, between the film shelves */
@@ -174,7 +175,7 @@ if (ground) for (const [x, w, text, style] of [[-3.9, 3.4, 'Fiction', 'red'], [3
 if (hall) for (const [x, w, text, style] of [[-5.3, 3.6, 'Reading pit', 'red'], [5.9, 3.6, 'Evidence', 'white']]) { for (const f of [0, Math.PI]) signs.push({ w, h: .62, x, y: 3.5, z: hall.S + .3 + (f ? -.035 : .035), ry: f, style, text, big: 1 }); box(x, 3.5, hall.S + .3, w + .06, .68, .06, '#0a0a0a'); for (const k of [-1, 1]) box(x + k * w * .42, 4.15, hall.S + .3, .02, .7, .02, '#444444'); }
 /* monthly picks on plinths */
 (ground ? DB.picks.map(([kind, when, i]) => [kind + ' of the Month', when, i]) : YEAR.best.map((i, n) => huge ? ['On display', den.show[n], i] : den?.kind === 'picks' ? ['Top marks', `${B[i].sc} out of 5`, i] : den ? ['Start here', B[i].pl.length > 1 ? `On ${B[i].pl.length} of the lists` : 'From this list', i] : B[i].sc == null ? ['Just finished', 'No score yet', i] : ['Top marks', `${B[i].sc} out of 5`, i])).forEach(([head, when, i], n) => {
-  const x = huge ? 3.5 + n * 1.35 : n ? 3.6 : -3.6, z = 1.2; box(x, .5, z, .85, 1, .6, '#e4e4e4'); box(x, 1.01, z, .89, .03, .64, '#d7263d');
+  const x = huge ? 3.5 + n * 1.35 : (n ? 1 : -1) * (studio ? 2.6 : 3.6), z = studio ? -5.4 : 1.2; box(x, .5, z, .85, 1, .6, '#e4e4e4'); box(x, 1.01, z, .89, .03, .64, '#d7263d');
   put(i, x, 1.03, z + .02, 0, ground ? 2.3 : huge ? 2.1 : 1.6, true); solid.push([x - .43, z - .3, x + .43, z + .3]);
   signs.push({ w: .8, h: .6, x, y: .55, z: z + .315, ry: 0, style: 'plinth', text: head, sub: when });
 });
@@ -186,7 +187,7 @@ if (ground || den?.kind === 'gladio') { const X = -WX + .06, cz = 3.9; box(X - .
     const s = put(i, X + .03, y, cz - u, Math.PI / 2, 1.35, true); s.rz = (k * 29 % 7 - 3) * .025; pins.push(new T.Vector3(X + .07, y + s.h * .93, cz - u)); });
   signs.push({ w: 1.7, h: .3, x: X + .03, y: 1.0 - .22, z: cz - 2.1, ry: Math.PI / 2, style: 'white', board: 1, text: '' }); }
 /* east wall of the entrance: how the room works */
-const themed = huge || !den && !ground && lookFor(YEAR.label);          // on the themed floors the quote hangs beside the stairs instead
+const themed = huge || studio || !den && !ground && lookFor(YEAR.label);          // on the themed floors the quote hangs beside the stairs instead
 if (!den?.art && !ground) signs.push({ ...(themed ? { w: 4.4, h: 1.77, x: 5.9, y: 2.1, z: SOUTH - .05, ry: Math.PI } : { w: 6.2, h: 2.5, x: WX - .02, y: 2, z: 3.9, ry: -Math.PI / 2 }), style: 'wall', ...(den ? { text: den.blurb, sub: den.kind === 'picks' ? 'Scores and reviews from Steven\u2019s Pagebound.' : den.kind === 'secret' ? 'Steven\u2019s list rooms have the full lists.' : den.kind ? 'Grades and notes come from the Gladio dossier on this site.' : 'A fan\u2019s reading room. It is not run by or connected to the people it is named after.' } : ground || !YEAR.quote ? {} : { text: '\u201c' + YEAR.quote[0] + '\u201d', sub: 'Steven on ' + YEAR.quote[1] }) });
 
 /* paintings: the five newest videos large on the far wall, older ones two deep down the sides */
@@ -204,6 +205,7 @@ if (ground) arrange({ SOUTH, box, signs, solid, art });
 if (!den && !ground) art.push(...({ bayou: BAYOU, alley: ALLEY })[lookFor(YEAR.label)] || []);
 if (den?.kind === 'picks') art.push(...CAFE);
 if (den?.kind === 'gallery') art.push(...STORE);
+if (studio) art.push(...AUTOPSY);
 if (huge) { art.push(...VAULT(NORTH)); SEMINAR.ids.forEach((id, k) => { const i = B.findIndex(b => b.id === id); if (i >= 0) put(i, 14.86, .875, 2.42 + k * .79, -Math.PI / 2, 1.5, true); }); }
 return { no, up, down, den, WX, CEIL, NAVE, ROWGAP, art, doors, order, title: ground ? 'the library' : den ? den.label : YEAR.label, ROWS, NORTH, midZ, deepZ, boxes, annex, signs, solid, blocks, pins, slots: mySlots, west: !!R3[2], meshes: [], rowZ, hall, show: hall ? [DESK, ...hall.exhibits, ...marxSpots(hall), ...art] : [] };
 }
