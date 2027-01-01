@@ -93,7 +93,7 @@ page = f'''<!DOCTYPE html>
 <body><script src="/assets/pr-shell.js"></script>
 <main class="fa">
 <h1>Finding Aid</h1>
-<p class="lede">A guide to the papers and files behind the locked door of the <a href="/walk/#at=behind-the-locked-door">3D library</a>, written the way an archive describes a collection.</p>
+<p class="lede">A guide to the papers and files behind the locked door of the <a href="/walk/">3D library</a>, written the way an archive describes a collection.</p>
 <div class="dl"><a href="finding-aid.xml" download>Download the EAD file (XML)</a><button type="button" id="all">Open every list</button><button type="button" id="pr">Print</button></div>
 <dl>{"".join(f"<div><dt>{k}</dt><dd>{esc(v)}</dd></div>" for k, v in facts)}</dl>
 <ul class="contents">{"".join(f'<li><a href="#{anchor(h)}">{h}</a></li>' for h, _, _ in F)}<li><a href="#preferred-citation">Preferred citation</a></li><li><a href="#subjects">Subjects</a></li><li><a href="#container-list">Container list</a></li></ul>

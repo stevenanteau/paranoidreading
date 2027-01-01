@@ -279,8 +279,8 @@ function takeKey() { hasKey = true; keyGroup.visible = false; try { localStorage
 function barred() { Sound.cue('locked'); mood('shock'); path = null; tell('Locked. Somebody pinned the key to the red string board by the entrance.'); }
 /* through a door: a short fade, then you are standing on the other side */
 let busy = false;
-async function travel(n, then) {
-  if (n === F.no || busy) { if (!busy) then?.(); return; } if (FLOORS[n].den?.kind === 'secret') { if (!X.solved) { path = null; X.barred(); return; } } else if (FLOORS[n].den?.locked && !hasKey) { barred(); return; } X.stand(); busy = true; Sound.cue('door'); path = null; keys.clear(); lamp(); if (held) { place(held.slot); dropHand(); held = null; $('book').hidden = true; } shut();
+async function travel(n, then, pass) {
+  if (n === F.no || busy) { if (!busy) then?.(); return; } if (FLOORS[n].den?.kind === 'secret') { if (!X.solved) { path = null; X.barred(); return; } } else if (FLOORS[n].den?.locked && !hasKey && !pass) { barred(); return; } X.stand(); busy = true; Sound.cue('door'); path = null; keys.clear(); lamp(); if (held) { place(held.slot); dropHand(); held = null; $('book').hidden = true; } shut();
   const from = F, wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms)); $('fade').classList.add('on'); await loadLettering(lookOf(FLOORS[n])); await wait(230);
   setFloor(n); const d = from.den && !n ? F.doors.find(d => d.to === from.no) : null; vel.f = vel.s = vel.t = 0;
   Object.assign(me, d ? { x: d.x + d.nx * .9, z: d.z + d.nz * .9, yaw: Math.atan2(-d.nx, -d.nz), pitch: 0 } : { x: 0, z: F.den ? 6.5 : 6.2, yaw: 0, pitch: .03 });
@@ -448,7 +448,7 @@ function moveHand(dt) {
   handMesh.matrix.compose(hp.set(s.x, s.y, s.z).lerp(A.p, e), hq.slerp(A.q, e).multiply(SP), hs.set(s.w, s.h, s.d).lerp(A.s, e)); handMesh.matrixWorldNeedsUpdate = true;
   if (held.back && !held.t) { place(s); dropHand(); held = null; veil.visible = false; }
 }
-function visit(i, grab) { const s = F.order.find(s => s.i === i) || slotOf[i], f = facing(s), go = () => walkTo(f.x, f.z, f.yaw, f.pitch, () => grab ? take(s) : 0); if (held && !held.back) { place(held.slot); dropHand(); held = null; $('book').hidden = true; } shut(); hover(null); if (!F.den && !FLOORS[s.floor].den && Math.abs(s.floor - F.no) > 1) jump(s.floor); climb(s.floor, go); }
+function visit(i, grab) { const s = F.order.find(s => s.i === i) || slotOf[i], f = facing(s), go = () => walkTo(f.x, f.z, f.yaw, f.pitch, () => grab ? take(s) : 0); if (held && !held.back) { place(held.slot); dropHand(); held = null; $('book').hidden = true; } shut(); hover(null); if (!F.den && !FLOORS[s.floor].den && Math.abs(s.floor - F.no) > 1) jump(s.floor); if (FLOORS[s.floor].den) travel(s.floor, go, true); else climb(s.floor, go); }
 
 /* ---------- panels ---------- */
 let pile = []; try { pile = JSON.parse(localStorage.getItem('pr-walk-pile')) || []; } catch (e) {}
