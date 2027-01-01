@@ -429,7 +429,7 @@ function take(slot, quiet) {
   path = path && quiet ? path : null; shut(); held = { slot, t: held ? .35 : 0, back: false, ry: 0, rx: 0, vy: 0, vx: 0, aim: 0, age: 0, mode: still ? 'rest' : 'auto' }; handMesh = hand(slot); sharpen(slot, handMesh); place(slot, true); card(slot.i); hover(null); unlock(); Sound.cue('page'); if (!told) { told = true; tell('Drag to spin it any way you like. Click it to turn it over and hold it still.'); }
   try { history.replaceState(null, '', '#' + B[slot.i].id); } catch (e) {}
 }
-function putBack() { if (!held || held.back) return; held.back = true; Sound.cue('shelve'); relock(); canvas.classList.remove('book'); $('book').hidden = true; canvas.focus({ preventScroll: true }); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+function putBack() { if (!held || held.back) return; held.back = true; Sound.cue('shelve'); canvas.classList.remove('book'); $('book').hidden = true; handBack(); canvas.focus({ preventScroll: true }); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 function moveHand(dt) {
   if (!held) { veil.visible = false; return; }
   held.t = Math.max(0, Math.min(1, held.t + (held.back ? -1 : 1) * dt / (still ? .01 : .5)));
@@ -449,7 +449,7 @@ let pile = []; try { pile = JSON.parse(localStorage.getItem('pr-walk-pile')) || 
 pile = pile.filter(id => B.some(b => b.id === id));
 const save = () => { try { localStorage.setItem('pr-walk-pile', JSON.stringify(pile)); } catch (e) {} $('bPile').firstChild.textContent = pile.length; $('bPile').setAttribute('aria-label', `My pile, ${pile.length}`); }; save();
 const by = b => b.by.replace(/^Dir\.\s*/, 'Directed by '), yr = b => b.y ? (b.y < 0 ? -b.y + ' BCE' : b.y) : '';
-function shut() { $('film').onclick = null; $('dir').hidden = $('pile').hidden = $('film').hidden = $('menu').hidden = $('find').hidden = true; }
+function shut() { handBack(); $('film').onclick = null; $('dir').hidden = $('pile').hidden = $('film').hidden = $('menu').hidden = $('find').hidden = true; }
 function card(i) {
   const b = B[i], q = encodeURIComponent(b.t.split(':')[0] + ' ' + b.by.replace(/^(Dir\.|Created by)\s*/, '')), film = b.sec === SCR, el = $('book');
   const own = b.sc != null, mine = his(b), day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -559,11 +559,17 @@ canvas.onpointerup = e => { const d = drag; drag = null; canvas.classList.remove
 /* mouse steering. The pointer is captured where the browser allows it; where it does not, moving toward an edge turns you. */
 let mode = '', resume = false;
 function steer(m) { mode = m; sync(); $('aim').hidden = m !== 'lock'; if (m === 'edge') tell('Move the mouse toward an edge to turn. Press V to stop.'); if (m === 'lock') tell('Look with the mouse, walk with W A S D, click to take a book. Press Esc or V to stop.'); }
-function relock() { if (!resume) return; resume = false; capture(); }
-async function capture() { try { const p = canvas.requestPointerLock?.(); if (!canvas.requestPointerLock) throw 0; if (p) await p; } catch (e) { steer('edge'); } }
+/* The mouse is let go while you read, and taken back as soon as nothing is open any more, however it was closed: Close, Esc, walking off or a click on the room.
+   If the browser says no, that is not the end of it: the next click or key tries again. */
+const PANELS = ['dir', 'pile', 'film', 'menu', 'find'], reading = () => PANELS.some(p => !$(p).hidden) || held && !held.back;
+let quiet = false, handing = 0;
+function relock() { if (!resume || !open || reading() || document.pointerLockElement) return; capture(true); }
+function handBack() { if (!resume || handing) return; handing = setTimeout(() => { handing = 0; relock(); }, 0); }
+async function capture(again = false) { quiet = again; try { const p = canvas.requestPointerLock?.(); if (!canvas.requestPointerLock) throw 0; if (p) await p; } catch (e) { if (!again) steer('edge'); } }
+for (const k of ['pointerup', 'keydown']) addEventListener(k, () => handBack());
 function unlock() { if (mode === 'lock') { resume = true; document.exitPointerLock(); } }
-document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement === canvas) steer('lock'); else if (mode === 'lock') { mode = ''; $('aim').hidden = true; if (!resume) steer(''); } });
-document.addEventListener('pointerlockerror', () => { if (mode !== 'edge') steer('edge'); });
+document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement === canvas) { if (reading()) { mode = ''; resume = true; document.exitPointerLock(); return; } const back = resume; resume = false; if (back) { mode = 'lock'; sync(); $('aim').hidden = false; } else steer('lock'); } else if (mode === 'lock') { mode = ''; $('aim').hidden = true; if (!resume) steer(''); } });
+document.addEventListener('pointerlockerror', () => { if (mode !== 'edge' && !quiet) steer('edge'); });
 const toggleMouse = () => { canvas.focus(); keep('mouse', mode || resume ? '0' : '1'); if (mode) { resume = false; if (mode === 'lock') document.exitPointerLock(); steer(''); } else if (resume) { resume = false; steer(''); } else capture(); };
 document.addEventListener('mousemove', e => { if (mode !== 'lock' || held || !open) return; if (path && Math.abs(e.movementX) > 12) path = null; me.yaw -= Math.max(-90, Math.min(90, e.movementX)) * .0023; me.pitch = Math.max(-1.1, Math.min(1, me.pitch - Math.max(-90, Math.min(90, e.movementY)) * .0021)); });
 const toggleSound = () => { Sound.room(lookOf(F)); Sound.set(!Sound.on); sync(); canvas.focus(); };
@@ -571,7 +577,7 @@ const toggleSound = () => { Sound.room(lookOf(F)); Sound.set(!Sound.on); sync();
 const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem('pr-walk-' + k); localStorage.setItem('pr-walk-' + k, v); } catch (e) {} return null; };
 let who = WHO.includes(keep('who')) ? keep('who') : WHO[0], mapOn = keep('map') === '1', handsOn = keep('hands') !== '0', feel = '', feelTo = 0, glance = 0, glanceAt = 0, lastYaw = 0, swing = 0, lift0 = 1;
 const mood = (m, ms = 1600) => { feel = m; feelTo = performance.now() + ms; };
-const sync = () => { for (const b of document.querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', { map: mapOn, mouse: !!mode, sound: !!Sound.on, hands: handsOn }[b.dataset.t]); $('map').hidden = !open || !mapOn; $('hands').hidden = !open || !handsOn; };
+const sync = () => { for (const b of document.querySelectorAll('[data-t]')) b.setAttribute('aria-pressed', { map: mapOn, mouse: !!mode || resume, sound: !!Sound.on, hands: handsOn }[b.dataset.t]); $('map').hidden = !open || !mapOn; $('hands').hidden = !open || !handsOn; };
 const SWITCH = { map() { mapOn = !mapOn; keep('map', +mapOn); sync(); }, hands() { handsOn = !handsOn; keep('hands', +handsOn); sync(); }, mouse: () => { shut(); toggleMouse(); }, sound: () => toggleSound() };
 for (const b of document.querySelectorAll('[data-t]')) b.onclick = () => { SWITCH[b.dataset.t](); if (!b.closest('.panel')) canvas.focus(); };
 function be(w, quiet) { who = w; keep('who', w); show($('hands'), hands(w)); for (const b of document.querySelectorAll('.who button')) b.setAttribute('aria-pressed', b.dataset.w === w); $('bFace').setAttribute('aria-label', `You are ${cast[w].name}. Change character`); lift0 = 1; if (!quiet) { mood('grin', 1300); tell(`You are ${cast[w].name}. ${cast[w].line}`); } }
