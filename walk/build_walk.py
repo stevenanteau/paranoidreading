@@ -241,7 +241,7 @@ for x in SEC:
 nd = len(items)
 for t, g in theme.items(): tops.append([t, len(g)]); items += [done[e['id']] for e in sorted(g, key=surname)]
 rooms.append(dict(label='Behind the Locked Door', look='bunker', topics=tops, items=items, n=len(items), best=[], kind='gladio', locked=1, unit='files: the Gladio dossier and the academic articles',
-    blurb='Stay behind networks, the strategy of tension and what came after. Each file is stamped with the kind of claim it makes, not how good it is.'))
+    blurb='The Gladio dossier, then every academic article on the site. Dossier files are stamped with the kind of claim they make, not how good they are. Ask at the desk. Mind the forklift.'))
 print('picks', len(top), 'lone', len(lone), '| videos', len(art), '| dossier', len(DOS), 'loose', len(left), 'articles', len(papers))
 
 sheet.save(P(f'walk/atlas-{(n - 1) // 96}.webp'), quality=84, method=6)

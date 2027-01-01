@@ -6,6 +6,7 @@ import { furnish, pitOf } from './hall.js';
 import { curioSet } from './curios.js';
 import { FLOOR_LOOKS, floorSets } from './floors.js';
 import { STORE_LOOK, storeSet } from './store.js';
+import { VAULT_LOOK, vaultSet } from './vault.js';
 import { librarian } from './librarian.js';
 import { marxShelf } from './marx.js';
 
@@ -32,7 +33,7 @@ export const ROOMS = {
   }
 };
 
-export const LOOKS = { ...ROOMS, ...DEN_LOOKS, ...FLOOR_LOOKS, gallery: STORE_LOOK };
+export const LOOKS = { ...ROOMS, ...DEN_LOOKS, ...FLOOR_LOOKS, gallery: STORE_LOOK, bunker: VAULT_LOOK };
 const cache = {};                                  // textures are shared by every floor
 export async function loadLettering(id) { const N = LOOKS[id]; if (N.file && !N.loaded) { try { const f = new FontFace(N.file[0], `url(${N.file[1]})`, { weight: '100 900' }); document.fonts.add(await f.load()); } catch (e) {} N.loaded = true; } }
 
@@ -240,7 +241,7 @@ export function makeRooms({ scene, root, boxes, annex, signs, pins, solid, rende
     air(); sky.color.set(R.sky[0]); sky.groundColor.set(R.sky[1]); sky.intensity = R.sky[2]; sun.intensity = R.sun;
     pile(boxes.filter(b => !((id === 'dungeon' || R.open) && b[6] === '#151515') && !(R.open && b[6] === '#0b0b0b')).map(b => { if (R.wallH && (b[6] === '#1b1b1b' || b[6] === '#202020')) b = [b[0], R.wallH / 2, b[2], b[3], R.wallH, b[5], b[6]]; const p = R.paint[b[6]] || ['plain', b[6]]; return [...b.slice(0, 6), ...p]; }));
     pile(annex.map(b => [...b.slice(0, 6), ...(R.paint[b[6]] || ['plain', b[6]])]), false);
-    drawSigns(); if (pins.length) strings(); const set = { G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, flame, ticks, solid, unit, plane, rnd }; (DECOR[id] || (id === 'gallery' ? { gallery: () => storeSet(set) } : id in FLOOR_LOOKS ? floorSets({ G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, ticks, solid, unit, plane, rnd }) : sets())[id])(); if (G.curios) curioSet({ G, real, mirror, pile, basic, keep, ticks, unit, plane, wrap, tint: R === ROOMS.dungeon ? '#d8c6b4' : '#ffffff' }); if (id in ROOMS) furnish({ G, real, mirror, pile, basic, keep, halo, lamp, add, flame, ticks, solid }, id, G.hall, true); if (G.hall) { librarian(set, id); marxShelf(set, id, G.hall); } return R;
+    drawSigns(); if (pins.length) strings(); const set = { G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, flame, ticks, solid, unit, plane, rnd }; (DECOR[id] || (id === 'bunker' ? { bunker: () => vaultSet(set) } : id === 'gallery' ? { gallery: () => storeSet(set) } : id in FLOOR_LOOKS ? floorSets({ G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, ticks, solid, unit, plane, rnd }) : sets())[id])(); if (G.curios) curioSet({ G, real, mirror, pile, basic, keep, ticks, unit, plane, wrap, tint: R === ROOMS.dungeon ? '#d8c6b4' : '#ffffff' }); if (id in ROOMS) furnish({ G, real, mirror, pile, basic, keep, halo, lamp, add, flame, ticks, solid }, id, G.hall, true); if (G.hall) { librarian(set, id); marxShelf(set, id, G.hall); } return R;
   }
   return { dress, air, tick(t, eye, still) { const dt = Math.min(.1, (t - now) / 1000); now = t; ticks.eye?.copy(eye); for (const f of ticks) f(still ? 1000 : t, still ? 0 : dt); }, get room() { return R; } };
 }
