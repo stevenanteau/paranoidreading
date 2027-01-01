@@ -10,12 +10,13 @@ export const VAULT_LOOK = { font, file: ['Stardos Stencil', 'stardos-stencil.wof
   paint: { '#3b3b3b': ['metal', steel], '#777777': ['metal', ORANGE], '#141414': ['metal', '#2b302c'], '#2a2a2a': ['metal', '#3d463f'], '#0d0d0d': ['metal', '#262b27'], '#1a1a1a': ['metal', steel], '#101010': ['metal', '#3d463f'], '#1b1b1b': ['block', '#6d685e'], '#202020': ['block', '#6d685e'], '#0b0b0b': ['metal', '#2c2a27'], '#151515': ['metal', '#3a3733'], '#2b2b2b': ['metal', '#39413b'], '#0a0a0a': ['metal', '#22201d'], '#444444': ['metal', '#5d5a52'], '#e4e4e4': ['wood', '#a07a4c'], '#d7263d': ['metal', ORANGE], '#2c2c2c': ['cork', '#a0764e'], '#5e101c': ['metal', '#2b2824'], '#4d4d4d': ['metal', steel], '#3c3c3c': ['block', '#6d685e'] },
   pal: { red: ['#e8dcc0', '#1d1a15'], white: ['#e8dcc0', '#1d1a15'], film: ['#1d1a15', '#e8dcc0'], title: ['#1d1a15', '#e8b45a'], screen: ['#1d1a15', '#e8dcc0', ORANGE], plinth: ['#e8dcc0', '#1d1a15', '#a23c12'], wall: ['#1d1a15', '#e8dcc0', '#e8b45a'], door: ['#1d1a15', '#000', '#e8dcc0'] } };
 const note = (t, d, x, y, z, ry, w, h, text, link, ids) => ({ v: { t, d, q: no, note: text, link, ids }, x, y, z, ry, nx: Math.sin(ry), nz: Math.cos(ry), w, h });
-export const VAULT = [
+export const VAULT = NORTH => [                                   // the last two stand by the back wall, wherever the shelves have pushed it
+ 
   { ...note(SEMINAR.topic, `The seminar for ${MONTH}. Tuesdays, until somebody notices`, 23.9, 2.15, 3.4, -H, 5.2, 1.9, SEMINAR.note + ' Nobody in this class is allowed to say \u201cobviously\u201d.', 0, SEMINAR.ids) },
   note('The issue desk', 'Ring once', 6, 1.3, 6.15, Math.PI, 2.6, .8, 'Papers go out one at a time and come back in the same order. She has never lost one. File 314A does not count, she says, because it was not lost. She also keeps the finding aid, which is the guide to everything on these shelves.', ['Open the finding aid', 'https://paranoidreading.com/finding-aid/']),
   note('The string board', 'Nobody admits to starting it', -23.9, 2.9, 7.35, H, .9, .5, 'The historians say it proves nothing. The students say it is the best bibliography in the building. Both are right.'),
-  note('Past the chain', 'Uncatalogued', 0, .62, -10.7, 0, 1.9, .55, 'The papers stop here and the crates carry on. There is a list of what is in them. The list is in one of the crates.'),
-  note('The crate that hums', 'Do not open', -12.2, .75, -9.74, 0, 1.4, 1.4, 'It has been moved eleven times and is always found here. The label gives a weight, a date and a room number. There is no such room. It stops humming when you write that down.')
+  note('Past the chain', 'Uncatalogued', 0, .62, NORTH + .5, 0, 1.9, .55, 'The papers stop here and the crates carry on. There is a list of what is in them. The list is in one of the crates.'),
+  note('The crate that hums', 'Do not open', -10.65, .75, NORTH + 1.46, 0, 1.4, 1.4, 'It has been moved eleven times and is always found here. The label gives a weight, a date and a room number. There is no such room. It stops humming when you write that down.')
 ];
 
 export function vaultSet(kit) {
@@ -54,7 +55,7 @@ export function vaultSet(kit) {
   for (let z = NORTH - 1.2; z > FAR; z -= 1.5) { const gap = Math.round((NORTH - z) / 1.5) % 9 === 8; for (let i = 0; i < 14; i++) for (const s of [-1, 1]) { if (i > 1 && z < NORTH - 5 || gap && i < 1) continue; const x = s * (NAVE + .75 + i * 1.5), top = 4.2 + ((i * 7 + Math.round(-z * 1.7) * 3 + (s > 0 ? 5 : 0)) % 6) * .95; let y = 0; while (y < top) { const h = .9 + r() * .5; crate(x + (r() - .5) * .1, y, z + (r() - .5) * .1, 1.3 + r() * .12, h, 1.3 + r() * .12, (r() - .5) * .06); y += h; } } }
   /* loose ones, by the door and in the corners */
   for (const [x, z, w, h, a, y = 0] of [[-8.3, 6.9, 1.3, 1.15, .1], [-7, 7.1, 1, .9, -.2], [-8.1, 6.9, .9, .7, .35, 1.15], [-8.6, 5.5, .95, .8, .5], [22.6, 7.2, 1.2, 1.3, .1], [-22.7, -.2, 1.2, 1.2, .2], [12.6, 7.2, 1.2, 1, -.1], [12.5, 7.15, .8, .7, .3, 1], [-10.4, 7.2, 1.1, 1.3, 0]]) { crate(x, y, z, w, h, w, a); if (!y) block(x, z, w + .1, w + .1); }
-  crate(-12.2, 0, -10.5, 1.4, 1.4, 1.4, .04, .55, 2); block(-12.2, -10.5, 1.5, 1.5); const hum = halo(-12.2, .7, -9.7, 2.2, 1.7, '#8fe0c8', .2); ticks.push(t => { hum.material.opacity = ticks.eye && Math.hypot(ticks.eye.x + 12.2, ticks.eye.z + 9.7) < 2.6 ? .03 : .14 + .09 * Math.sin(t * .0021); });
+  crate(-10.65, 0, NORTH + .7, 1.4, 1.4, 1.4, .04, .55, 2); block(-10.65, NORTH + .7, 1.5, 1.5); const hum = halo(-10.65, .7, NORTH + 1.5, 2.2, 1.7, '#8fe0c8', .2); ticks.push(t => { hum.material.opacity = ticks.eye && Math.hypot(ticks.eye.x + 10.65, ticks.eye.z - NORTH - 1.5) < 2.6 ? .03 : .14 + .09 * Math.sin(t * .0021); });
   C.forEach((L, k) => { const m = keep(new T.InstancedMesh(unit, kinds[k], L.length)); L.forEach(([x, y, z, w, h, d, a, v], i) => { m.setMatrixAt(i, mid.compose(P.set(x, y, z), q0.setFromAxisAngle(up, a), Z.set(w, h, d))); m.setColorAt(i, col.setRGB(v, v, v)); }); m.frustumCulled = false; real.add(m); });
 
   /* ---------- roof: trusses, and a duct ---------- */

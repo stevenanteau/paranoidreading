@@ -204,7 +204,7 @@ if (ground) arrange({ SOUTH, box, signs, solid, art });
 if (!den && !ground) art.push(...({ bayou: BAYOU, alley: ALLEY })[lookFor(YEAR.label)] || []);
 if (den?.kind === 'picks') art.push(...CAFE);
 if (den?.kind === 'gallery') art.push(...STORE);
-if (huge) { art.push(...VAULT); SEMINAR.ids.forEach((id, k) => { const i = B.findIndex(b => b.id === id); if (i >= 0) put(i, 14.86, .875, 2.42 + k * .79, -Math.PI / 2, 1.5, true); }); }
+if (huge) { art.push(...VAULT(NORTH)); SEMINAR.ids.forEach((id, k) => { const i = B.findIndex(b => b.id === id); if (i >= 0) put(i, 14.86, .875, 2.42 + k * .79, -Math.PI / 2, 1.5, true); }); }
 return { no, up, down, den, WX, CEIL, NAVE, ROWGAP, art, doors, order, title: ground ? 'the library' : den ? den.label : YEAR.label, ROWS, NORTH, midZ, deepZ, boxes, annex, signs, solid, blocks, pins, slots: mySlots, west: !!R3[2], meshes: [], rowZ, hall, show: hall ? [DESK, ...hall.exhibits, ...marxSpots(hall), ...art] : [] };
 }
 for (let n = 0; n <= TOP + DENS.length; n++) FLOORS.push(makeFloor(n));
