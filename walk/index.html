@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk the Paranoid Library</title>
+<meta name="claude:search" content="A walkable 3D library for Paranoid Reading. Themed rooms hold podcast and author reading lists, and two floors upstairs hold the host's own reads from 2026 and 2025 with his reviews. Visitors move through dark aisles of face out book covers and film posters, pick titles up, read a summary, search, light up podcast reading lists and keep a pile. Three switchable rooms: a modern library, a torchlit medieval dungeon and a fluorescent basement case archive. Like a virtual bookshop or video store.">
+<meta name="description" content="Walk the stacks of Paranoid Reading in 3D: over 1,300 books and films, face out, shelved by topic."><meta property="og:title" content="Walk the Paranoid Library"><meta property="og:description" content="The whole reading list as a building you can walk through."><meta property="og:url" content="https://paranoidreading.com/walk/"><link rel="canonical" href="https://paranoidreading.com/walk/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Inter Tight";src:url(inter-tight.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:dark;--red:#d7263d;--hot:#f0566a;--ink:#ececec;--mid:#b4b4b4;--line:#3a3a3a;--bg:#0a0a0a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#050505;color:var(--ink);font:16px/1.5 "Inter Tight",Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+a{color:var(--hot)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none!important}
+#c.book{cursor:pointer}#c.drag{cursor:grabbing}
+.btn{background:var(--bg);border:1px solid var(--line);padding:0 14px;height:44px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:#fff}.btn.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:800}.btn.red:hover{background:#b81c31}
+#top{position:fixed;top:0;left:0;right:0;display:flex;gap:4px;padding:10px 14px;pointer-events:none;z-index:3;align-items:center}
+#top>*{pointer-events:auto;background:none;border:0;color:#fff;font-weight:800;height:44px;padding:0 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;text-shadow:0 0 6px #000,0 0 2px #000,0 1px 2px #000}
+#top>*:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--red)}
+#home{font-weight:900;margin-right:auto}#top #bHome{background:var(--red);text-shadow:none;height:36px;padding:0 14px;margin-right:6px}#top [data-t][aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--red)}
+#find{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));z-index:5}
+#q{width:100%;height:52px;font-size:18px;background:var(--bg);border:2px solid #fff;padding:0 16px;outline:none}
+#hits{background:var(--bg);border:2px solid #fff;border-top:0;max-height:56vh;overflow:auto}
+#hits button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #222;padding:9px 14px;cursor:pointer;line-height:1.25}
+#hits button:hover,#hits button.on{background:var(--red);color:#fff}
+#hits small,.pile small{display:block;font-size:13.5px;color:var(--mid)}#hits button:hover small,#hits button.on small{color:#fff}
+#hits p{margin:0;padding:10px 14px;color:var(--mid)}
+select{background:var(--bg);border:1px solid var(--line);height:44px;padding:0 10px;width:100%;cursor:pointer}select:hover{border-color:#fff}
+/* the top bar and status bar step aside while you walk */
+#top,#hud{transition:opacity .25s}#top.rest,#hud.rest{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+/* the status bar */
+#hud{position:fixed;left:50%;bottom:0;height:50px;transform:translateX(-50%);z-index:3;display:grid;grid-template-columns:84px 92px 84px;background:#191919;border-top:2px solid #4a4a4a}
+#hud>*{background:none;border:0;text-align:center}
+#hud b{display:block;font-weight:900;line-height:1}#hud small{display:block;font-size:12.5px;color:var(--mid);line-height:1.1}
+#bPile,#hKey{padding:0 6px}#bPile{cursor:pointer}#bPile:hover{background:#262626}#bPile b{font-size:25px;color:var(--hot);letter-spacing:-.03em}
+#hKey:hover{background:#262626}#hKey{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}#hKey svg{width:32px;height:21px;fill:none;stroke:#555;stroke-width:2}#hKey.on svg{fill:#f2b632;stroke:#f2b632}
+#bFace{position:relative;padding:0!important;cursor:pointer}#bFace canvas{position:absolute;left:2px;bottom:0;width:84px;height:90px;background:#0d0d0d;border:2px solid #4a4a4a;border-bottom:0;box-sizing:content-box;margin:0}#bFace:hover canvas{border-color:#fff}
+canvas.px{image-rendering:pixelated}
+#hands{position:fixed;left:53%;bottom:-2px;height:min(36vh,330px);aspect-ratio:132/96;pointer-events:none;z-index:1;will-change:transform}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.who button{background:#141414;border:2px solid var(--line);padding:0 0 9px;cursor:pointer;font-weight:800;line-height:1.15;text-align:center}.who canvas{display:block;width:100%;background:#0d0d0d;margin-bottom:8px}.who button:hover{border-color:#fff}.who [aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+#menu h3{font-size:18px;font-weight:900;margin:22px 0 8px}#menu .acts{margin:0}#menu [aria-pressed=true]{background:#ececec;color:#0a0a0a;border-color:#fff}#menu .who [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+#menu dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:15px}#menu dt{font-weight:800}#menu dd{margin:0;color:var(--mid)}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:4px solid var(--red);padding:76px 28px 28px;overflow:auto;z-index:4}
+.panel h2{font-size:32px;line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;overflow-wrap:anywhere}
+.panel .x{position:absolute;top:14px;right:14px}
+.panel p{margin:0 0 14px}.by{font-size:18px;font-weight:600}.mut{color:var(--mid);font-size:15px}
+.talk{font-size:20px;line-height:1.35;font-weight:600}.btn[disabled]{opacity:.35;cursor:default}#film .rv h2{font-size:28px}#film .rv{margin-top:14px;padding-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}.tags li{border:1px solid var(--line);padding:3px 9px;font-size:14px}
+.tags.on li{border-color:var(--red)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 14px}.acts .wide{grid-column:1/-1}
+.rv{border-top:3px solid var(--red);margin:20px 0;padding-top:12px}.rv h3{font-size:20px;font-weight:900;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px}.rv h3 span{white-space:nowrap}
+#dir h3{font-size:20px;font-weight:900;margin:22px 0 4px}
+#dir li button,.pile button.go{background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px;width:100%;min-height:36px;align-items:center;border-bottom:1px solid #222;line-height:1.25}
+#dir li button:hover,.pile button.go:hover{color:var(--hot)}#dir span{color:var(--mid)}
+#dir ul,.pile{list-style:none;margin:0;padding:0}
+.pile li{display:flex;gap:8px;align-items:center}.pile button.go{display:block}.pile .btn{height:36px;padding:0 10px}
+#map{position:fixed;left:14px;bottom:14px;width:150px;background:rgba(10,10,10,.85);border:1px solid var(--line);cursor:pointer;z-index:2}
+#pad{position:fixed;left:14px;bottom:14px;display:none;grid-template-columns:repeat(3,44px);gap:4px;z-index:2}
+#pad button{height:44px;background:rgba(10,10,10,.85);border:1px solid var(--line);font-weight:800;cursor:pointer;touch-action:none;user-select:none}
+#pad button:hover{border-color:#fff}#pad button.on{background:var(--red);border-color:var(--red);color:#fff}
+#aim{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000;pointer-events:none;z-index:2}
+#dusk{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.4s;z-index:1;background:radial-gradient(ellipse at 50% 55%,rgba(40,18,0,.12) 20%,rgba(8,4,0,.78) 95%)}#dusk.on{opacity:1}a.go{text-decoration:none;color:inherit;display:block;flex:1;padding:6px 0;border-bottom:1px solid #222;line-height:1.25}a.go:hover{color:var(--hot)}.pile [aria-pressed=true]{color:var(--hot);font-weight:700}#menu .pile [aria-pressed=true]{background:none}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}#fade.on{opacity:1}
+.tags button{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.tags button:hover{color:var(--hot)}
+#say{position:fixed;left:50%;bottom:102px;transform:translateX(-50%);background:rgba(10,10,10,.88);padding:7px 14px;font-weight:600;width:max-content;max-width:min(520px,86vw);text-align:center;pointer-events:none;z-index:2}
+#say:empty{display:none}
+#in{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,64px);background:linear-gradient(to right,rgba(5,5,5,.96) 36%,rgba(5,5,5,.1) 82%)}
+#in h1{font-size:clamp(40px,min(7vw,11vh),96px);line-height:.95;letter-spacing:-.03em;font-weight:900;margin:0 0 16px;max-width:9em}
+#in p{max-width:56ch;margin:0 0 20px;font-size:18px}
+#in .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#in .btn{height:52px;padding:0 26px;font-size:18px}
+#rooms{margin-bottom:16px}#in #rooms .btn{height:44px;padding:0 16px;font-size:16px}#in .who{width:min(430px,100%);margin:0 0 18px}#in #rooms:before,#in .lab{font-weight:800}#in .lab{margin:0 0 8px;font-size:16px}#rooms [aria-pressed=true]{border-color:#fff;background:#ececec;color:#0a0a0a}
+#load{color:var(--mid);font-size:15px}
+@media(max-width:600px) and (pointer:fine){#top{flex-wrap:wrap}#top #home{display:none}}
+@media(pointer:coarse){#top [data-t=mouse]{display:none}#pad{display:grid}#map{left:170px}}
+@media(max-width:760px){#map{display:none}#top:has(#bHome:not([hidden])) #home{display:none}#top #bHome{margin-right:auto}#hands{left:46%;height:22vh}#top{padding:8px 6px;gap:0}#top>*{padding:0 8px;white-space:nowrap;font-size:15px}#pad{bottom:100px}.panel{top:42%;background:rgba(10,10,10,.985);padding-top:64px;border-left:0;border-top:4px solid var(--red)}#in{overflow:auto;justify-content:flex-start;padding-top:9vh;background:rgba(5,5,5,.82)}}
+@media(pointer:coarse) and (max-width:760px){#say{bottom:206px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D library. Use W A S D or the arrow keys to walk, drag to look, click a cover to pick it up."></canvas>
+<div id="top" hidden><a id="home" href="https://paranoidreading.com/">Paranoid Reading</a><button id="bHome" hidden>Back to the library</button><button id="bFind">Find a title</button><button data-t="mouse" title="Look around without dragging (V)">Mouse look</button><button data-t="sound">Sound</button><button id="bMenu">Menu</button></div>
+<div id="find" hidden><input id="q" type="search" placeholder="Title or author" autocomplete="off" aria-label="Find a title or author"><div id="hits" hidden></div></div>
+<canvas id="map" width="300" height="420" hidden aria-label="Floor plan. Click to walk there."></canvas>
+<canvas id="hands" class="px" hidden aria-hidden="true"></canvas>
+<div id="pad" hidden role="group" aria-label="Walk"><button data-k="KeyQ" aria-label="Turn left" title="Turn left">Q</button><button data-k="KeyW" aria-label="Walk forward" title="Forward">W</button><button data-k="KeyE" aria-label="Turn right" title="Turn right">E</button><button data-k="KeyA" aria-label="Step left" title="Step left">A</button><button data-k="KeyS" aria-label="Walk back" title="Back">S</button><button data-k="KeyD" aria-label="Step right" title="Step right">D</button></div>
+<div id="say" role="status" hidden></div>
+<aside class="panel" id="book" hidden aria-label="Book in hand"></aside>
+<aside class="panel" id="film" hidden aria-label="On display"></aside>
+<aside class="panel" id="dir" hidden aria-label="Directory"></aside>
+<aside class="panel" id="pile" hidden aria-label="My pile"></aside>
+<div id="aim" hidden></div>
+<div id="hud" hidden>
+  <button id="bPile"><b>0</b><small>in my pile</small></button>
+  <button id="bFace" title="Change who you are"><canvas class="px"></canvas></button>
+  <button id="hKey" title="The key"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M12 5a10 10 0 1 0 9 14h6v5h6v-5h3v5h6V11H21A10 10 0 0 0 12 5Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" fill-rule="evenodd"/></svg><small>no key</small></button>
+</div>
+<aside class="panel" id="menu" hidden aria-label="Menu">
+  <button class="btn x">Close</button><h2>Menu</h2>
+  <h3>Go to</h3><select id="floor" aria-label="Go to a floor or room"></select><div class="acts" style="margin-top:8px"><button class="btn wide" id="bDir">Directory of every shelf</button><button class="btn red wide" id="bAsk">Ask the librarian for a book</button><button class="btn wide" id="bWeek">The Marxist shelf</button></div>
+  <h3>Stay a while</h3><div class="acts"><button class="btn" id="bSit">Sit and read</button><button class="btn" id="bRadio">Radio</button><button class="btn wide" id="bCase">The case of file 314A</button><button class="btn wide" id="bLink">Copy a link to this spot</button></div>
+  <h3>Light up a list</h3><select id="list" aria-label="Light up a reading list"><option value="">All the shelves</option></select>
+  <div id="look"><h3>Library style</h3><select id="room" aria-label="Library style"></select></div>
+  <h3>Who you are</h3><div class="who"></div>
+  <h3>Switches</h3><div class="acts"><button class="btn" data-t="sound">Sound</button><button class="btn" data-t="mouse">Mouse look</button><button class="btn" data-t="map">Map</button><button class="btn" data-t="hands">Show my hands</button></div>
+  <h3>Keys</h3><dl><dt>W A S D</dt><dd>Walk. Hold Shift to hurry</dd><dt>Q E</dt><dd>Turn</dd><dt>F R</dt><dd>Turn a book over, start or stop its spin</dd><dt>V M N</dt><dd>Mouse look, sound, map</dd><dt>C H</dt><dd>Change character, show or hide hands</dd><dt>X B J</dt><dd>Sit down or get up, radio, the case</dd><dt>G</dt><dd>Back to the library</dd><dt>/</dt><dd>Find a title</dd><dt>Esc</dt><dd>Show the buttons. So does moving the mouse to the top or bottom edge</dd></dl>
+</aside>
+<div id="dusk"></div><div id="fade"></div>
+<div id="in">
+  <h1>Walk the Paranoid Library</h1>
+  <p id="how">Every novel, book and film on file, face out. Walk with W A S D, drag to look around, and click a cover to take it off the shelf. The things on show can be clicked too. Two doors are locked, and a file is missing.</p>
+  <p class="lab">Who goes in?</p><div class="who"></div>
+  <p class="lab">Library style</p><div class="row" id="rooms" role="group" aria-label="Library style"></div>
+  <div class="row"><button class="btn red" id="go" disabled>Walk in</button><button class="btn" id="goSound" disabled>Walk in with sound</button><a class="btn" id="flat" href="https://paranoidreading.com/novels/">Browse as a list</a><span id="load">Unlocking the doors</span></div>
+</div>
+<script>
+/* The top bar and status bar show for a few seconds, then fade. They return at the screen edges, on a touch, on Tab or Esc, and when the pile, key or floor changes. */
+{
+  const $ = id => document.getElementById(id), bars = [$('top'), $('hud')], STAY = 3500; let timer;
+  const busy = () => !document.pointerLockElement && bars.some(b => b.matches(':hover')) || bars.some(b => b.querySelector(':focus-visible'));
+  const rest = () => { if (matchMedia('(pointer:coarse)').matches) return; if (busy()) return arm(); bars.forEach(b => b.classList.add('rest')); };
+  const arm = () => { clearTimeout(timer); timer = setTimeout(rest, STAY); };
+  const wake = () => { bars.forEach(b => b.classList.remove('rest')); arm(); };
+  addEventListener('pointermove', e => { if (!document.pointerLockElement && e.pointerType !== 'touch' && (e.clientY < 70 || e.clientY > innerHeight - 95)) wake(); }, true);
+  addEventListener('pointerdown', e => { if (e.pointerType === 'touch') wake(); }, true);
+  addEventListener('keydown', e => { if (['Tab', 'Escape', 'KeyM', 'KeyV', 'KeyC'].includes(e.code)) wake(); }, true);
+  document.addEventListener('pointerlockchange', wake);
+  const state = () => [$('bPile').textContent, $('hKey').className, $('bHome').hidden, $('top').hidden].join('|'); let last = state();
+  const seen = new MutationObserver(() => { const s = state(); if (s !== last) { last = s; wake(); } });
+  seen.observe($('bPile'), { childList: true, characterData: true, subtree: true });
+  for (const id of ['hKey', 'bHome', 'top']) seen.observe($(id), { attributes: true, attributeFilter: ['class', 'hidden'] });
+  wake();
+}
+</script>
+<script type="module" src="walk.js"></script>
+</body>
+</html>

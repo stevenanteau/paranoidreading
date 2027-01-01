@@ -14,6 +14,7 @@
   // [label, href, pattern that marks the link as current]
   var GROUPS = [
     ['Browse', [
+      ['Walk the Library, in 3D', '/walk/', '^/walk'],
       ['Fiction', '/novels/', '^/novels'],
       ['Film and TV', '/film-tv/', '^/film-tv'],
       ['Non-Fiction', '/nonfiction/', '^/nonfiction'],

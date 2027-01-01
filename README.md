@@ -22,6 +22,7 @@ GitHub Pages builds and serves this repo from branch `main`. `CNAME` points it a
 | `dossiers/gladio/` | Gladio Dossier | Long form dossier with graded holdings |
 | `curriculums/` | Pre-Made Curriculums | 99 themed routes plus 20 nonfiction shelves |
 | `library/` | Build a Curriculum | The curriculum builder. Old `#library?t=<topic>` links forward to The Index |
+| `walk/` | Walk the Library | The 3D library. `walk/refresh.py` runs every night from `.github/workflows/refresh-library.yml`. Large source covers are on the `walk-covers` branch |
 | `about/` | About | Statement of the lens, how to use the site, how entries are graded |
 | `404.html` | Not found | Keeps the sidebar and pre-fills the search |
 

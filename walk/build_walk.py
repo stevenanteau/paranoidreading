@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Rebuilds the walkable library from the live catalogue and Steven's Pagebound shelf.
+     python3 walk/fetch_pagebound.py   (optional: newest reads, scores and reviews)
+     python3 walk/fetch_covers.py      (optional: large covers from Open Library)
+     python3 walk/build_walk.py
+Reads  data/catalogue.json, data/covers.json, img/covers/, index.html (monthly picks), walk/pagebound.json,
+       walk/mine/ and walk/big/ (large covers, not kept in the repo; the two fetch scripts bring them back)
+Writes walk/library.json, walk/atlas-N.webp (shelf covers) and walk/large-N.webp (covers in the hand)"""
+import json, re, glob, os, html, zlib, collections, unicodedata
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+cat = json.load(open(P('data/catalogue.json'))); covers = json.load(open(P('data/covers.json')))
+topics = {t['id']: t for t in cat['topics']}; order = {t['id']: i for i, t in enumerate(cat['topics'])}
+fams = cat['families']
+CW, CH, SIZE, COLS, ROWS = 170, 256, 2048, 12, 8
+FONT = next((f for f in ['/usr/share/fonts/opentype/inter/InterDisplay-Black.otf',
+                         '/System/Library/Fonts/Helvetica.ttc', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'] if os.path.exists(f)), None)
+MINT = 6      # a topic needs this many books to earn its own shelf sign
+
+def shelve(kind):
+    es = [e for e in cat['entries'] if e['x'] == kind and e.get('pending') != 1]
+    groups = collections.OrderedDict()
+    if kind == 'screen':
+        for f in fams:
+            g = [e for e in es if topics[e['tp'][0]]['family'] == f]
+            if g: groups[f] = g
+        small = [k for k in groups if len(groups[k]) < MINT]
+        for k in small: groups['Fiction and Genre'].extend(groups.pop(k))
+        return groups
+    keep = {k for k, n in collections.Counter(e['tp'][0] for e in es).items() if n >= MINT}
+    got = collections.defaultdict(list); rest = []
+    for e in es:
+        t = next((t for t in e['tp'] if t in keep), None)
+        (got[t] if t else rest).append(e)
+    famrank = {f: i for i, f in enumerate(fams)}
+    if kind == 'novel': famrank['Fiction and Genre'] = -1; famrank['Forms and Traditions'] = 90
+    for t in sorted(got, key=lambda t: (famrank[topics[t]['family']], order[t])): groups[topics[t]['label']] = got[t]
+    if rest: groups['Loose Files'] = rest
+    return groups
+
+def surname(e):
+    by = re.sub(r'^(Dir\.|Created by|Ed\.)\s*', '', e.get('by') or 'zz')
+    by = re.split(r',| and | & ', by)[0].strip().split(' ')
+    return unicodedata.normalize('NFKD', by[-1]).lower(), e.get('y') or 9999
+
+CLOTH = [((22,22,22),(236,236,236),(215,38,61)), ((125,22,34),(236,236,236),(10,10,10)), ((228,228,228),(14,14,14),(215,38,61)),
+         ((58,58,60),(240,240,240),(215,38,61)), ((215,38,61),(12,12,12),(12,12,12))]
+def font(s): return ImageFont.truetype(FONT, s) if FONT else ImageFont.load_default()
+def wrap(d, text, f, w):
+    out, cur = [], ''
+    for word in text.split():
+        t = (cur + ' ' + word).strip()
+        if d.textlength(t, font=f) <= w or not cur: cur = t
+        else: out.append(cur); cur = word
+    return out + [cur]
+def placeholder(e, k=1, folder=False):
+    if folder: return casefile(e, k)
+    CW, CH = 170 * k, 256 * k; px = lambda v: round(v * k)
+    bg, fg, ac = CLOTH[zlib.crc32(e['id'].encode()) % len(CLOTH)]
+    im = Image.new('RGB', (px(170), px(256)), bg); d = ImageDraw.Draw(im); M = px(13)
+    title = e['t'].split(':')[0] if len(e['t']) > 60 else e['t']
+    for s in range(px(30), px(10), -1):
+        f = font(s); L = wrap(d, title.upper(), f, CW - 2 * M)
+        if len(L) * s * 1.02 < 150 * k and max(d.textlength(l, font=f) for l in L) <= CW - 2 * M: break
+    L = L[:9]; d.rectangle((M, px(14), CW - M, px(18)), fill=ac); y = px(28)
+    for l in L: d.text((M, y), l, font=f, fill=fg); y += int(s * 1.02)
+    f2 = font(px(12)); by = re.sub(r'^(Dir\.|Created by)\s*', '', e.get('by') or '')
+    B = wrap(d, by, f2, CW - 2 * M)[:3] if by else []; y = CH - px(16) - px(14) * len(B)
+    for l in B: d.text((M, y), l, font=f2, fill=fg); y += px(14)
+    return im
+MONO = next((f for f in ['/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', '/System/Library/Fonts/Menlo.ttc'] if os.path.exists(f)), FONT)
+def casefile(e, k):
+    px = lambda v: round(v * k); tone = [(188, 194, 196), (172, 180, 184), (201, 205, 205), (158, 168, 173)][zlib.crc32(e['id'].encode()) % 4]
+    im = Image.new('RGB', (px(170), px(256)), (20, 22, 23)); d = ImageDraw.Draw(im); off = zlib.crc32(e['t'].encode()) % 3 * 34
+    d.rounded_rectangle((px(8 + off), 0, px(78 + off), px(30)), px(5), fill=tone); d.rectangle((0, px(14), px(170), px(256)), fill=tone)
+    d.rectangle((px(14), px(34), px(156), px(178)), fill=(240, 242, 242)); ink = (22, 24, 26); red = (176, 24, 44)
+    for s in range(px(17), px(7), -1):
+        f = ImageFont.truetype(MONO, s); L = wrap(d, e['t'], f, px(126))
+        if len(L) * s * 1.18 < px(106) and max(d.textlength(l, font=f) for l in L) <= px(126): break
+    y = px(42)
+    for l in L[:12]: d.text((px(22), y), l, font=f, fill=ink); y += int(s * 1.18)
+    f = ImageFont.truetype(MONO, px(8)); y = px(152); who = ', '.join(str(x) for x in (e.get('by'), e.get('y')) if x)
+    for l in wrap(d, who, f, px(128))[:2]: d.text((px(22), y), l, font=f, fill=(70, 74, 78)); y += px(11)
+    g = (e.get('grade') or e.get('k') or 'File').upper(); f = ImageFont.truetype(MONO, px(11 if len(g) < 15 else 8)); w = d.textlength(g, font=f)
+    st = Image.new('RGBA', (int(w) + px(14), px(24)), (0, 0, 0, 0)); q = ImageDraw.Draw(st); q.rectangle((px(1), px(1), st.width - px(2), px(22)), outline=red + (235,), width=max(1, px(2))); q.text((px(7), px(6)), g, font=f, fill=red + (235,))
+    st = st.rotate(7, expand=True, resample=Image.BICUBIC); im.paste(st, (px(85) - st.width // 2, px(205) - st.height // 2), st); return im
+
+for f in glob.glob(P('walk/atlas-*.webp')) + glob.glob(P('walk/large-*.webp')) + glob.glob(P('walk/gallery-*.webp')): os.remove(f)
+MINE = json.load(open(P('walk/pagebound.json'))) if os.path.exists(P('walk/pagebound.json')) else []
+norm = lambda t: re.sub(r'[^a-z0-9 ]', '', unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode().lower()).strip()
+short = lambda t: re.sub(r'^(the|a|an) ', '', norm(re.split(r'[:(]|, or', t)[0]))
+last = lambda a: (norm(re.split(r',| and | & ', a or '')[0]).split(' ') or [''])[-1]
+mine_by = {(short(b['t']), last(b['by'])): b for b in MINE}
+def his(e): return mine_by.get((short(e['t']), last(e.get('by')))) if e['x'] != 'screen' else None
+cat_by = {(short(e['t']), last(e.get('by'))): e for e in cat['entries'] if e['x'] in ('novel', 'monograph') and e.get('pending') != 1}
+
+out, sections, sheet, n, used, hi = [], [], None, 0, 0, []
+index = {}
+def shelf(row, src, e, folder=False):                              # adds one book to the shelf sheets
+    global sheet, n, used
+    if n % (COLS * ROWS) == 0:
+        if sheet: sheet.save(P(f'walk/atlas-{n // 96 - 1}.webp'), quality=84, method=6)
+        sheet = Image.new('RGB', (SIZE, SIZE), (12, 12, 12))
+    if src:
+        im = Image.open(src).convert('RGB'); r = max(.5, min(1.0, im.width / im.height))
+        if im.width > 230: hi.append((n, src, r))
+        w, h = (CW, round(CW / r)) if r > CW / CH else (round(CH * r), CH)
+        im = ImageOps.fit(im, (w, h), Image.LANCZOS); used += 1
+    else: im = placeholder(e, 1, folder); w, h = CW, CH; row['ph'] = 1; hi.append((n, placeholder(e, 2.34, folder), CW / CH))
+    c = n % 96; sheet.paste(im, ((c % COLS) * CW, (c // COLS) * CH))
+    row.update(w=w, h=h, c='%02x%02x%02x' % im.crop((0, 0, 6, h)).resize((1, 1), Image.BOX).getpixel((0, 0))); out.append(row); n += 1
+def first(*ps): return next((p for p in ps if os.path.isfile(p)), None)
+
+for kind, label, path in (('novel', 'Fiction', 'novels'), ('monograph', 'Non-Fiction', 'nonfiction'), ('screen', 'Film and TV', 'film-tv')):
+    sec = {'label': label, 'path': path, 'topics': []}
+    for name, es in shelve(kind).items():
+        es.sort(key=surname); sec['topics'].append([name, len(es)])
+        for e in es:
+            m = his(e); index[e['id']] = n
+            row = dict(id=e['id'], t=e['t'], by=e.get('by', ''), y=e.get('y'), k=e['k'], s=e['s'], tg=(e.get('tg') or [])[:8], tp=[topics[t]['label'] for t in e['tp']])
+            if e.get('pl'): row['pl'] = sorted({p['n'] for p in e['pl']})
+            if e.get('note'): row['note'] = e['note']
+            shelf(row, first(P('walk/big', e['id'] + '.jpg'), P('img/covers', covers.get(e['id'], '-')), P('walk/mine', (m or {}).get('id', '-') + '.jpg')), e)
+    sections.append(sec)
+
+SYN = json.load(open(P('walk/synopses.json'))) if os.path.exists(P('walk/synopses.json')) else {}    # short synopses for his reads that are not in the catalogue
+def mine_row(b, e, rid, d=''):
+    row = dict(id=rid, mid=b['id'], t=b['t'], by=b['by'] or '', y=(e or {}).get('y') or b.get('y'), k=(e or {}).get('k', 'Book'), s=(e or {}).get('s') or SYN.get(b['t'], ''), tg=((e or {}).get('tg') or [])[:8], sc=b['sc'])
+    if d or b['fin']: row['d'] = d or b['fin'][-1]
+    if b['rv']: row['rv'] = b['rv']
+    if any(b.get('sub') or []): row['sub'] = b['sub']
+    if e: row['cat'] = [e['id'], {'novel': 'novels', 'monograph': 'nonfiction'}[e['x']]]
+    if e and e.get('pl'): row['pl'] = sorted({p['n'] for p in e['pl']})
+    return row
+
+# ---------- one floor for each of these years, newest first ----------
+YEARS = sorted({d[:4] for b in MINE for d in b['fin'] if d >= '2025'}, reverse=True)   # a floor for every year since 2025; a new one opens with the first book he finishes in it
+QUOTES = {'2026': ('One of my most rewarding reads of all time.', 'Stoner'), '2025': ('From page one to whatever the hell the last page was, Absurdistan hit perfectly for me.', 'Absurdistan')}
+MONTHS = 'January February March April May June July August September October November December'.split()
+reads = collections.defaultdict(dict)
+for b in MINE:
+    for d in b['fin']:
+        if d[:4] in YEARS: reads[d[:4]][b['id']] = (d, b)   # a reread in the same year keeps its last date
+floors = []
+for y in sorted(reads, reverse=True):
+    L = sorted(reads[y].values(), key=lambda x: (x[0] or '9', norm(x[1]['t']))); groups = collections.OrderedDict()
+    for d, b in L: groups.setdefault(MONTHS[int(d[5:7]) - 1], []).append((d, b))
+    sc = [b['sc'] for _, b in L if b['sc'] is not None]
+    fl = dict(label=y, topics=[[k, len(g)] for k, g in groups.items()], n=len(L), avg=round(sum(sc) / len(sc), 1) if sc else None, quote=QUOTES.get(y), start=n)
+    for k, g in groups.items():
+        for d, b in g:
+            e = cat_by.get((short(b['t']), last(b['by'])))
+            row = mine_row(b, e, f"my-{y.lower()}-{b['id'][:8]}", d)
+            shelf(row, first(P('walk/mine', b['id'] + '.jpg')), dict(id=b['id'], t=b['t'], by=b['by']))
+    best = sorted(range(fl['start'], n), key=lambda i: (-(out[i]['sc'] or 0), -sum(x or 0 for x in out[i].get('sub', [])), -len(out[i].get('rv', ''))))
+    fl['best'] = best[:2]; floors.append(fl)
+for e in cat['entries']:                             # his review also sits on the library's copy
+    m = his(e)
+    if m and e['id'] in index: out[index[e['id']]]['his'] = {k: m[k] for k in ('sc', 'sub', 'rv') if m.get(k)}
+
+# ---------- a room for each recommendation list ----------
+ROOMS = {'TrueAnon': 'backroom', 'Death Is Just Around the Corner': 'parlour', 'William T. Vollmann': 'boxcar', 'Ali Winston': 'rooftop', 'Plastic Pills': 'pharmacy',
+         '4th Reich Archaeology': 'dig', 'Ghost Stories for the End of the World': 'graveyard', 'Matt Christman': 'backyard', 'Eyes Wide Open': 'screens'}
+front = html.unescape(open(P('index.html')).read()); blurbs = dict(re.findall(r'x-list-card"><span class="x-pl">(.*?)</span><h3>.*?</h3><p>(.*?)</p>', front))
+where = [(s['label'], t) for s in sections for t, k in s['topics'] for _ in range(k)]
+rooms, shown = [], set()
+for name, look in ROOMS.items():
+    it = [i for i in range(len(where)) if name in out[i].get('pl', [])]; groups = collections.OrderedDict()
+    for i in it: groups.setdefault(where[i][1] if len(it) > 100 else where[i][0], []).append(i)
+    small = [g for g in groups if len(it) > 100 and len(groups[g]) < 9]; rest = [i for g in small for i in groups.pop(g)]
+    if rest: groups['And the rest'] = rest
+    items = [i for g in groups.values() for i in g]
+    best = sorted(items, key=lambda i: (i in shown, -len(out[i]['pl']), 'ph' in out[i], -len(out[i].get('tg', []))))[:2]
+    shown.update(best); rooms.append(dict(label=name, look=look, topics=[[g, len(v)] for g, v in groups.items()], items=items, n=len(items), best=best, blurb=blurbs.get(name, '')))
+
+# ---------- Steven's Picks: everything he scored 4.5 or more ----------
+extra = []                                           # titles that live only in a room
+def group(label, rows): extra.append(dict(label=label, topics=[[label, len(rows)]])); return rows
+top = sorted([b for b in MINE if (b['sc'] or 0) >= 4.5], key=lambda b: (-b['sc'], last(b['by']), norm(b['t']))); at, lone = {}, []
+for f in reversed(floors):
+    for i in range(f['start'], f['start'] + f['n']): at[out[i]['mid']] = i
+for b in top:
+    if b['id'] in at: continue
+    e = cat_by.get((short(b['t']), last(b['by']))); at[b['id']] = n; lone.append(b)
+    shelf(mine_row(b, e, 'pick-' + b['id'][:8]), first(P('walk/mine', b['id'] + '.jpg')), dict(id=b['id'], t=b['t'], by=b['by']))
+group("Steven\u2019s Picks", lone); five = [at[b['id']] for b in top if b['sc'] == 5]; near = [at[b['id']] for b in top if b['sc'] < 5]
+best = sorted(five, key=lambda i: (-sum(x or 0 for x in out[i].get('sub', [])), -len(out[i].get('rv', ''))))[:2]
+rooms.append(dict(label="Steven\u2019s Picks", look='study', topics=[['Five stars', len(five)], ['Four and a half stars', len(near)]], items=five + near, n=len(top), best=best, kind='picks', unit='books scored 4.5 or higher',
+    blurb='Every book I have scored four and a half stars or higher. Pick one up to read what I said about it.'))
+
+# ---------- the gallery: public videos from the channel ----------
+YT = json.load(open(P('walk/youtube.json'))) if os.path.exists(P('walk/youtube.json')) else []; art = []
+L = [v for v in YT if os.path.exists(P('walk/yt', v['id'] + '.jpg'))]
+if L:
+    w, h, cols = 640, 360, 3; rows_ = -(-len(L) // cols); sh = Image.new('RGB', (w * cols, h * rows_))
+    for q, v in enumerate(L):
+        im = Image.open(P('walk/yt', v['id'] + '.jpg')).convert('RGB'); sh.paste(ImageOps.fit(im, (w, h), Image.LANCZOS), (q % cols * w, q // cols * h))
+        art.append({**v, 'uv': [0, q % cols / cols, 1 - (q // cols + 1) / rows_, 1 / cols, 1 / rows_]})
+    sh.save(P('walk/gallery-0.webp'), quality=86, method=6)
+rooms.append(dict(label='YouTube Gallery', look='gallery', topics=[], items=[], n=len(art), best=[], kind='gallery', unit='videos', art=art, blurb=''))
+
+# ---------- behind the locked door: the Gladio dossier, then the articles ----------
+src = open(P('dossiers/gladio/index.html')).read(); SEC = json.loads(re.search(r'const SECTIONS = (\[.*?\]);\s*\n', src, re.S)[1]); DOS = json.loads(re.search(r'const ENTRIES = (\[.*?\]);\s*\n', src, re.S)[1])
+known = {short(e['t']): index[e['id']] for e in cat['entries'] if e['id'] in index}; art_by = {e['id']: e for e in cat['entries'] if e['x'] == 'article' and e.get('pending') != 1}; art_t = {norm(e['t']): e for e in art_by.values()}; done, papers, loose = {}, [], []
+def paper(e, d=None):
+    done[e['id']] = n; papers.append(e); row = dict(id=e['id'], t=e['t'], by=e.get('by', ''), y=e.get('y'), k=e['k'], s=e['s'], tg=(e.get('tg') or [])[:8], src=1)
+    for a in ('url', 'doi'):
+        if e.get(a): row[a] = e[a]
+    if e.get('pl'): row['pl'] = sorted({p['n'] for p in e['pl']})
+    if d: row.update(note=d['note'], grade=d['grade'])
+    shelf(row, None, {**e, 'grade': d and d['grade']}, True)
+held, left = collections.OrderedDict(), []
+for d in DOS:
+    i = known.get(short(d['title'])) if d['kind'] in ('Book', 'Novel', 'Film') or 'z-' + d['id'] not in art_by else None; e = art_by.get('z-' + d['id']) or art_t.get(norm(d['title']))
+    if i is None and e: i = done.get(e['id']); i = i if i is not None else (n, paper(e, d))[0]
+    if i is None: left.append(d)
+    held.setdefault(d['section'], []).append(i if i is not None else d['id'])
+theme = collections.OrderedDict()
+for e in art_by.values():
+    if e['id'] not in done: theme.setdefault(topics[e['tp'][0]]['label'] if e['tp'] else 'More papers', []).append(e)
+odd = [e for t in [t for t in theme if len(theme[t]) < 7] for e in theme.pop(t)]
+if odd: theme['More papers'] = theme.get('More papers', []) + odd
+for g in theme.values():
+    for e in sorted(g, key=surname): paper(e)
+group('Articles and Journals', papers); gone = {}
+for d in left:
+    gone[d['id']] = n; row = dict(id='gd-' + d['id'], t=d['title'], by=d['cite'], y=d.get('year'), k=d['kind'], s=d['note'], note=d.get('annotate', ''), grade=d['grade'], tg=[], src=1)
+    for a in ('url', 'doi'):
+        if d.get(a): row[a] = d[a]
+    shelf(row, None, dict(id=d['id'], t=d['title'], by='', y=d.get('year'), grade=d['grade']), True)
+group('Gladio Dossier', left); tops, items = [], []
+for x in SEC:
+    L = list(dict.fromkeys(i if isinstance(i, int) else gone[i] for i in held.get(x['id'], []))); tops.append([x['title'], len(L)]); items += L
+nd = len(items)
+for t, g in theme.items(): tops.append([t, len(g)]); items += [done[e['id']] for e in sorted(g, key=surname)]
+rooms.append(dict(label='Behind the Locked Door', look='bunker', topics=tops, items=items, n=len(items), best=[], kind='gladio', locked=1, unit='files: the Gladio dossier and the academic articles',
+    blurb='Stay behind networks, the strategy of tension and what came after. Each file is stamped with the kind of claim it makes, not how good it is.'))
+print('picks', len(top), 'lone', len(lone), '| videos', len(art), '| dossier', len(DOS), 'loose', len(left), 'articles', len(papers))
+
+sheet.save(P(f'walk/atlas-{(n - 1) // 96}.webp'), quality=84, method=6)
+
+# ---------- large covers, 20 to a sheet ----------
+LW, LH = 400, 600
+for k in range(0, len(hi), 20):
+    sh = Image.new('RGB', (LW * 5, LH * 4), (12, 12, 12))
+    for q, (i, src, r) in enumerate(hi[k:k + 20]):
+        w, h = (LW, round(LW / r)) if r > LW / LH else (round(LH * r), LH)
+        sh.paste(ImageOps.fit(src if isinstance(src, Image.Image) else Image.open(src).convert('RGB'), (w, h), Image.LANCZOS), (q % 5 * LW, q // 5 * LH)); out[i]['big'] = [k // 20, q, w, h]
+    sh.save(P(f'walk/large-{k // 20}.webp'), quality=80, method=5)
+front = open(P('index.html')).read()
+picks = []
+for m in re.finditer(r'(Book|Movie) of the Month · ([A-Z][a-z]+ \d{4}).*?#id=([\w-]+)', front, re.S):
+    if m[3] in index: picks.append([m[1], m[2], index[m[3]]])
+def board(names, k):
+    c = [i for i, b in enumerate(out) if not b.get('ph') and any(t in names for t in b.get('tp', []))]
+    step = max(1, len(c) // k); return c[::step][:k]
+pin = board({'Gladio and the Stay Behind Networks', 'The Strategy of Tension and the Years of Lead'}, 14)
+json.dump(dict(sections=sections, floors=floors, rooms=rooms, extra=extra, books=out, picks=picks, pin=pin, cell=[CW, CH, SIZE, COLS, ROWS]), open(P('walk/library.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print(n, 'shelved,', used, 'real covers,', (n - 1) // 96 + 1, 'sheets, picks', picks, 'pins', len(pin))
+print(len(hi), 'large covers', sum('his' in b for b in out), 'catalogue titles Steven has read')
+for s in floors + rooms: print(s['label'], s['topics'], s.get('avg', ''), [out[i]['t'] for i in s.get('best', [])])
