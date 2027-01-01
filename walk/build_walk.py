@@ -44,6 +44,7 @@ def surname(e):
     by = re.split(r',| and | & ', by)[0].strip().split(' ')
     return unicodedata.normalize('NFKD', by[-1]).lower(), e.get('y') or 9999
 
+AQUINO = {'z-E67LPDIG': (9, '1980, with Vallely'), 'z-GKZRJN58': (3, '1987')}      # on display in the warehouse: cover, line on the plinth
 CLOTH = [((22,22,22),(236,236,236),(215,38,61)), ((125,22,34),(236,236,236),(10,10,10)), ((228,228,228),(14,14,14),(215,38,61)),
          ((58,58,60),(240,240,240),(215,38,61)), ((215,38,61),(12,12,12),(12,12,12))]
 def font(s): return ImageFont.truetype(FONT, s) if FONT else ImageFont.load_default()
@@ -54,7 +55,12 @@ def wrap(d, text, f, w):
         if d.textlength(t, font=f) <= w or not cur: cur = t
         else: out.append(cur); cur = word
     return out + [cur]
+import sys; sys.path.insert(0, P('walk')); from paper_covers import cover as paper_cover
+COVER = {}                                                           # which of the ten generic covers each paper wears: they take turns along the shelf
 def placeholder(e, k=1, folder=False):
+    if e.get('ap') or e['id'] in AQUINO:
+        i = AQUINO.get(e['id'], (None, None))[0]; i = COVER.setdefault(e['id'], len(COVER)) if i is None else i
+        return paper_cover(e, i, 'ACADEMIC PAPER' if e.get('ap') else 'ARMY PAPER').resize((round(170 * k), round(256 * k)), Image.LANCZOS)
     if folder: return casefile(e, k)
     CW, CH = 170 * k, 256 * k; px = lambda v: round(v * k)
     bg, fg, ac = CLOTH[zlib.crc32(e['id'].encode()) % len(CLOTH)]
@@ -74,13 +80,11 @@ def casefile(e, k):
     px = lambda v: round(v * k); tone = [(188, 194, 196), (172, 180, 184), (201, 205, 205), (158, 168, 173)][zlib.crc32(e['id'].encode()) % 4]
     im = Image.new('RGB', (px(170), px(256)), (20, 22, 23)); d = ImageDraw.Draw(im); off = zlib.crc32(e['t'].encode()) % 3 * 34
     d.rounded_rectangle((px(8 + off), 0, px(78 + off), px(30)), px(5), fill=tone); d.rectangle((0, px(14), px(170), px(256)), fill=tone)
-    d.rectangle((px(14), px(34), px(156), px(178)), fill=(240, 242, 242)); ink = (22, 24, 26); red = (176, 24, 44); top = 42
-    if e.get('ap'):                                                 # an academic paper says so, in a navy band across the top of the sheet
-        d.rectangle((px(14), px(34), px(156), px(56)), fill=(20, 42, 84)); f = ImageFont.truetype(MONO, px(13)); t = 'ACADEMIC PAPER'; d.text((px(85) - d.textlength(t, font=f) / 2, px(38)), t, font=f, fill=(255, 255, 255)); top = 62
+    d.rectangle((px(14), px(34), px(156), px(178)), fill=(240, 242, 242)); ink = (22, 24, 26); red = (176, 24, 44)
     for s in range(px(17), px(7), -1):
         f = ImageFont.truetype(MONO, s); L = wrap(d, e['t'], f, px(126))
-        if len(L) * s * 1.18 < px(148 - top) and max(d.textlength(l, font=f) for l in L) <= px(126): break
-    y = px(top)
+        if len(L) * s * 1.18 < px(106) and max(d.textlength(l, font=f) for l in L) <= px(126): break
+    y = px(42)
     for l in L[:12]: d.text((px(22), y), l, font=f, fill=ink); y += int(s * 1.18)
     f = ImageFont.truetype(MONO, px(8)); y = px(152); who = ', '.join(str(x) for x in (e.get('by'), e.get('y')) if x)
     for l in wrap(d, who, f, px(128))[:2]: d.text((px(22), y), l, font=f, fill=(70, 74, 78)); y += px(11)
@@ -246,8 +250,8 @@ tops.append(['Press, magazines and reports', len(press)]); items += [done[e['id'
 for x in SEC:
     L = list(dict.fromkeys(i if isinstance(i, int) else gone[i] for i in held.get(x['id'], []))); tops.append(['Gladio dossier: ' + x['title'], len(L)]); items += L
 nap = sum(1 for i in items if out[i].get('ap'))
-rooms.append(dict(label='Behind the Locked Door', look='bunker', topics=tops, items=items, n=len(items), best=[], kind='gladio', locked=1, ap=nap, unit='files, most of them academic papers',
-    blurb=f'{nap} academic papers: journal articles, book chapters and theses, each marked with a navy band. Press and the Gladio dossier are on the shelves after them. Dossier files are stamped with the kind of claim they make, not how good they are. Ask at the desk. Mind the forklift.'))
+rooms.append(dict(label='Behind the Locked Door', look='bunker', topics=tops, items=items, n=len(items), best=[done[i] for i in AQUINO if i in done], show=[v[1] for i, v in AQUINO.items() if i in done], kind='gladio', locked=1, ap=nap, unit='files, most of them academic papers',
+    blurb=f'{nap} academic papers: journal articles, book chapters and theses, each with a navy band across the cover. Press and the Gladio dossier are on the shelves after them. Dossier files are stamped with the kind of claim they make, not how good they are. Ask at the desk. Mind the forklift.'))
 print('picks', len(top), 'lone', len(lone), '| videos', len(art), '| dossier', len(DOS), 'loose', len(left), 'articles', len(papers))
 
 sheet.save(P(f'walk/atlas-{(n - 1) // 96}.webp'), quality=84, method=6)

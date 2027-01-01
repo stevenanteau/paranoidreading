@@ -170,9 +170,9 @@ if (ground) for (const [x, w, text, style] of [[-3.9, 3.4, 'Fiction', 'red'], [3
 }
 if (hall) for (const [x, w, text, style] of [[-5.3, 3.6, 'Reading pit', 'red'], [5.9, 3.6, 'Evidence', 'white']]) { for (const f of [0, Math.PI]) signs.push({ w, h: .62, x, y: 3.5, z: hall.S + .3 + (f ? -.035 : .035), ry: f, style, text, big: 1 }); box(x, 3.5, hall.S + .3, w + .06, .68, .06, '#0a0a0a'); for (const k of [-1, 1]) box(x + k * w * .42, 4.15, hall.S + .3, .02, .7, .02, '#444444'); }
 /* monthly picks on plinths */
-(ground ? DB.picks.map(([kind, when, i]) => [kind + ' of the Month', when, i]) : YEAR.best.map(i => den?.kind === 'picks' ? ['Top marks', `${B[i].sc} out of 5`, i] : den ? ['Start here', B[i].pl.length > 1 ? `On ${B[i].pl.length} of the lists` : 'From this list', i] : B[i].sc == null ? ['Just finished', 'No score yet', i] : ['Top marks', `${B[i].sc} out of 5`, i])).forEach(([head, when, i], n) => {
-  const x = n ? 3.6 : -3.6, z = 1.2; box(x, .5, z, .85, 1, .6, '#e4e4e4'); box(x, 1.01, z, .89, .03, .64, '#d7263d');
-  put(i, x, 1.03, z + .02, 0, ground ? 2.3 : 1.6, true); solid.push([x - .43, z - .3, x + .43, z + .3]);
+(ground ? DB.picks.map(([kind, when, i]) => [kind + ' of the Month', when, i]) : YEAR.best.map((i, n) => huge ? ['On display', den.show[n], i] : den?.kind === 'picks' ? ['Top marks', `${B[i].sc} out of 5`, i] : den ? ['Start here', B[i].pl.length > 1 ? `On ${B[i].pl.length} of the lists` : 'From this list', i] : B[i].sc == null ? ['Just finished', 'No score yet', i] : ['Top marks', `${B[i].sc} out of 5`, i])).forEach(([head, when, i], n) => {
+  const x = huge ? 3.5 + n * 1.35 : n ? 3.6 : -3.6, z = 1.2; box(x, .5, z, .85, 1, .6, '#e4e4e4'); box(x, 1.01, z, .89, .03, .64, '#d7263d');
+  put(i, x, 1.03, z + .02, 0, ground ? 2.3 : huge ? 2.1 : 1.6, true); solid.push([x - .43, z - .3, x + .43, z + .3]);
   signs.push({ w: .8, h: .6, x, y: .55, z: z + .315, ry: 0, style: 'plinth', text: head, sub: when });
 });
 /* the board: covers joined with red string, on the west wall of the entrance */

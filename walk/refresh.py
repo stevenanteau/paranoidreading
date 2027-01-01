@@ -7,7 +7,7 @@ for f in ('fetch_pagebound.py', 'fetch_youtube.py'):
     try: print(f, 'ok' if subprocess.run([sys.executable, P('walk', f)], timeout=900).returncode == 0 else 'FAILED, kept the old list')
     except Exception as e: print(f, 'FAILED, kept the old list', str(e)[:80])
 h = hashlib.sha256()
-for f in ('data/catalogue.json', 'data/covers.json', 'index.html', 'dossiers/gladio/index.html', 'walk/pagebound.json', 'walk/youtube.json', 'walk/synopses.json', 'walk/build_walk.py'): h.update(open(P(f), 'rb').read())
+for f in ('data/catalogue.json', 'data/covers.json', 'index.html', 'dossiers/gladio/index.html', 'walk/pagebound.json', 'walk/youtube.json', 'walk/synopses.json', 'walk/build_walk.py', 'walk/paper_covers.py'): h.update(open(P(f), 'rb').read())
 now, mark = h.hexdigest(), P('walk/built.txt'); was = open(mark).read().strip() if os.path.exists(mark) else ''
 if now == was: print('Nothing new.'); raise SystemExit
 if '--mark' not in sys.argv: subprocess.run([sys.executable, P('walk/build_walk.py')], check=True)
