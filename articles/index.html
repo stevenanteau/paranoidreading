@@ -43,6 +43,7 @@ a{color:var(--red)}
 .x-entry:hover{border-color:var(--gray)}
 .x-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gray)}
 .x-top .x-k{color:var(--red)}
+.x-acad{display:inline-block;background:#142a54;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;margin-right:8px}
 .x-yrb{font-size:13px;color:var(--ink);letter-spacing:.04em}
 .x-title{font-size:19px;line-height:1.15;font-weight:800;letter-spacing:-.015em;margin:2px 0 0;color:var(--ink);overflow-wrap:anywhere}
 .x-by{font-size:14px;color:var(--ink2)}
@@ -79,7 +80,7 @@ a{color:var(--red)}
   <div class="x-head">
     <p class="x-eyebrow">Exhibit D · Papers, journals, press and reportage</p>
     <h1>Articles and Journals</h1>
-    <p class="x-lede">Peer reviewed papers, parapolitical journals, investigative reportage and the press record, from the 1990 Gladio revelations to now.</p>
+    <p class="x-lede">Academic papers, parapolitical journals, investigative reportage and the press record, from the 1990 Gladio revelations to now. Journal articles, book chapters and theses carry an “Academic paper” label. <a href="#k=Academic%20papers" id="onlyAp">Show only the academic papers</a>.</p>
   </div>
   <form class="x-filters" id="filters" onsubmit="return false" role="search" aria-label="Filter Articles and Journals">
     <div class="x-f q"><label for="fQ">Search</label><input id="fQ" type="search" placeholder="Title, summary, keyword…" autocomplete="off"></div>
@@ -124,6 +125,8 @@ opts($('fKw'), counted(e => e.kw).sort((a, b) => a[0].localeCompare(b[0])), 'All
 const lists = counted(e => (e.pl || []).map(p => p.n)).sort((a, b) => b[1] - a[1]);
 if (lists.length) opts($('fPl'), lists, 'Any list'); else $('wPl').style.display = 'none';
 opts($('fKind'), counted(e => e.k).sort((a, b) => b[1] - a[1]), 'All types');
+$('onlyAp').onclick = ev => { ev.preventDefault(); $('fKind').value = 'Academic papers'; $('fKind').dispatchEvent(new Event('change', {bubbles: true})); };
+$('fKind').options[0].after(new Option('Academic papers, all kinds (' + DATA.filter(e => e.ap).length + ')', 'Academic papers'));
 const grades = counted(e => e.g).sort((a, b) => b[1] - a[1]);
 if (grades.length > 1) opts($('fGrade'), grades, 'Any evidence'); else $('wGrade').style.display = 'none';
 const countries = counted(e => e.c ? e.c.split(' / ') : null).sort((a, b) => b[1] - a[1]);
@@ -146,7 +149,7 @@ function filtered() {
     toks.every(t => e._h.includes(t)) &&
     (!a || norm(e.by).includes(a)) &&
     (!y0 || (e.y && e.y >= y0)) && (!y1 || (e.y && e.y <= y1)) &&
-    (!s.kw || (e.kw || []).includes(s.kw)) && (!s.k || e.k === s.k) && (!s.g || e.g === s.g) &&
+    (!s.kw || (e.kw || []).includes(s.kw)) && (!s.k || (s.k === 'Academic papers' ? e.ap : e.k === s.k)) && (!s.g || e.g === s.g) &&
     (!s.c || (e.c || '').split(' / ').includes(s.c)) && (!s.pl || (e.pl || []).some(p => p.n === s.pl)));
   const tk = e => norm(e.t).replace(/^(the|a|an) /, '');
   const ak = e => norm(e._p[0] || e.by || '~').split(' ').slice(-1)[0];
@@ -167,7 +170,7 @@ function card(e) {
   if (e.c) meta.push(esc(e.c));
   if (e.g && e.g !== 'Fiction') meta.push('Evidence: <b>' + esc(e.g) + '</b>');
   return '<article class="x-entry">' +
-    '<div class="x-top"><span class="x-k">' + esc(e.k) + '</span><span class="x-yrb">' + yr(e.y) + '</span></div>' +
+    '<div class="x-top"><span class="x-k">' + (e.ap ? '<b class="x-acad">Academic paper</b>' : '') + esc(e.k) + '</span><span class="x-yrb">' + yr(e.y) + '</span></div>' +
     '<h3 class="x-title">' + esc(e.t) + '</h3>' + (e._p.length ? byHtml : by) +
     '<p class="x-sum' + (e.pending ? ' pend' : '') + '">' + esc(e.s) + '</p>' +
     (meta.length ? '<div class="x-meta">' + meta.join(' · ') + '</div>' : '') +

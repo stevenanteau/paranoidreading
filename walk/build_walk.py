@@ -74,11 +74,13 @@ def casefile(e, k):
     px = lambda v: round(v * k); tone = [(188, 194, 196), (172, 180, 184), (201, 205, 205), (158, 168, 173)][zlib.crc32(e['id'].encode()) % 4]
     im = Image.new('RGB', (px(170), px(256)), (20, 22, 23)); d = ImageDraw.Draw(im); off = zlib.crc32(e['t'].encode()) % 3 * 34
     d.rounded_rectangle((px(8 + off), 0, px(78 + off), px(30)), px(5), fill=tone); d.rectangle((0, px(14), px(170), px(256)), fill=tone)
-    d.rectangle((px(14), px(34), px(156), px(178)), fill=(240, 242, 242)); ink = (22, 24, 26); red = (176, 24, 44)
+    d.rectangle((px(14), px(34), px(156), px(178)), fill=(240, 242, 242)); ink = (22, 24, 26); red = (176, 24, 44); top = 42
+    if e.get('ap'):                                                 # an academic paper says so, in a navy band across the top of the sheet
+        d.rectangle((px(14), px(34), px(156), px(56)), fill=(20, 42, 84)); f = ImageFont.truetype(MONO, px(13)); t = 'ACADEMIC PAPER'; d.text((px(85) - d.textlength(t, font=f) / 2, px(38)), t, font=f, fill=(255, 255, 255)); top = 62
     for s in range(px(17), px(7), -1):
         f = ImageFont.truetype(MONO, s); L = wrap(d, e['t'], f, px(126))
-        if len(L) * s * 1.18 < px(106) and max(d.textlength(l, font=f) for l in L) <= px(126): break
-    y = px(42)
+        if len(L) * s * 1.18 < px(148 - top) and max(d.textlength(l, font=f) for l in L) <= px(126): break
+    y = px(top)
     for l in L[:12]: d.text((px(22), y), l, font=f, fill=ink); y += int(s * 1.18)
     f = ImageFont.truetype(MONO, px(8)); y = px(152); who = ', '.join(str(x) for x in (e.get('by'), e.get('y')) if x)
     for l in wrap(d, who, f, px(128))[:2]: d.text((px(22), y), l, font=f, fill=(70, 74, 78)); y += px(11)
@@ -214,6 +216,7 @@ def paper(e, d=None):
     for a in ('url', 'doi'):
         if e.get(a): row[a] = e[a]
     if e.get('pl'): row['pl'] = sorted({p['n'] for p in e['pl']})
+    if e.get('ap'): row.update(ap=1, pub=(e.get('src') or '').split(', vol')[0].split('. vol')[0][:90])
     if d: row.update(note=d['note'], grade=d['grade'])
     shelf(row, None, {**e, 'grade': d and d['grade']}, True)
 held, left = collections.OrderedDict(), []
@@ -224,11 +227,13 @@ for d in DOS:
     held.setdefault(d['section'], []).append(i if i is not None else d['id'])
 theme = collections.OrderedDict()
 for e in art_by.values():
-    if e['id'] not in done: theme.setdefault(topics[e['tp'][0]]['label'] if e['tp'] else 'More papers', []).append(e)
+    if e['id'] not in done and e.get('ap'): theme.setdefault(topics[e['tp'][0]]['label'] if e['tp'] else 'More papers', []).append(e)
 odd = [e for t in [t for t in theme if len(theme[t]) < 7] for e in theme.pop(t)]
 if odd: theme['More papers'] = theme.get('More papers', []) + odd
+press = [e for e in art_by.values() if e['id'] not in done and not e.get('ap')]
 for g in theme.values():
     for e in sorted(g, key=surname): paper(e)
+for e in sorted(press, key=surname): paper(e)
 group('Articles and Journals', papers); gone = {}
 for d in left:
     gone[d['id']] = n; row = dict(id='gd-' + d['id'], t=d['title'], by=d['cite'], y=d.get('year'), k=d['kind'], s=d['note'], note=d.get('annotate', ''), grade=d['grade'], tg=[], src=1)
@@ -236,12 +241,13 @@ for d in left:
         if d.get(a): row[a] = d[a]
     shelf(row, None, dict(id=d['id'], t=d['title'], by='', y=d.get('year'), grade=d['grade']), True)
 group('Gladio Dossier', left); tops, items = [], []
-for x in SEC:
-    L = list(dict.fromkeys(i if isinstance(i, int) else gone[i] for i in held.get(x['id'], []))); tops.append([x['title'], len(L)]); items += L
-nd = len(items)
 for t, g in theme.items(): tops.append([t, len(g)]); items += [done[e['id']] for e in sorted(g, key=surname)]
-rooms.append(dict(label='Behind the Locked Door', look='bunker', topics=tops, items=items, n=len(items), best=[], kind='gladio', locked=1, unit='files: the Gladio dossier and the academic articles',
-    blurb='The Gladio dossier, then every academic article on the site. Dossier files are stamped with the kind of claim they make, not how good they are. Ask at the desk. Mind the forklift.'))
+tops.append(['Press, magazines and reports', len(press)]); items += [done[e['id']] for e in sorted(press, key=surname)]; np = len(items)
+for x in SEC:
+    L = list(dict.fromkeys(i if isinstance(i, int) else gone[i] for i in held.get(x['id'], []))); tops.append(['Gladio dossier: ' + x['title'], len(L)]); items += L
+nap = sum(1 for i in items if out[i].get('ap'))
+rooms.append(dict(label='Behind the Locked Door', look='bunker', topics=tops, items=items, n=len(items), best=[], kind='gladio', locked=1, ap=nap, unit='files, most of them academic papers',
+    blurb=f'{nap} academic papers: journal articles, book chapters and theses, each marked with a navy band. Press and the Gladio dossier are on the shelves after them. Dossier files are stamped with the kind of claim they make, not how good they are. Ask at the desk. Mind the forklift.'))
 print('picks', len(top), 'lone', len(lone), '| videos', len(art), '| dossier', len(DOS), 'loose', len(left), 'articles', len(papers))
 
 sheet.save(P(f'walk/atlas-{(n - 1) // 96}.webp'), quality=84, method=6)
