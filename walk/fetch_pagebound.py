@@ -35,6 +35,12 @@ for b in books.values():
         if im.width > 640: im = im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS)
         im.save(p, quality=86)
     except Exception as x: print('no cover', b['t'], str(x)[:60])
+# Pagebound's own genre labels, asked for once per book. build_walk.py uses them to keep self help out.
+old = {b['id']: b['tags'] for b in json.load(open(P('walk/pagebound.json'))) if 'tags' in b} if os.path.exists(P('walk/pagebound.json')) else {}
+for b in books.values():
+    if b['id'] in old: b['tags'] = old[b['id']]; continue
+    try: b['tags'] = [t['name'] for t in json.loads(get('https://prod-pagebound-api.onrender.com/api/v1/books/' + b['id']))['book']['tags']]; time.sleep(.4)
+    except Exception as x: print('no labels yet', b['t'], str(x)[:60])
 if len(books) < 200: raise SystemExit('Pagebound sent too little, so the old list stays')
 json.dump(list(books.values()), open(P('walk/pagebound.json'), 'w'), ensure_ascii=False, indent=0)
 print(len(books), 'books,', sum(bool(b['rv']) for b in books.values()), 'written reviews,', len(os.listdir(P('walk/mine'))), 'covers')

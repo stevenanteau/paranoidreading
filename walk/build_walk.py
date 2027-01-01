@@ -88,6 +88,12 @@ def casefile(e, k):
 
 for f in glob.glob(P('walk/atlas-*.webp')) + glob.glob(P('walk/large-*.webp')) + glob.glob(P('walk/gallery-*.webp')): os.remove(f)
 MINE = json.load(open(P('walk/pagebound.json'))) if os.path.exists(P('walk/pagebound.json')) else []
+# Steven wants no self help anywhere in the library, no matter what. Pagebound's labels catch most of it, the words below catch titles
+# it has not labelled, and a book with no labels fetched yet waits until the next night.
+SELF_LABEL = {'Self-Help', 'Personal Development', 'Productivity'}
+SELF_TITLE = re.compile(r"\b(ikigai|kaizen|lykke|lagom|hygge|morning routine|habits?|productivity|self.help|self.improvement|mindset|life.changing|how to win friends|clean house & mind)\b", re.I)
+self_help = lambda b: bool(SELF_LABEL & set(b.get('tags') or [])) or bool(SELF_TITLE.search(b['t'])) or 'tags' not in b
+OUT = [b['t'] for b in MINE if self_help(b)]; MINE = [b for b in MINE if not self_help(b)]; print('Kept out:', '; '.join(OUT))
 norm = lambda t: re.sub(r'[^a-z0-9 ]', '', unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode().lower()).strip()
 short = lambda t: re.sub(r'^(the|a|an) ', '', norm(re.split(r'[:(]|, or', t)[0]))
 last = lambda a: (norm(re.split(r',| and | & ', a or '')[0]).split(' ') or [''])[-1]

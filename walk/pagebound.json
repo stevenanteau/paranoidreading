@@ -13,6 +13,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics",
+"Political",
+"Speculative Fiction",
+"Dystopian"
 ]
 },
 {
@@ -29,6 +39,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Magical Realism"
 ]
 },
 {
@@ -47,6 +65,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Space",
+"AI",
+"Speculative Fiction"
 ]
 },
 {
@@ -65,6 +92,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics",
+"Space",
+"AI",
+"Alien"
 ]
 },
 {
@@ -83,6 +120,16 @@ null
 5.0,
 4.5,
 5.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Mystery",
+"Thriller",
+"Suspense",
+"Women",
+"Crime"
 ]
 },
 {
@@ -101,6 +148,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Satire"
 ]
 },
 {
@@ -120,6 +174,18 @@ null
 4.5,
 4.0,
 3.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Science Fiction",
+"Dystopian",
+"Political",
+"Police",
+"Psychological",
+"Crime"
 ]
 },
 {
@@ -138,6 +204,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Contemporary",
+"Magical Realism"
 ]
 },
 {
@@ -156,6 +230,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Horror",
+"Science Fiction",
+"Cosmic",
+"Spy/Espionage"
 ]
 },
 {
@@ -174,6 +257,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Science Fiction",
+"Dystopian",
+"Alien"
 ]
 },
 {
@@ -192,6 +284,16 @@ null
 5.0,
 5.0,
 4.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Classics",
+"Dark",
+"Gore",
+"Satire"
 ]
 },
 {
@@ -210,6 +312,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Zombie",
+"Apocalyptic",
+"Religion"
 ]
 },
 {
@@ -228,6 +339,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Historical Fiction",
+"Crime"
 ]
 },
 {
@@ -246,6 +364,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Religion & Spirituality"
 ]
 },
 {
@@ -264,6 +387,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Adult",
+"Horror"
 ]
 },
 {
@@ -280,6 +408,18 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Classics",
+"Literary",
+"1900's",
+"Political",
+"Satire",
+"Class",
+"Dystopian"
 ]
 },
 {
@@ -298,6 +438,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story",
+"Adult",
+"Classics",
+"Horror"
 ]
 },
 {
@@ -316,6 +463,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Horror",
+"Speculative Fiction",
+"Climate",
+"Nature",
+"Gore"
 ]
 },
 {
@@ -334,6 +492,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Political"
 ]
 },
 {
@@ -352,6 +517,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Psychology",
+"Mental Health",
+"Productivity",
+"Personal Development"
 ]
 },
 {
@@ -370,6 +544,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Horror",
+"Classics",
+"Cosmic",
+"Alien",
+"Ancient"
 ]
 },
 {
@@ -388,6 +572,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Mystery",
+"Magical Realism",
+"Surrealism",
+"Adventure"
 ]
 },
 {
@@ -406,6 +600,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Historical Fiction",
+"Dark Academia",
+"Race & Ethnicity",
+"Political"
 ]
 },
 {
@@ -422,7 +626,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "a27c9d2c-dd22-4bd8-bd1f-ef23189029c8",
@@ -440,6 +645,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Thriller",
+"Dystopian"
 ]
 },
 {
@@ -458,6 +671,19 @@ null
 3.5,
 2.5,
 2.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Fantasy",
+"Medieval",
+"Devil",
+"Adventure",
+"Found Family",
+"Gore",
+"Religion"
 ]
 },
 {
@@ -477,6 +703,12 @@ null
 3.5,
 3.5,
 4.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction"
 ]
 },
 {
@@ -495,6 +727,12 @@ null
 3.0,
 2.5,
 2.5
+],
+"tags": [
+"Fiction",
+"Adult",
+"Thriller",
+"Crime"
 ]
 },
 {
@@ -511,6 +749,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Politics",
+"History"
 ]
 },
 {
@@ -529,6 +773,13 @@ null
 4.0,
 1.5,
 1.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy"
 ]
 },
 {
@@ -548,6 +799,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Historical Fiction",
+"Classics"
 ]
 },
 {
@@ -566,6 +824,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Historical Fiction",
+"Crime"
 ]
 },
 {
@@ -584,6 +849,12 @@ null
 3.0,
 3.0,
 2.5
+],
+"tags": [
+"Fiction",
+"Adult",
+"Thriller",
+"Crime"
 ]
 },
 {
@@ -600,6 +871,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Fantasy",
+"Suspense"
 ]
 },
 {
@@ -616,6 +895,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Essay Collection",
+"Adult",
+"Memoir & Autobiography",
+"Humor"
 ]
 },
 {
@@ -634,6 +920,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"YA",
+"Horror",
+"Thriller",
+"Paranormal",
+"Coming of Age"
 ]
 },
 {
@@ -650,6 +945,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics",
+"Dystopian",
+"Class"
 ]
 },
 {
@@ -668,6 +972,16 @@ null
 5.0,
 5.0,
 5.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Literary",
+"Western",
+"Adventure",
+"Historical"
 ]
 },
 {
@@ -686,6 +1000,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Food & Cooking",
+"Crime"
 ]
 },
 {
@@ -704,6 +1027,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Philosophy",
+"Politics",
+"Macroeconomics",
+"Political",
+"Theory"
 ]
 },
 {
@@ -722,6 +1054,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Memoir & Autobiography",
+"Self-Help"
 ]
 },
 {
@@ -740,6 +1078,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"True Crime",
+"Politics",
+"Political"
 ]
 },
 {
@@ -758,6 +1103,14 @@ null
 4.0,
 3.5,
 3.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"YA",
+"Classics",
+"Thriller",
+"Crime"
 ]
 },
 {
@@ -774,6 +1127,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Humor",
+"Dark"
 ]
 },
 {
@@ -792,6 +1153,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Magical Realism",
+"Mental Health",
+"Coming of Age"
 ]
 },
 {
@@ -810,6 +1181,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Thriller"
 ]
 },
 {
@@ -828,6 +1206,12 @@ null
 5.0,
 null,
 5.0
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Philosophy",
+"Politics"
 ]
 },
 {
@@ -846,6 +1230,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Thriller",
+"Mystery"
 ]
 },
 {
@@ -864,6 +1255,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Neurodivergent"
 ]
 },
 {
@@ -880,6 +1279,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Middle Grade",
+"Horror",
+"Fantasy",
+"Motherhood"
 ]
 },
 {
@@ -896,7 +1303,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "9e59843f-2787-46c2-9c2b-30f8012c7834",
@@ -912,7 +1320,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "9fd790a0-31c4-4fa6-954e-d2caafa6442d",
@@ -930,6 +1339,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story",
+"Adult",
+"Horror",
+"Classics",
+"Cosmic",
+"Monster",
+"1900's"
 ]
 },
 {
@@ -948,6 +1367,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Mystery",
+"Magical Realism",
+"Surrealism",
+"Crime"
 ]
 },
 {
@@ -966,6 +1395,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Thriller",
+"Action",
+"Dystopian",
+"Conspiracy"
 ]
 },
 {
@@ -984,6 +1423,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Contemporary",
+"Literary",
+"Cozy",
+"Family",
+"Domestic",
+"Slice of Life"
 ]
 },
 {
@@ -1002,6 +1452,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Business, Finance & Economics",
+"Self-Help"
 ]
 },
 {
@@ -1018,6 +1474,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Personal Development",
+"Professional/Career",
+"Productivity"
 ]
 },
 {
@@ -1036,6 +1500,14 @@ null
 4.5,
 4.5,
 4.0
+],
+"tags": [
+"Fiction",
+"Comic & Graphic Novel",
+"Adult",
+"Fantasy",
+"Classics",
+"Adventure"
 ]
 },
 {
@@ -1052,6 +1524,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Feminism"
 ]
 },
 {
@@ -1068,6 +1548,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Science & Technology"
 ]
 },
 {
@@ -1086,7 +1572,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "c85b745d-559a-4942-b7c6-db227d2885e6",
@@ -1104,6 +1591,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Mystery",
+"Crime",
+"Historical"
 ]
 },
 {
@@ -1122,6 +1617,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Philosophy",
+"Personal Development",
+"Leadership",
+"Professional/Career"
 ]
 },
 {
@@ -1140,6 +1644,12 @@ null
 4.0,
 4.0,
 3.5
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Science & Technology",
+"Business, Finance & Economics"
 ]
 },
 {
@@ -1156,6 +1666,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Mystery",
+"Crime"
 ]
 },
 {
@@ -1174,6 +1691,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy",
+"Dystopian",
+"Queer/LGBTQIA+"
 ]
 },
 {
@@ -1190,6 +1716,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics",
+"Dystopian",
+"Conspiracy",
+"Class"
 ]
 },
 {
@@ -1208,6 +1744,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Adult",
+"Horror"
 ]
 },
 {
@@ -1224,6 +1765,18 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Thriller",
+"Mental Health",
+"Political",
+"Psychological",
+"Taboo",
+"Suspense"
 ]
 },
 {
@@ -1242,6 +1795,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Vampire",
+"Sapphic",
+"Queer/LGBTQIA+"
 ]
 },
 {
@@ -1260,6 +1822,13 @@ null
 5.0,
 4.5,
 4.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Historical Fiction"
 ]
 },
 {
@@ -1278,6 +1847,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Thriller",
+"Crime",
+"Noir",
+"Southern"
 ]
 },
 {
@@ -1294,7 +1872,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "d1f553b9-2ab7-40e9-82d9-10079c092280",
@@ -1310,6 +1889,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Philosophy"
 ]
 },
 {
@@ -1328,6 +1913,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary"
 ]
 },
 {
@@ -1344,6 +1936,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Science Fiction"
 ]
 },
 {
@@ -1362,6 +1961,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Death & Grief",
+"Magical Realism"
 ]
 },
 {
@@ -1380,6 +1987,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Contemporary",
+"Magical Realism",
+"Conspiracy",
+"Speculative Fiction"
 ]
 },
 {
@@ -1398,6 +2015,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Contemporary"
 ]
 },
 {
@@ -1416,6 +2040,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Coming of Age",
+"Friendship"
 ]
 },
 {
@@ -1434,6 +2067,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story Collection",
+"Adult",
+"Science Fiction",
+"Dystopian",
+"Speculative Fiction",
+"Death & Grief",
+"Climate"
 ]
 },
 {
@@ -1452,6 +2095,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Religion & Spirituality",
+"Self-Help",
+"Religion"
 ]
 },
 {
@@ -1470,6 +2120,14 @@ null
 3.5,
 2.0,
 2.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy",
+"Dystopian"
 ]
 },
 {
@@ -1488,6 +2146,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Literary",
+"Dystopian"
 ]
 },
 {
@@ -1504,6 +2170,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story Collection",
+"Adult",
+"Science Fiction",
+"Classics"
 ]
 },
 {
@@ -1520,6 +2193,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Philosophy"
 ]
 },
 {
@@ -1536,6 +2214,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Thriller",
+"Psychological",
+"Suspense"
 ]
 },
 {
@@ -1554,6 +2241,14 @@ null
 4.0,
 3.5,
 3.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Mystery",
+"Literary",
+"Crime"
 ]
 },
 {
@@ -1572,6 +2267,11 @@ null
 4.5,
 4.5,
 4.5
+],
+"tags": [
+"Fiction",
+"Adult",
+"Science Fiction"
 ]
 },
 {
@@ -1590,6 +2290,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Contemporary",
+"Magical Realism"
 ]
 },
 {
@@ -1608,7 +2316,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "0afb0330-8aee-4ff6-8a33-01c61ddb97be",
@@ -1626,7 +2335,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "3f01a085-2ac2-4e58-98b2-8b851fbef639",
@@ -1644,6 +2354,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Magical Realism"
 ]
 },
 {
@@ -1662,6 +2380,18 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Literary",
+"Contemporary",
+"Food & Cooking",
+"Found Family",
+"Death & Grief",
+"Transgender",
+"Queer/LGBTQIA+"
 ]
 },
 {
@@ -1680,6 +2410,16 @@ null
 5.0,
 4.5,
 3.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Mystery",
+"Crime",
+"Noir",
+"Police",
+"1900's"
 ]
 },
 {
@@ -1698,6 +2438,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Satire"
 ]
 },
 {
@@ -1714,6 +2461,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Literary",
+"1900's",
+"Childhood",
+"Class",
+"Dark"
 ]
 },
 {
@@ -1730,6 +2488,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Thriller",
+"Splatterpunk",
+"Dark"
 ]
 },
 {
@@ -1748,6 +2515,12 @@ null
 3.5,
 3.5,
 3.0
+],
+"tags": [
+"Fiction",
+"Adult",
+"Literary",
+"Contemporary"
 ]
 },
 {
@@ -1766,7 +2539,8 @@ null
 3.0,
 4.0,
 3.5
-]
+],
+"tags": []
 },
 {
 "id": "e3bea92c-1332-4708-a56b-7f33e9c511e8",
@@ -1784,6 +2558,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Ghost/Haunting",
+"Fatherhood",
+"Mental Health"
 ]
 },
 {
@@ -1802,6 +2585,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Cozy",
+"Slice of Life",
+"Family"
 ]
 },
 {
@@ -1820,7 +2612,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "fa6ca7dc-4a47-47fb-b11f-8a03292e5285",
@@ -1838,7 +2631,8 @@ null
 5.0,
 5.0,
 4.0
-]
+],
+"tags": []
 },
 {
 "id": "3628fb5d-2d07-4135-abd6-9eaf553b720a",
@@ -1854,6 +2648,10 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult"
 ]
 },
 {
@@ -1872,7 +2670,8 @@ null
 3.5,
 3.5,
 3.5
-]
+],
+"tags": []
 },
 {
 "id": "5626e9ba-b40e-422d-9a44-364c7c80d427",
@@ -1888,6 +2687,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"YA",
+"Fantasy",
+"Science Fiction",
+"Queer/LGBTQIA+",
+"Paranormal",
+"Urban",
+"Dystopian"
 ]
 },
 {
@@ -1906,6 +2716,17 @@ null
 5.0,
 5.0,
 4.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Horror",
+"Dark",
+"Epic/High",
+"Mythology",
+"Demon"
 ]
 },
 {
@@ -1922,6 +2743,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Thriller",
+"Western"
 ]
 },
 {
@@ -1940,6 +2768,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Mental Health",
+"Psychological",
+"Trauma/Recovery"
 ]
 },
 {
@@ -1958,6 +2795,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Magical Realism"
 ]
 },
 {
@@ -1974,6 +2819,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Fantasy",
+"Vampire",
+"Paranormal"
 ]
 },
 {
@@ -1992,6 +2846,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Science Fiction"
 ]
 },
 {
@@ -2008,6 +2869,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Classics",
+"1900's",
+"Friendship",
+"Disability/Disabled"
 ]
 },
 {
@@ -2026,6 +2896,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Space",
+"War",
+"Military",
+"Alien"
 ]
 },
 {
@@ -2042,6 +2922,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Memoir & Autobiography",
+"Language",
+"Professional/Career"
 ]
 },
 {
@@ -2060,6 +2947,15 @@ null
 5.0,
 5.0,
 5.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Horror",
+"Adventure",
+"Gothic"
 ]
 },
 {
@@ -2078,7 +2974,8 @@ null
 4.25,
 3.75,
 3.75
-]
+],
+"tags": []
 },
 {
 "id": "da614184-57a1-42b7-bdd9-024706d2d110",
@@ -2096,6 +2993,18 @@ null
 3.5,
 3.5,
 3.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics",
+"Dystopian",
+"Political",
+"Race & Ethnicity",
+"Class",
+"Climate"
 ]
 },
 {
@@ -2114,6 +3023,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Adult",
+"Thriller"
 ]
 },
 {
@@ -2132,6 +3046,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Fantasy",
+"1900's",
+"Magical Realism"
 ]
 },
 {
@@ -2150,6 +3073,13 @@ null
 0.5,
 0.5,
 0.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary"
 ]
 },
 {
@@ -2168,6 +3098,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Contemporary"
 ]
 },
 {
@@ -2187,6 +3124,11 @@ null
 1.5,
 1.5,
 2.5
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"True Crime"
 ]
 },
 {
@@ -2205,6 +3147,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Thriller",
+"Crime"
 ]
 },
 {
@@ -2221,6 +3170,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story Collection",
+"Adult",
+"Science Fiction",
+"Political",
+"Social Justice",
+"Speculative Fiction"
 ]
 },
 {
@@ -2239,6 +3197,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics",
+"Adventure",
+"Space"
 ]
 },
 {
@@ -2257,6 +3224,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Fantasy",
+"Western"
 ]
 },
 {
@@ -2275,6 +3250,13 @@ null
 4.0,
 3.0,
 3.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Historical Fiction",
+"Crime"
 ]
 },
 {
@@ -2291,6 +3273,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction"
 ]
 },
 {
@@ -2307,7 +3295,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "220f97f1-eb1c-4a33-83f7-da8888e22d5e",
@@ -2323,6 +3312,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Comic & Graphic Novel",
+"Adult",
+"Horror",
+"Manga"
 ]
 },
 {
@@ -2341,6 +3337,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics",
+"Space"
 ]
 },
 {
@@ -2359,6 +3363,11 @@ null
 3.5,
 2.5,
 3.0
+],
+"tags": [
+"Fiction",
+"Adult",
+"Literary"
 ]
 },
 {
@@ -2375,6 +3384,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Mystery",
+"Detective",
+"Crime",
+"Police"
 ]
 },
 {
@@ -2393,6 +3411,16 @@ null
 3.5,
 4.0,
 3.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Literary",
+"Crime",
+"Southern",
+"Dark"
 ]
 },
 {
@@ -2411,6 +3439,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Novella",
+"YA",
+"Classics",
+"Literary"
 ]
 },
 {
@@ -2429,6 +3465,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy",
+"Adventure",
+"Space",
+"Alien"
 ]
 },
 {
@@ -2447,6 +3493,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Mystery",
+"Thriller",
+"Suspense",
+"Crime"
 ]
 },
 {
@@ -2463,7 +3518,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "6746e0b6-4270-4ed0-a312-dc7ced675826",
@@ -2479,6 +3535,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Business, Finance & Economics"
 ]
 },
 {
@@ -2497,6 +3559,14 @@ null
 5.0,
 4.5,
 4.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Esoteric",
+"Religion"
 ]
 },
 {
@@ -2515,7 +3585,8 @@ null
 3.5,
 4.0,
 2.5
-]
+],
+"tags": []
 },
 {
 "id": "16150845-9b9e-4085-9f34-3fa417034963",
@@ -2533,6 +3604,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Business, Finance & Economics",
+"Psychology"
 ]
 },
 {
@@ -2549,6 +3626,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Contemporary",
+"Humor",
+"Erotic"
 ]
 },
 {
@@ -2567,6 +3653,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Business, Finance & Economics",
+"Professional/Career",
+"Productivity",
+"Personal Development"
 ]
 },
 {
@@ -2585,6 +3680,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics"
 ]
 },
 {
@@ -2603,6 +3705,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Romance",
+"Fantasy"
 ]
 },
 {
@@ -2621,6 +3730,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Romance",
+"Magical Realism",
+"Queer/LGBTQIA+"
 ]
 },
 {
@@ -2639,6 +3757,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Classics",
+"Dystopian"
 ]
 },
 {
@@ -2657,6 +3783,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Philosophy",
+"Personal Development"
 ]
 },
 {
@@ -2675,6 +3808,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Middle Grade",
+"Contemporary",
+"Classics",
+"Sports",
+"Zoology"
 ]
 },
 {
@@ -2693,6 +3835,13 @@ null
 5.0,
 5.0,
 4.75
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Historical Fiction"
 ]
 },
 {
@@ -2711,6 +3860,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Mystery",
+"Crime",
+"Suspense"
 ]
 },
 {
@@ -2727,6 +3885,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Relationships",
+"Slice of Life"
 ]
 },
 {
@@ -2745,6 +3911,14 @@ null
 3.5,
 3.0,
 3.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Thriller",
+"Satire"
 ]
 },
 {
@@ -2763,6 +3937,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy",
+"Dystopian"
 ]
 },
 {
@@ -2781,6 +3963,12 @@ null
 3.5,
 3.5,
 2.0
+],
+"tags": [
+"Fiction",
+"Adult",
+"Science Fiction",
+"Classics"
 ]
 },
 {
@@ -2799,7 +3987,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "c1d33146-d234-4522-a229-05cc98132289",
@@ -2815,6 +4004,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Literary",
+"Dystopian",
+"Gore",
+"Political"
 ]
 },
 {
@@ -2833,6 +4032,16 @@ null
 2.5,
 3.5,
 3.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy",
+"Queer/LGBTQIA+",
+"Dystopian",
+"Alien"
 ]
 },
 {
@@ -2851,7 +4060,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "e9b49fc0-4d24-48b9-9887-a2bcdfb05035",
@@ -2867,6 +4077,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Classics"
 ]
 },
 {
@@ -2885,6 +4102,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Sociology",
+"Psychology",
+"Childhood",
+"Social Media",
+"Mental Health"
 ]
 },
 {
@@ -2903,6 +4129,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Reference",
+"Adult",
+"Philosophy",
+"Politics",
+"Historical",
+"War"
 ]
 },
 {
@@ -2919,7 +4154,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "bcf792ab-a58d-49a3-be4e-414e2626d3b3",
@@ -2937,6 +4173,21 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Horror",
+"Fantasy",
+"Urban",
+"1900's",
+"Magic",
+"Gore",
+"Race & Ethnicity",
+"Witches/Witchcraft",
+"Historical",
+"Music"
 ]
 },
 {
@@ -2955,6 +4206,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Historical Fiction",
+"Crime"
 ]
 },
 {
@@ -2973,6 +4231,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Comic & Graphic Novel",
+"Adult",
+"Classics",
+"Mystery",
+"Crime",
+"Police"
 ]
 },
 {
@@ -2989,6 +4256,18 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Thriller",
+"Horror",
+"Apocalyptic",
+"Family",
+"Achillean",
+"Queer/LGBTQIA+",
+"Suspense"
 ]
 },
 {
@@ -3007,6 +4286,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story",
+"Adult",
+"Horror",
+"Classics",
+"1900's",
+"Cosmic"
 ]
 },
 {
@@ -3023,6 +4311,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Classics",
+"Coming of Age"
 ]
 },
 {
@@ -3042,6 +4338,13 @@ null
 5.0,
 5.0,
 4.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Science Fiction"
 ]
 },
 {
@@ -3060,6 +4363,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Magical Realism",
+"Slice of Life"
 ]
 },
 {
@@ -3079,6 +4390,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy"
 ]
 },
 {
@@ -3097,6 +4415,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Historical Fiction",
+"Crime"
 ]
 },
 {
@@ -3113,7 +4438,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "a3791a23-0c77-4e64-b793-72c16f4e6796",
@@ -3131,6 +4457,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Philosophy",
+"Mental Health",
+"Personal Development",
+"Leadership"
 ]
 },
 {
@@ -3149,6 +4484,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Literary",
+"Classics",
+"1900's",
+"Conspiracy",
+"Satire"
 ]
 },
 {
@@ -3165,6 +4510,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"YA",
+"Contemporary",
+"Mystery",
+"Disability/Disabled",
+"Neurodivergent"
 ]
 },
 {
@@ -3183,6 +4537,15 @@ null
 4.0,
 2.5,
 2.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Grimdark",
+"Epic/High",
+"Religion"
 ]
 },
 {
@@ -3201,6 +4564,19 @@ null
 5.0,
 4.5,
 4.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Thriller",
+"Horror",
+"Suspense",
+"1900's",
+"Historical",
+"Southern",
+"Gothic",
+"Crime"
 ]
 },
 {
@@ -3219,6 +4595,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Thriller",
+"Historical Fiction",
+"War",
+"Dark"
 ]
 },
 {
@@ -3235,6 +4620,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Mystery",
+"Crime"
 ]
 },
 {
@@ -3253,6 +4645,13 @@ null
 4.0,
 2.5,
 2.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Historical Fiction",
+"Crime"
 ]
 },
 {
@@ -3271,6 +4670,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Sociology",
+"Philosophy"
 ]
 },
 {
@@ -3289,6 +4694,13 @@ null
 4.0,
 3.5,
 3.5
+],
+"tags": [
+"Fiction",
+"Short Story Collection",
+"Adult",
+"Science Fiction",
+"Fantasy"
 ]
 },
 {
@@ -3305,6 +4717,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Adult",
+"Science Fiction"
 ]
 },
 {
@@ -3323,6 +4740,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Science Fiction",
+"Dystopian",
+"Apocalyptic",
+"Magic",
+"Queer/LGBTQIA+"
 ]
 },
 {
@@ -3341,6 +4769,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Space Opera",
+"Apocalyptic"
 ]
 },
 {
@@ -3359,6 +4795,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"True Crime",
+"War",
+"Journalism",
+"Military",
+"Crime"
 ]
 },
 {
@@ -3375,6 +4820,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"YA",
+"Science Fiction",
+"Fantasy",
+"Adventure",
+"Queer/LGBTQIA+",
+"Dystopian"
 ]
 },
 {
@@ -3391,6 +4846,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Middle Grade",
+"Science Fiction",
+"Classics",
+"Dystopian"
 ]
 },
 {
@@ -3409,6 +4872,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Sociology",
+"Business, Finance & Economics",
+"Journalism",
+"Class"
 ]
 },
 {
@@ -3427,6 +4898,11 @@ null
 5.0,
 5.0,
 5.0
+],
+"tags": [
+"Fiction",
+"Adult",
+"Literary"
 ]
 },
 {
@@ -3445,6 +4921,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story Collection",
+"YA",
+"Fantasy",
+"Literary",
+"Adventure",
+"Fairytale"
 ]
 },
 {
@@ -3461,6 +4946,18 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Satire",
+"Space Opera",
+"Speculative Fiction",
+"Metaphysics",
+"Space",
+"Alien"
 ]
 },
 {
@@ -3479,6 +4976,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Literary",
+"Rural",
+"Magical Realism",
+"Surrealism",
+"Marriage"
 ]
 },
 {
@@ -3497,6 +5004,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story",
+"Adult",
+"Horror",
+"Classics",
+"Cosmic",
+"Occult"
 ]
 },
 {
@@ -3515,6 +5031,13 @@ null
 4.0,
 4.25,
 3.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary"
 ]
 },
 {
@@ -3533,6 +5056,15 @@ null
 4.0,
 3.0,
 3.5
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Science Fiction",
+"Dystopian",
+"Revolution/Uprisings"
 ]
 },
 {
@@ -3551,6 +5083,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror"
 ]
 },
 {
@@ -3570,6 +5108,13 @@ null
 4.5,
 3.5,
 4.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Paranormal"
 ]
 },
 {
@@ -3588,6 +5133,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy",
+"Dystopian"
 ]
 },
 {
@@ -3604,6 +5157,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Politics"
 ]
 },
 {
@@ -3622,6 +5180,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Mystery",
+"Dystopian",
+"Crime"
 ]
 },
 {
@@ -3640,6 +5207,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Health & Wellness",
+"Culture",
+"Personal Development"
 ]
 },
 {
@@ -3658,6 +5233,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Literary",
+"Dystopian",
+"Magical Realism"
 ]
 },
 {
@@ -3674,6 +5258,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Philosophy",
+"AI",
+"Dark"
 ]
 },
 {
@@ -3692,6 +5285,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Climate",
+"Speculative Fiction"
 ]
 },
 {
@@ -3710,6 +5311,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Horror",
+"Science Fiction",
+"Psychological",
+"Cosmic"
 ]
 },
 {
@@ -3728,6 +5338,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story",
+"Adult",
+"Horror",
+"Classics",
+"Cosmic",
+"Alien",
+"Ancient"
 ]
 },
 {
@@ -3746,6 +5366,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Thriller",
+"Apocalyptic",
+"Disease"
 ]
 },
 {
@@ -3762,6 +5391,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Science Fiction",
+"Vampire",
+"Dystopian",
+"Apocalyptic"
 ]
 },
 {
@@ -3780,6 +5419,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story",
+"Adult",
+"Contemporary",
+"Slice of Life",
+"Family",
+"Urban",
+"Relationships",
+"Women"
 ]
 },
 {
@@ -3796,6 +5446,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Religion & Spirituality",
+"Mental Health"
 ]
 },
 {
@@ -3812,6 +5469,18 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Horror",
+"Paranormal",
+"Speculative Fiction",
+"Dark",
+"Conspiracy",
+"Dystopian"
 ]
 },
 {
@@ -3828,6 +5497,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Apocalyptic",
+"Dark",
+"Dystopian",
+"Fatherhood"
 ]
 },
 {
@@ -3846,6 +5525,18 @@ null
 5.0,
 5.0,
 5.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Literary",
+"Psychological",
+"Family",
+"Romantic",
+"Fatherhood",
+"Domestic"
 ]
 },
 {
@@ -3864,6 +5555,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Crime",
+"Dark"
 ]
 },
 {
@@ -3882,6 +5581,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Historical Fiction"
 ]
 },
 {
@@ -3901,6 +5607,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy",
+"Dystopian",
+"Epic/High",
+"Adventure"
 ]
 },
 {
@@ -3919,6 +5635,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Horror",
+"Classics",
+"Cosmic",
+"Alien",
+"Ancient"
 ]
 },
 {
@@ -3935,6 +5661,12 @@ null
 4.0,
 null,
 4.0
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Science & Technology",
+"History"
 ]
 },
 {
@@ -3951,6 +5683,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Children's"
 ]
 },
 {
@@ -3967,7 +5704,8 @@ null,
 null,
 null,
 null
-]
+],
+"tags": []
 },
 {
 "id": "5f26efd9-7cad-42af-a909-a6037e06922a",
@@ -3985,6 +5723,25 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Speculative Fiction",
+"Dystopian",
+"Suspense",
+"Apocalyptic",
+"Disease",
+"Death & Grief",
+"Psychological",
+"Religion",
+"Occult",
+"Devil",
+"Cosmic",
+"Community",
+"1900's"
 ]
 },
 {
@@ -4003,6 +5760,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Classics",
+"Crime",
+"Legal/Courtroom"
 ]
 },
 {
@@ -4022,6 +5788,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Science Fiction"
 ]
 },
 {
@@ -4040,6 +5813,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story",
+"Adult",
+"Horror",
+"Classics",
+"Cosmic"
 ]
 },
 {
@@ -4058,6 +5839,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Alien",
+"Speculative Fiction",
+"Physics",
+"Historical"
 ]
 },
 {
@@ -4076,6 +5867,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"YA",
+"Classics",
+"Fantasy",
+"Magic"
 ]
 },
 {
@@ -4095,6 +5894,16 @@ null
 5.0,
 5.0,
 5.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Literary",
+"Political",
+"Urban",
+"Surrealism"
 ]
 },
 {
@@ -4113,6 +5922,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy"
 ]
 },
 {
@@ -4131,6 +5947,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Essay Collection",
+"Adult",
+"Philosophy",
+"Pop Culture",
+"Theory"
 ]
 },
 {
@@ -4149,6 +5973,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novella",
+"Adult",
+"Horror",
+"Classics",
+"Cosmic",
+"Alien"
 ]
 },
 {
@@ -4167,6 +6000,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Magical Realism"
 ]
 },
 {
@@ -4185,6 +6025,14 @@ null
 5.0,
 5.0,
 5.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Classics",
+"Magical Realism"
 ]
 },
 {
@@ -4201,6 +6049,11 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help"
 ]
 },
 {
@@ -4217,6 +6070,19 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Romance",
+"Queer/LGBTQIA+",
+"War",
+"Epistolary",
+"Time Travel",
+"Forbidden Love",
+"Sapphic"
 ]
 },
 {
@@ -4235,6 +6101,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Adventure",
+"Crime"
 ]
 },
 {
@@ -4253,6 +6127,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Comic & Graphic Novel",
+"YA",
+"Horror",
+"Fairytale",
+"Gothic"
 ]
 },
 {
@@ -4269,6 +6151,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Psychology",
+"Productivity",
+"Personal Development"
 ]
 },
 {
@@ -4285,6 +6175,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"YA",
+"Classics",
+"Historical Fiction",
+"Race & Ethnicity",
+"Family"
 ]
 },
 {
@@ -4303,6 +6202,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Contemporary",
+"Literary",
+"Urban",
+"Social Justice",
+"Magical Realism",
+"Class"
 ]
 },
 {
@@ -4319,6 +6229,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Comic & Graphic Novel",
+"YA",
+"Horror",
+"Body Horror",
+"Manga",
+"Dark",
+"Paranormal",
+"Psychological"
 ]
 },
 {
@@ -4335,6 +6256,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Short Story Collection",
+"Adult",
+"Science Fiction",
+"Horror",
+"Dystopian",
+"Speculative Fiction"
 ]
 },
 {
@@ -4353,6 +6283,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Literary",
+"Contemporary",
+"Humor",
+"Family"
 ]
 },
 {
@@ -4371,6 +6310,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Thriller",
+"Dystopian"
 ]
 },
 {
@@ -4389,6 +6336,16 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Horror",
+"Family",
+"Gothic",
+"1900's",
+"Psychological"
 ]
 },
 {
@@ -4407,6 +6364,15 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Adult",
+"Contemporary",
+"Slice of Life",
+"Mental Health",
+"Cozy",
+"Romantic"
 ]
 },
 {
@@ -4425,6 +6391,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Fantasy",
+"Dystopian"
 ]
 },
 {
@@ -4443,6 +6417,13 @@ null
 4.0,
 4.0,
 3.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Historical Fiction",
+"Crime"
 ]
 },
 {
@@ -4459,6 +6440,17 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Science Fiction",
+"Thriller",
+"Suspense",
+"Adventure",
+"Dystopian",
+"Alien"
 ]
 },
 {
@@ -4477,6 +6469,11 @@ null
 4.25,
 3.75,
 3.5
+],
+"tags": [
+"Fiction",
+"Adult",
+"Literary"
 ]
 },
 {
@@ -4495,6 +6492,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Philosophy",
+"Politics",
+"Theory"
 ]
 },
 {
@@ -4511,6 +6515,13 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Fantasy",
+"Science Fiction"
 ]
 },
 {
@@ -4529,6 +6540,18 @@ null
 3.0,
 3.5,
 3.0
+],
+"tags": [
+"Fiction",
+"Novel",
+"Adult",
+"Classics",
+"Literary",
+"1900's",
+"Historical",
+"Gothic",
+"Southern",
+"Religion"
 ]
 },
 {
@@ -4545,6 +6568,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Essay Collection",
+"Adult",
+"History"
 ]
 },
 {
@@ -4563,6 +6592,12 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Religion & Spirituality",
+"Self-Help"
 ]
 },
 {
@@ -4579,6 +6614,14 @@ null,
 null,
 null,
 null
+],
+"tags": [
+"Non-Fiction",
+"Adult",
+"Self-Help",
+"Health & Wellness",
+"Productivity",
+"Professional/Career"
 ]
 }
 ]
