@@ -1,0 +1,1696 @@
+{
+ "note": "The public videos of the Eyes Wide Open channel and the sources listed in their descriptions. src are catalogue ids, also are [label, link]. shelf is where each title stands in the 3D library.",
+ "sections": [
+  {
+   "id": "ww2",
+   "t": "World War II",
+   "d": "The OSS, the mafia deal, General Willoughby and the Pacific.",
+   "shelf": [
+    "eb-operation-gladio-the-unholy-alliance-between-the-vatican-the",
+    "eb-legacy-of-ashes-the-history-of-the-cia-tim-weiner",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "eb-gold-warriors-america-s-secret-recovery-of-yamashita-s-gold-",
+    "pl-the-man-who-knew-too-much-dick-russell",
+    "ew-loyalty-first-david-a-foy",
+    "ew-douglas-macarthur-michael-schaller",
+    "ew-american-caesar-william-manchester",
+    "ew-price-of-fame-sylvia-jukes-morris",
+    "ew-maneuver-in-war-charles-a-willoughby",
+    "ew-spy-catchers-of-the-u-s-army-in-the-war-with-japan-duval-a-edwards",
+    "ew-i-g-farben-s-petro-chemical-plant-and-concentration-camp-at-auschwitz",
+    "ew-an-imperial-vision-burns",
+    "ew-heidelberg-to-madrid-kluckhohn",
+    "ew-petain-franco-and-chemical-warfare-in-the-rif-witter"
+   ]
+  },
+  {
+   "id": "japan",
+   "t": "Japan",
+   "d": "From the last shoguns to Pearl Harbor.",
+   "shelf": [
+    "pl-the-china-mirage-the-hidden-history-of-american-disaster-in-asia-james",
+    "ew-yakuza-david-e-kaplan",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "ew-mitsui-john-g-roberts",
+    "ew-an-occupation-without-troops-glenn-davis",
+    "ew-planning-for-empire-janis-mimura",
+    "ew-samurai-revolution-romulus-hillsborough",
+    "ew-japan-s-imperial-army-edward-j-drea",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-okubo-toshimichi-masakazu-iwata",
+    "ew-the-house-of-morgan-ron-chernow",
+    "ew-the-japanese-oligarchy-and-the-russo-japanese-war-shumpei-okamoto",
+    "ew-pan-asianism-and-japan-s-war-1931-1945-eri-hotta",
+    "ew-radical-nationalist-in-japan-george-m-wilson",
+    "ew-prince-saionji-jonathan-clements",
+    "ew-the-abacus-and-the-sword-peter-duus",
+    "ew-japan-s-holy-war-walter-a-skya",
+    "ew-japan-s-total-empire-louise-young",
+    "ew-kishi-and-japan-dan-kurzman",
+    "ew-eisaku-sato-japanese-prime-minister-1964-72-ryuji-hattori",
+    "ew-sasakawa-ryoichi-seizaburo-sato",
+    "ew-i-was-defeated-yoshio-kodama",
+    "ew-the-two-ocean-war-samuel-eliot-morison",
+    "ew-china-in-war-and-revolution-1895-1949-peter-zarrow",
+    "ew-a-plague-upon-humanity-daniel-barenblatt",
+    "ew-the-soong-dynasty-sterling-seagrave",
+    "ew-hoover-kenneth-whyte",
+    "ew-coal-mining-in-china-s-economy-and-society-1895-1937-tim-wright",
+    "ew-making-mao-s-steelworks-koji-hirata",
+    "ew-under-the-shadow-of-the-rising-sun-meron-medzini",
+    "ew-japan-s-economy-in-war-and-reconstruction-jerome-b-cohen",
+    "ew-japan-1941-eri-hotta",
+    "ew-the-shanghai-badlands-frederic-wakeman-jr",
+    "ew-the-economic-development-of-japan-kenichi-ohno",
+    "ew-e-h-harriman-s-far-eastern-plans-george-kennan",
+    "ew-a-century-of-japanese-assassination-schreiber",
+    "ew-forgotten-voices-from-the-great-war-calvo",
+    "ew-secret-societies-in-japan-and-preparation-for-the-russo-japanese-war-1",
+    "ew-financing-a-foreign-war-best",
+    "ew-pure-spirits-orbach",
+    "ew-japan-s-special-interests-and-the-washington-conference-1921-22-asada",
+    "ew-takashi-masuda-suzuki",
+    "ew-japan-s-peace-preservation-law-of-1925-mitchell",
+    "ew-soviet-diplomacy-and-the-first-united-front-in-china-elleman",
+    "ew-the-all-russian-fascist-party-oberlander",
+    "ew-a-picturesque-but-hopeless-resistance-phillips",
+    "ew-opium-tungsten-and-the-search-for-national-security-1940-52-marshall",
+    "ew-anglo-japanese-naval-cooperation-1914-1918-saxon",
+    "ew-chiang-kai-shek-s-study-in-japan-in-his-memories-yamada",
+    "ew-yamakawaism-and-the-japanese-communist-party-beckmann",
+    "ew-political-assassination-in-early-meiji-japan-brown",
+    "ew-study-on-the-relationship-between-chiang-kai-shek-and-wang-chingwei-be",
+    "ew-yoshida-shoin-and-the-shoka-sonjuku-coaldrake",
+    "ew-culture-of-disobedience-orbach",
+    "ew-bushido-benesch",
+    "ew-nichirenism-as-modernism-iguchi",
+    "ew-blinded-by-the-rising-sun-hall",
+    "ew-the-harbin-jewish-community-and-the-regional-conflicts-of-northeast-ch",
+    "ew-the-sakhalin-anomaly-igolkin"
+   ]
+  },
+  {
+   "id": "coldwar",
+   "t": "The Cold War",
+   "d": "A bought election, secret armies, blackmail and the arms business.",
+   "shelf": [
+    "eb-rogue-agents-david-teacher",
+    "eb-nato-s-secret-armies-operation-gladio-and-terrorism-in-weste",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "eb-poisoner-in-chief-sidney-gottlieb-and-the-cia-search-for-min",
+    "eb-the-jakarta-method-washington-s-anticommunist-crusade-and-th",
+    "eb-the-yankee-and-cowboy-war-carl-oglesby",
+    "eb-the-shock-doctrine-the-rise-of-disaster-capitalism-naomi-kle",
+    "pl-dangerous-liaison-the-inside-story-of-the-u-s-israeli-covert-relations",
+    "eb-the-ghost-the-secret-life-of-cia-spymaster-james-jesus-angle",
+    "ew-brothers-david-talbot",
+    "ew-masters-of-paradise-alan-a-block",
+    "ew-spy-capitalism-jonathan-e-lewis",
+    "ew-prospect-for-america-rockefeller-brothers-fund",
+    "ew-octopus-claire-sterling",
+    "ew-for-the-soul-of-mankind-melvyn-p-leffler",
+    "ew-confronting-america-alessandro-brogi",
+    "ew-all-the-shah-s-men-stephen-kinzer",
+    "ew-apartheid-guns-and-money-hennie-van-vuuren",
+    "ew-the-nationalist-revolution-in-china-1923-1928-c-martin-wilbur",
+    "ew-nixon-stephen-e-ambrose",
+    "ew-oss-cia-and-european-unity-aldrich",
+    "ew-interpreting-the-1954-u-s-intervention-in-guatemala-streeter",
+    "ew-quelles-armees-secretes-de-l-otan-arboit",
+    "ew-nsc-68-nitze"
+   ]
+  },
+  {
+   "id": "vietnam",
+   "t": "Vietnam and Laos",
+   "d": "The secret war and the Golden Triangle.",
+   "shelf": [
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "eb-the-strength-of-the-wolf-the-secret-history-of-america-s-war",
+    "eb-whiteout-the-cia-drugs-and-the-press-alexander-cockburn-jeff",
+    "eb-manufacturing-consent-the-political-economy-of-the-mass-medi",
+    "z-5L34DR7D",
+    "pl-surprise-kill-vanish-the-secret-history-of-cia-paramilitary-armies-ope",
+    "ew-the-war-conspiracy-peter-dale-scott",
+    "ew-in-banks-we-trust-penny-lernoux",
+    "ew-the-last-investigation-gaeton-fonzi",
+    "ew-undercover-e-howard-hunt",
+    "ew-opium-pierre-arnaud-chouvy",
+    "ew-the-road-to-dien-bien-phu-christopher-goscha",
+    "ew-the-pentagon-papers-neil-sheehan",
+    "ew-the-vietnam-lobby-joseph-g-morgan",
+    "ew-the-two-viet-nams-bernard-b-fall",
+    "ew-forging-a-fateful-alliance-john-ernst",
+    "ew-a-great-place-to-have-a-war-joshua-kurlantzick",
+    "ew-a-history-of-laos-martin-stuart-fox",
+    "ew-at-war-in-the-shadow-of-vietnam-timothy-n-castle",
+    "ew-spies-on-the-mekong-ken-conboy",
+    "ew-a-thousand-days-arthur-m-schlesinger-jr",
+    "ew-conflict-in-laos-arthur-j-dommen",
+    "ew-kennedy-theodore-c-sorensen",
+    "ew-a-not-so-silent-partner-kislenko",
+    "ew-trouble-in-the-golden-triangle-kaufman",
+    "ew-genesis-of-the-hmong-american-alliance-1949-1962-benson",
+    "ew-operation-paper-scott",
+    "ew-the-cia-and-the-house-of-ngo-jr",
+    "ew-the-last-confession-of-e-howard-hunt-hedegaard"
+   ]
+  },
+  {
+   "id": "cuba",
+   "t": "Cuba and Dallas",
+   "d": "Havana, the Miami station and the road to Dallas.",
+   "shelf": [
+    "eb-blowback-america-s-recruitment-of-nazis-and-its-destructive-",
+    "eb-dallas-63-the-first-deep-state-revolt-against-the-white-hous",
+    "pl-barry-and-the-boys-the-cia-the-mob-and-america-s-secret-history-daniel",
+    "pl-the-fish-is-red-the-story-of-the-secret-war-against-castro-warren-hinc",
+    "pl-spooks-the-haunting-of-america-the-private-use-of-secret-agents-jim-ho",
+    "ew-blond-ghost-david-corn",
+    "ew-spymaster-ted-shackley",
+    "ew-the-third-option-theodore-shackley",
+    "ew-you-re-the-target-coping-with-terror-and-crime-theodore-shackley",
+    "ew-the-ghosts-of-langley-john-prados",
+    "ew-the-samson-option-seymour-m-hersh",
+    "ew-gehlen-e-h-cookridge",
+    "ew-the-belarus-secret-john-loftus",
+    "ew-inside-the-green-berets-charles-m-simpson-iii",
+    "ew-a-soldier-under-three-flags-h-a-gill-iii",
+    "ew-citizen-hughes-michael-drosnin",
+    "ew-the-bay-of-pigs-haynes-johnson",
+    "ew-warrior-jim-hunt",
+    "ew-someone-would-have-talked-larry-hancock",
+    "ew-ernesto-che-guevara-douglas-kellner",
+    "ew-meyer-lansky-dennis-eisenberg",
+    "ew-brandy-our-man-in-acapulco-rodney-p-carlisle",
+    "ew-his-finest-hour-eisenhower-lebanon-and-the-1958-middle-east-crisis-lit",
+    "ew-democracy-s-porous-borders-morris-suzuki",
+    "ew-tension-under-the-sun-gustavsen",
+    "ew-official-history-of-the-bay-of-pigs-operation-volume-iii-pfeiffer"
+   ]
+  },
+  {
+   "id": "bush",
+   "t": "The Bushes",
+   "d": "Skull and Bones, Texas oil and the CIA.",
+   "shelf": [
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence",
+    "pl-cronies-oil-the-bushes-and-the-rise-of-texas-america-s-superstate-robe",
+    "pl-the-secret-life-of-j-edgar-hoover-anthony-summers",
+    "ew-prelude-to-terror-joseph-j-trento",
+    "ew-fleshing-out-skull-and-bones-kris-millegan-ed",
+    "ew-the-crimes-of-patriots-jonathan-kwitny",
+    "ew-mafia-kingfish-john-h-davis",
+    "ew-the-murchisons-jane-wolfe",
+    "ew-dark-quadrant-jonathan-marshall",
+    "ew-in-the-company-of-friends-kimery"
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "bhbY_Tr5AY4",
+   "t": "History of the CIA: The OSS and the Birth of American Intelligence, part 1",
+   "d": "2023-03-23",
+   "s": "ww2",
+   "src": [
+    "eb-legacy-of-ashes-the-history-of-the-cia-tim-weiner",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "eb-operation-gladio-the-unholy-alliance-between-the-vatican-the",
+    "ew-i-g-farben-s-petro-chemical-plant-and-concentration-camp-at-auschwitz"
+   ],
+   "also": []
+  },
+  {
+   "id": "XjMO3AB6r5s",
+   "t": "History of the CIA: Operation Sunrise and the Plan for a New Europe, part 2",
+   "d": "2023-04-05",
+   "s": "ww2",
+   "src": [
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "eb-operation-gladio-the-unholy-alliance-between-the-vatican-the"
+   ],
+   "also": []
+  },
+  {
+   "id": "G7PIZYi6k6A",
+   "t": "History of the CIA: Mafia Allies and the Beginning of the Global Drug Connection, part 3",
+   "d": "2023-04-20",
+   "s": "ww2",
+   "src": [
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "pl-the-china-mirage-the-hidden-history-of-american-disaster-in-asia-james",
+    "eb-operation-gladio-the-unholy-alliance-between-the-vatican-the",
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence",
+    "eb-legacy-of-ashes-the-history-of-the-cia-tim-weiner"
+   ],
+   "also": []
+  },
+  {
+   "id": "8kn7NCwB8lg",
+   "t": "America's Fascist Spymaster, Willoughby 1",
+   "d": "2025-12-19",
+   "s": "ww2",
+   "src": [
+    "ew-loyalty-first-david-a-foy",
+    "pl-the-man-who-knew-too-much-dick-russell",
+    "ew-heidelberg-to-madrid-kluckhohn",
+    "ew-petain-franco-and-chemical-warfare-in-the-rif-witter"
+   ],
+   "also": [
+    [
+     "Charles Willoughby: A Mixed Performance",
+     "https://web.archive.org/web/20220901065727/http://intellit.muskingum.edu/wwii_folder/wwiifepac_folder/wwiifepacwilloughby.html"
+    ],
+    [
+     "Charles Willoughby Rif War Article: Infantry Journal August 1925",
+     "https://babel.hathitrust.org/cgi/pt?id=uiug.30112048319021&seq=131"
+    ]
+   ]
+  },
+  {
+   "id": "Rwo622mCQn0",
+   "t": "The MacArthur Legacy: 50 Years of Empire Building in the Pacific, Willoughby 2",
+   "d": "2025-12-25",
+   "s": "ww2",
+   "src": [
+    "pl-the-man-who-knew-too-much-dick-russell",
+    "ew-heidelberg-to-madrid-kluckhohn",
+    "ew-douglas-macarthur-michael-schaller",
+    "ew-an-imperial-vision-burns",
+    "ew-american-caesar-william-manchester",
+    "ew-loyalty-first-david-a-foy",
+    "ew-price-of-fame-sylvia-jukes-morris",
+    "ew-maneuver-in-war-charles-a-willoughby",
+    "ew-spy-catchers-of-the-u-s-army-in-the-war-with-japan-duval-a-edwards",
+    "eb-gold-warriors-america-s-secret-recovery-of-yamashita-s-gold-",
+    "ew-warrior-jim-hunt"
+   ],
+   "also": [
+    [
+     "On Communist Party USA membership",
+     "https://www.britannica.com/topic/Communist-Party-of-the-United-States-of-America"
+    ],
+    [
+     "Bonus Army March",
+     "https://www.pbs.org/wgbh/americanexperience/features/macarthur-bonus-march-may-july-1932/"
+    ],
+    [
+     "Joseph L. Rauh, Jr. Oral History Interview",
+     "https://www.trumanlibrary.gov/library/oral-histories/rauh"
+    ]
+   ]
+  },
+  {
+   "id": "QqD1U4RPEfU",
+   "t": "Making Modern Japan Series, Trailer",
+   "d": "2026-03-28",
+   "s": "japan",
+   "src": []
+  },
+  {
+   "id": "b-Ixp_a61hM",
+   "t": "Introduction, the Making of Modern Japan Series",
+   "d": "2026-04-09",
+   "s": "japan",
+   "src": [
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "ew-mitsui-john-g-roberts",
+    "ew-an-occupation-without-troops-glenn-davis",
+    "ew-planning-for-empire-janis-mimura"
+   ],
+   "also": []
+  },
+  {
+   "id": "w5v2BLZzZ0s",
+   "t": "The Making of Modern Japan Part 1, The Opening of Japan and the Fall of the Shoguns",
+   "d": "2026-04-10",
+   "s": "japan",
+   "src": [
+    "ew-yoshida-shoin-and-the-shoka-sonjuku-coaldrake",
+    "ew-samurai-revolution-romulus-hillsborough",
+    "ew-the-yamato-dynasty-sterling-seagrave"
+   ],
+   "also": [
+    [
+     "Mitsubishi and Sakamoto Ryoma",
+     "https://www.mitsubishicorp.com/jp/en/about/history/roots/1835-vol06.html"
+    ],
+    [
+     "Jardine Matheson and Japan",
+     "https://www.jef.or.jp/journal/pdf/fb_9003.pdf"
+    ],
+    [
+     "The Choshu Five",
+     "https://www.chemistryworld.com/opinion/the-choshu-five/6317.article"
+    ]
+   ]
+  },
+  {
+   "id": "__PIXaXOuL0",
+   "t": "The Brutal End of the Samurai Era",
+   "d": "2026-04-24",
+   "s": "japan",
+   "src": [
+    "ew-culture-of-disobedience-orbach",
+    "ew-yakuza-david-e-kaplan",
+    "ew-japan-s-imperial-army-edward-j-drea",
+    "ew-secret-societies-in-japan-and-preparation-for-the-russo-japanese-war-1",
+    "ew-financing-a-foreign-war-best",
+    "pl-the-china-mirage-the-hidden-history-of-american-disaster-in-asia-james",
+    "ew-mitsui-john-g-roberts",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-okubo-toshimichi-masakazu-iwata",
+    "ew-bushido-benesch",
+    "ew-the-house-of-morgan-ron-chernow",
+    "ew-the-japanese-oligarchy-and-the-russo-japanese-war-shumpei-okamoto",
+    "ew-political-assassination-in-early-meiji-japan-brown",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "eb-gold-warriors-america-s-secret-recovery-of-yamashita-s-gold-",
+    "ew-warrior-jim-hunt"
+   ],
+   "also": []
+  },
+  {
+   "id": "nnKikVMafH0",
+   "t": "The Russo-Japanese War, the Meiji Oligarchy, and the rise of Japanese Capitalism",
+   "d": "2026-05-08",
+   "s": "japan",
+   "src": [
+    "ew-culture-of-disobedience-orbach",
+    "ew-yakuza-david-e-kaplan",
+    "ew-japan-s-imperial-army-edward-j-drea",
+    "ew-secret-societies-in-japan-and-preparation-for-the-russo-japanese-war-1",
+    "ew-financing-a-foreign-war-best",
+    "pl-the-china-mirage-the-hidden-history-of-american-disaster-in-asia-james",
+    "ew-mitsui-john-g-roberts",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-okubo-toshimichi-masakazu-iwata",
+    "ew-bushido-benesch",
+    "ew-the-house-of-morgan-ron-chernow",
+    "ew-the-japanese-oligarchy-and-the-russo-japanese-war-shumpei-okamoto",
+    "ew-political-assassination-in-early-meiji-japan-brown",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "eb-gold-warriors-america-s-secret-recovery-of-yamashita-s-gold-",
+    "ew-warrior-jim-hunt"
+   ],
+   "also": []
+  },
+  {
+   "id": "Cyq4rxzRLGw",
+   "t": "The Japanese Empire and the Asian Continent: War, Peace, and Revolution",
+   "d": "2026-05-22",
+   "s": "japan",
+   "src": [
+    "ew-pan-asianism-and-japan-s-war-1931-1945-eri-hotta",
+    "ew-e-h-harriman-s-far-eastern-plans-george-kennan",
+    "ew-radical-nationalist-in-japan-george-m-wilson",
+    "pl-the-china-mirage-the-hidden-history-of-american-disaster-in-asia-james",
+    "ew-mitsui-john-g-roberts",
+    "ew-prince-saionji-jonathan-clements",
+    "ew-the-abacus-and-the-sword-peter-duus",
+    "ew-chiang-kai-shek-s-study-in-japan-in-his-memories-yamada",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "ew-japan-s-holy-war-walter-a-skya"
+   ],
+   "also": []
+  },
+  {
+   "id": "10FxwTNGuKw",
+   "t": "Japan vs the Soviet Union: WWI, The Siberian Intervention, and Japan at Versailles",
+   "d": "2026-06-05",
+   "s": "japan",
+   "src": [
+    "ew-japan-s-imperial-army-edward-j-drea",
+    "pl-the-china-mirage-the-hidden-history-of-american-disaster-in-asia-james",
+    "ew-mitsui-john-g-roberts",
+    "ew-prince-saionji-jonathan-clements",
+    "ew-the-economic-development-of-japan-kenichi-ohno",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "ew-anglo-japanese-naval-cooperation-1914-1918-saxon"
+   ],
+   "also": [
+    [
+     "“The Communist Manifesto and the Development of the Japanese Communist Party”",
+     "https://www.jcp.or.jp/english/9914/"
+    ]
+   ]
+  },
+  {
+   "id": "VflFtpnzebY",
+   "t": "The Architects of Japanese Fascism and the Showa Ideology",
+   "d": "2026-06-19",
+   "s": "japan",
+   "src": [
+    "ew-yakuza-david-e-kaplan",
+    "ew-kishi-and-japan-dan-kurzman",
+    "ew-pan-asianism-and-japan-s-war-1931-1945-eri-hotta",
+    "ew-yamakawaism-and-the-japanese-communist-party-beckmann",
+    "ew-radical-nationalist-in-japan-george-m-wilson",
+    "ew-planning-for-empire-janis-mimura",
+    "ew-japan-s-total-empire-louise-young",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-eisaku-sato-japanese-prime-minister-1964-72-ryuji-hattori",
+    "ew-sasakawa-ryoichi-seizaburo-sato",
+    "ew-japan-s-holy-war-walter-a-skya",
+    "ew-i-was-defeated-yoshio-kodama"
+   ],
+   "also": []
+  },
+  {
+   "id": "_y_SFfDmZEs",
+   "t": "Government by Assassination: Japan's Years of Lead 1921-36",
+   "d": "2026-07-03",
+   "s": "japan",
+   "src": [
+    "ew-pure-spirits-orbach",
+    "ew-japan-s-special-interests-and-the-washington-conference-1921-22-asada",
+    "ew-the-two-ocean-war-samuel-eliot-morison",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-china-in-war-and-revolution-1895-1949-peter-zarrow",
+    "ew-mitsui-john-g-roberts",
+    "ew-takashi-masuda-suzuki",
+    "ew-the-house-of-morgan-ron-chernow",
+    "ew-japan-s-peace-preservation-law-of-1925-mitchell",
+    "ew-kishi-and-japan-dan-kurzman",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "ew-nichirenism-as-modernism-iguchi"
+   ],
+   "also": [
+    [
+     "Mark Schreiber: You Can't Catch Me (Article about Baron Yasuda assassination)",
+     "https://www.fccj.or.jp/number-1-shimbun-article/you-cant-catch-me"
+    ],
+    [
+     "Heigo Asahi unknown book excerpt",
+     "https://laits.utexas.edu/~mr56267/HIST_341_materials/Images/Asahi_Heigo.pdf"
+    ],
+    [
+     "Nine Power Treaty information",
+     "https://avalon.law.yale.edu/20th_century/tr22-01.asp"
+    ],
+    [
+     "War History Online article about Inukai Assassination and Chaplin",
+     "https://www.warhistoryonline.com/featured/may-15-incident.html"
+    ]
+   ]
+  },
+  {
+   "id": "l9wCIvLripc",
+   "t": "Chinese Nationalism vs Japanese Imperialism, War and Revolution in Asia (1920-1932)",
+   "d": "2026-07-17",
+   "s": "japan",
+   "src": [
+    "ew-planning-for-empire-janis-mimura",
+    "ew-forgotten-voices-from-the-great-war-calvo",
+    "ew-blinded-by-the-rising-sun-hall",
+    "ew-japan-s-imperial-army-edward-j-drea",
+    "ew-a-plague-upon-humanity-daniel-barenblatt",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-pan-asianism-and-japan-s-war-1931-1945-eri-hotta",
+    "ew-nichirenism-as-modernism-iguchi",
+    "ew-soviet-diplomacy-and-the-first-united-front-in-china-elleman",
+    "ew-china-in-war-and-revolution-1895-1949-peter-zarrow",
+    "ew-the-soong-dynasty-sterling-seagrave",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "ew-study-on-the-relationship-between-chiang-kai-shek-and-wang-chingwei-be"
+   ],
+   "also": [
+    [
+     "Japan-China Joint History Research Report",
+     "https://www.mofa.go.jp/mofaj/files/100512970.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "-xCAlxPae8s",
+   "t": "Japan's Manchurian Colony: Technocratic Dreams and Imperial Nightmares",
+   "d": "2026-07-31",
+   "s": "japan",
+   "src": [
+    "ew-planning-for-empire-janis-mimura",
+    "ew-kishi-and-japan-dan-kurzman",
+    "ew-japan-s-total-empire-louise-young",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-a-plague-upon-humanity-daniel-barenblatt",
+    "ew-mitsui-john-g-roberts",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "eb-gold-warriors-america-s-secret-recovery-of-yamashita-s-gold-",
+    "ew-warrior-jim-hunt",
+    "ew-yakuza-david-e-kaplan",
+    "ew-hoover-kenneth-whyte",
+    "ew-coal-mining-in-china-s-economy-and-society-1895-1937-tim-wright",
+    "ew-making-mao-s-steelworks-koji-hirata",
+    "ew-the-all-russian-fascist-party-oberlander",
+    "ew-blinded-by-the-rising-sun-hall",
+    "ew-the-harbin-jewish-community-and-the-regional-conflicts-of-northeast-ch",
+    "ew-under-the-shadow-of-the-rising-sun-meron-medzini"
+   ],
+   "also": [
+    [
+     "Jessica Karlsson: Herbert Hoover's Apologia of His Chinese Mining Career 1899-1912: Untangling the Refutation Campaign",
+     "https://www.hoover.org/library-archives/histories/Hoover100/a-path-to-peace"
+    ],
+    [
+     "Student paper on Hoover and the Soviet Union",
+     "https://iro.uiowa.edu/view/pdfCoverPage?instCode=01IOWA_INST&filePid=13811798350002771&download=true"
+    ],
+    [
+     "Rijk Eric Mollema: The Nazi Economy (1933 to 1939): Unemployment, Autarky and the Working-Class",
+     "https://journals.uvic.ca/index.php/corvette/article/view/17066"
+    ]
+   ]
+  },
+  {
+   "id": "gZEZV_pisJ8",
+   "t": "Japan's War in the Pacific and the Path to Pearl Harbor (1930-1941)",
+   "d": "2026-10-30",
+   "s": "japan",
+   "src": [
+    "ew-japan-s-economy-in-war-and-reconstruction-jerome-b-cohen",
+    "ew-the-sakhalin-anomaly-igolkin",
+    "ew-a-century-of-japanese-assassination-schreiber",
+    "ew-japan-s-imperial-army-edward-j-drea",
+    "ew-japan-1941-eri-hotta",
+    "ew-the-making-of-modern-japan-marius-b-jansen",
+    "ew-a-picturesque-but-hopeless-resistance-phillips",
+    "ew-planning-for-empire-janis-mimura",
+    "ew-the-yamato-dynasty-sterling-seagrave",
+    "ew-the-shanghai-badlands-frederic-wakeman-jr",
+    "ew-an-occupation-without-troops-glenn-davis",
+    "ew-i-was-defeated-yoshio-kodama",
+    "ew-kishi-and-japan-dan-kurzman",
+    "ew-blinded-by-the-rising-sun-hall",
+    "ew-opium-tungsten-and-the-search-for-national-security-1940-52-marshall"
+   ],
+   "also": [
+    [
+     "American Council Institute of Pacific Relations: Memorandum on Japan's Oil Problem December 21, 1934",
+     "https://www.jstor.org/stable/3024728"
+    ],
+    [
+     "Time Magazine: War in China February 7, 1938",
+     "https://time.com/archive/6780315/war-in-china-face/"
+    ],
+    [
+     "Newsweek: February 7, 1938",
+     "https://archive.org/details/sim_newsweek-us_1938-02-07_11_6/page/18/mode/2up"
+    ],
+    [
+     "Intelnews.org article about Sorge Spy Ring and Kinkazu Saionji",
+     "https://docs.google.com/document/d/1PzajIitm-9XtP8ZiAyNCh_ZYxuemxte7YVhtCN19c-Q/edit?tab=t.0"
+    ]
+   ]
+  },
+  {
+   "id": "gB0TXGj8M_E",
+   "t": "History of the CIA: The Real Cold War and the Creation of CIA, part 4",
+   "d": "2023-05-03",
+   "s": "coldwar",
+   "src": [
+    "eb-the-jakarta-method-washington-s-anticommunist-crusade-and-th",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "ew-all-the-shah-s-men-stephen-kinzer",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "ew-brothers-david-talbot",
+    "eb-the-shock-doctrine-the-rise-of-disaster-capitalism-naomi-kle",
+    "ew-for-the-soul-of-mankind-melvyn-p-leffler",
+    "eb-legacy-of-ashes-the-history-of-the-cia-tim-weiner",
+    "eb-operation-gladio-the-unholy-alliance-between-the-vatican-the"
+   ],
+   "also": []
+  },
+  {
+   "id": "srgeQyiJjxU",
+   "t": "History of the CIA: Italy 1948, How to Steal an Election, part 5.1",
+   "d": "2023-05-17",
+   "s": "coldwar",
+   "src": [
+    "eb-nato-s-secret-armies-operation-gladio-and-terrorism-in-weste",
+    "ew-for-the-soul-of-mankind-melvyn-p-leffler",
+    "eb-operation-gladio-the-unholy-alliance-between-the-vatican-the",
+    "eb-the-jakarta-method-washington-s-anticommunist-crusade-and-th",
+    "eb-legacy-of-ashes-the-history-of-the-cia-tim-weiner",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "ew-octopus-claire-sterling",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "eb-the-strength-of-the-wolf-the-secret-history-of-america-s-war",
+    "ew-confronting-america-alessandro-brogi"
+   ],
+   "also": [
+    [
+     "New York Times article July 1943: Poletti Has Post in Sicilian Regime",
+     "https://www.nytimes.com/1943/07/19/archives/poletti-has-post-in-sicilian-regime-directs-military-government-in.html"
+    ],
+    [
+     "Catholic News Agency reporting on Moneyval inquiry into Vatican (2022)",
+     "https://www.catholicnewsagency.com/news/251227/the-vatican-and-moneyval-what-s-change"
+    ],
+    [
+     "Bloomberg Article covering Vatican Bank money laundering (2021)",
+     "https://www.bloomberg.com/news/articles/2021-06-09/vatican-must-step-up-anti-money-laundering-moves-moneyval-says#xj4y7vzkg"
+    ],
+    [
+     "Old CNN article detailing the interview with Felton Mark Wyatt",
+     "https://web.archive.org/web/20010831150516/http://www.cnn.com/SPECIALS/cold.war/episodes/03/interviews/wyatt/"
+    ]
+   ]
+  },
+  {
+   "id": "KnxXlTSDP6M",
+   "t": "History of the CIA: Red Scare, Blackmail, and the Blue Suite, part 5.2",
+   "d": "2023-06-29",
+   "s": "coldwar",
+   "src": [
+    "eb-the-yankee-and-cowboy-war-carl-oglesby",
+    "pl-the-secret-life-of-j-edgar-hoover-anthony-summers",
+    "eb-operation-gladio-the-unholy-alliance-between-the-vatican-the",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence",
+    "eb-the-ghost-the-secret-life-of-cia-spymaster-james-jesus-angle",
+    "eb-poisoner-in-chief-sidney-gottlieb-and-the-cia-search-for-min"
+   ],
+   "also": [
+    [
+     "Venona transcript",
+     "https://web.archive.org/web/20160306185104/https://www.nsa.gov/public_info/_files/venona/1945/30mar_kgb_interviews_gru_agent.pdf"
+    ],
+    [
+     "Arguments for Hiss being a Soviet spy",
+     "https://web.archive.org/web/20060830194709/http://www.law.umkc.edu/faculty/projects/ftrials/hiss/hissvenona.html"
+    ],
+    [
+     "Arguments against Hiss being a Soviet spy",
+     "https://www.nbcnews.com/id/wbna17988881"
+    ],
+    [
+     "Rosenstiel obituary in New York Times",
+     "https://www.nytimes.com/1976/01/22/archives/lewis-rosenstiel-founder-of-schenley-empire-dies.html"
+    ],
+    [
+     "New York Times article citing bank run",
+     "https://www.nytimes.com/1991/08/18/realestate/streetscapes-bank-united-states-bronx-first-domino-depression.html?exprod=permalink&partner=permalink"
+    ],
+    [
+     "Biography of Avery Dulles",
+     "https://web.archive.org/web/20060828153240/http://www.catholic-pages.com/hierarchy/cardinals_bio.asp?ref=198"
+    ],
+    [
+     "Strange account of Avery Dulles' conversion to Catholicism",
+     "https://web.archive.org/web/20070814031814/http://www.crisismagazine.com/julaug2001/feature1.htm"
+    ],
+    [
+     "The Guardian, 2020, on the Brabant killers",
+     "https://www.theguardian.com/world/2020/jun/16/belgian-police-release-photo-in-bid-to-crack-crazy-brabant-killers-case"
+    ],
+    [
+     "Dagens Nyheter, in Swedish",
+     "https://www.dn.se/nyheter/dns-stora-kris/"
+    ],
+    [
+     "Dagens Nyheter, second article",
+     "https://www.dn.se/nyheter/sverige/olof-johansson-det-ar-inte-sant/"
+    ],
+    [
+     "The New York Times, 1996, on the Turkish scandal",
+     "https://www.nytimes.com/1996/12/10/world/scandal-links-turkish-aides-to-deaths-drugs-and-terror.html"
+    ]
+   ]
+  },
+  {
+   "id": "lxsrZajY3Ac",
+   "t": "History of the CIA: France's Secret Armies and the Pan-Europa Project, part 5.3",
+   "d": "2023-07-29",
+   "s": "coldwar",
+   "src": [
+    "eb-nato-s-secret-armies-operation-gladio-and-terrorism-in-weste",
+    "ew-quelles-armees-secretes-de-l-otan-arboit",
+    "ew-oss-cia-and-european-unity-aldrich",
+    "eb-rogue-agents-david-teacher",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "ew-brothers-david-talbot",
+    "ew-apartheid-guns-and-money-hennie-van-vuuren",
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence"
+   ],
+   "also": [
+    [
+     "Article on France (JSTOR 260147)",
+     "https://www.jstor.org/stable/260147"
+    ],
+    [
+     "New Yorker Magazine article about L'Oreal",
+     "https://web.archive.org/web/20120505045702/http://gladwell.com/2011/2011_03_28_a_color_of_money.html"
+    ],
+    [
+     "Le Monde, 1947, on the Plan Bleu",
+     "https://www.lemonde.fr/archives/article/1947/08/04/l-affaire-du-plan-bleu_1895873_1819218.html"
+    ],
+    [
+     "The Telegraph, on US funding of European federalists",
+     "https://www.telegraph.co.uk/news/worldnews/europe/1356047/Euro-federalists-financed-by-US-spy-chiefs.html"
+    ],
+    [
+     "On Tom Braden",
+     "https://www.nytimes.com/1977/12/26/archives/worldwide-propaganda-network-built-by-the-cia-a-worldwide-network.html"
+    ],
+    [
+     "On Tom Braden and Nelson Rockefeller",
+     "https://www.sandiegouniontribune.com/sdut-1c05braden215736-owner-blade-tribune-was-also-cia--2009apr05-story.html"
+    ],
+    [
+     "Serbian Royal Family Website",
+     "https://royalfamily.org/reception-in-honor-of-the-le-cercle-conference/"
+    ],
+    [
+     "Der Spiegel Article with original 1980 article cited",
+     "https://www.spiegel.de/politik/victory-for-strauss-a-f61552fe-0002-0001-0000-000014351703"
+    ],
+    [
+     "Der Spiegel article, archived copy",
+     "https://web.archive.org/web/20130501083916/http://www.spiegel.de/spiegel/print/d-14351703.html"
+    ],
+    [
+     "Independent Article",
+     "https://www.independent.co.uk/news/aitken-dropped-by-the-right-s-secret-club-1258522.html"
+    ],
+    [
+     "Bavarian Parliamentary reports on Langemann (under 9th and 10th electoral periods)",
+     "https://www.bayern.landtag.de/index.php?id=1460"
+    ],
+    [
+     "Bavarian parliament report",
+     "https://www.bayern.landtag.de/fileadmin/www/ElanTextAblage_WP10/Drucksachen/0000006000/10-06288.pdf"
+    ],
+    [
+     "On Western Goals Foundation",
+     "https://www.politico.com/magazine/story/2018/12/02/larry-mcdonald-communists-deep-state-222726/"
+    ],
+    [
+     "Operation Zipper FOIA",
+     "https://www.cia.gov/readingroom/docs/CIA%20AND%20THE%20ORIGINS%20OF%20THE%20BND%2C%201949-56%20%20%20VOL.%202_0002.pdf"
+    ],
+    [
+     "1982 article in The Nation",
+     "https://www.thefreelibrary.com/The+C.I.A.%27s+secret+armies+in+Europe.-a012148091"
+    ],
+    [
+     "The Nation article, archived copy",
+     "https://web.archive.org/web/20071011103549/http://www.thenation.com/archive/detail/9203303730"
+    ],
+    [
+     "L'Humanité, on François de Grossouvre",
+     "https://www.humanite.fr/francois-de-grossouvre-se-donne-la-mort-lelysee-77232"
+    ],
+    [
+     "The New York Times, 1994, on François de Grossouvre",
+     "https://www.nytimes.com/1994/04/12/world/french-ask-if-suicide-was-message-to-mitterrand.html?sec=health"
+    ],
+    [
+     "L'Express, on the Mitterrand years",
+     "https://web.archive.org/web/20061213111143/http://www.lexpress.fr/info/france/dossier/mitt/dossier.asp?ida=435095"
+    ],
+    [
+     "Le Figaro article on SAC",
+     "https://www.lefigaro.fr/vox/histoire/2018/07/25/31005-20180725ARTFIG00105-ce-qu-etait-vraiment-le-service-d-action-civique.php"
+    ],
+    [
+     "On Mehdi Ben Barka connection",
+     "https://www.lexpress.fr/informations/la-saga-du-sac_590968.html"
+    ],
+    [
+     "Jacques Massie story",
+     "https://www.upi.com/Archives/1981/07/30/The-bodies-of-five-people-allegedly-slain-by-a/4396365313600/"
+    ],
+    [
+     "Francois de Grossouvre obituary in The Independent",
+     "https://www.independent.co.uk/news/people/obituary-francois-de-grossouvre-1373416.html"
+    ]
+   ]
+  },
+  {
+   "id": "oJIpOwwBXPE",
+   "t": "The Origins of the Military-Industrial Complex, War Conspiracy 1",
+   "d": "2024-11-29",
+   "s": "coldwar",
+   "src": [
+    "ew-the-war-conspiracy-peter-dale-scott",
+    "pl-the-china-mirage-the-hidden-history-of-american-disaster-in-asia-james",
+    "ew-the-nationalist-revolution-in-china-1923-1928-c-martin-wilbur",
+    "pl-spooks-the-haunting-of-america-the-private-use-of-secret-agents-jim-ho",
+    "ew-nixon-stephen-e-ambrose",
+    "ew-nsc-68-nitze",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra"
+   ],
+   "also": [
+    [
+     "Washington Post Skull and Bones Article",
+     "https://www.washingtonpost.com/archive/lifestyle/2004/04/04/tippy-top-secret/09d44db5-3de4-4960-8f64-0e1ef57d6c95/"
+    ],
+    [
+     "John McCone Papers",
+     "https://www.eisenhowerlibrary.gov/sites/default/files/finding-aids/pdf/mccone-john-papers.pdf"
+    ],
+    [
+     "Claire Chennault Diary",
+     "https://web.archive.org/web/20111105062054/http://flyingtigersavg.22web.net/tiger1.htm"
+    ],
+    [
+     "US Centennial Flight Commission “The Hughes Companies”",
+     "https://web.archive.org/web/20140202094649/http://www.centennialofflight.net/essay/Aerospace/Hughes/Aero44.htm"
+    ],
+    [
+     "Washington Post Article about Tommy the Cork",
+     "https://www.washingtonpost.com/archive/entertainment/books/2004/02/22/smooth-operator/536fa968-f2b2-4a60-b4e1-e0c7e42b3b91/"
+    ]
+   ]
+  },
+  {
+   "id": "cuYn-VAuPWE",
+   "t": "Eisenhower, Bananas, and the CIA Imperium, War Conspiracy 2",
+   "d": "2024-12-06",
+   "s": "coldwar",
+   "src": [
+    "ew-the-war-conspiracy-peter-dale-scott",
+    "ew-the-crimes-of-patriots-jonathan-kwitny",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "pl-barry-and-the-boys-the-cia-the-mob-and-america-s-secret-history-daniel",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "ew-interpreting-the-1954-u-s-intervention-in-guatemala-streeter",
+    "ew-spy-capitalism-jonathan-e-lewis",
+    "ew-prospect-for-america-rockefeller-brothers-fund",
+    "z-5L34DR7D",
+    "ew-masters-of-paradise-alan-a-block",
+    "ew-in-banks-we-trust-penny-lernoux"
+   ],
+   "also": [
+    [
+     "Costs of US funding of French Indochina War",
+     "https://history.state.gov/historicaldocuments/frus1952-54v13p1/d367"
+    ],
+    [
+     "MacArthur nukes",
+     "https://www.digitalhistory.uh.edu/teachers/lesson_plans/pdfs/unit10_23.pdf"
+    ],
+    [
+     "Barry Goldwater nukes",
+     "https://www.nytimes.com/1964/09/23/archives/goldwater-says-generals-have-a-nuclear-authority.html"
+    ],
+    [
+     "CIA reading room document",
+     "https://www.cia.gov/readingroom/docs/DOC_0000134974.pdf"
+    ],
+    [
+     "Asia Society History",
+     "https://asiasociety.org/about/background-history"
+    ],
+    [
+     "CIA reading room document",
+     "https://www.cia.gov/readingroom/docs/197017.pdf"
+    ],
+    [
+     "Laurance Rockefeller and UFOs",
+     "https://www.scientificamerican.com/article/how-wealthy-ufo-fans-helped-fuel-fringe-beliefs/"
+    ],
+    [
+     "Harper Woodward obituary New York Times 1981",
+     "https://www.nytimes.com/1981/04/17/obituaries/harper-woodward-lawyer-is-dead.html"
+    ],
+    [
+     "Thaddeus Walkowicz obituary",
+     "https://www.nytimes.com/1983/10/09/obituaries/dr-t-f-walkowicz.html"
+    ],
+    [
+     "Frank Sturgis Interview",
+     "https://www.archives.gov/files/research/jfk/releases/2018/docid-32252529.pdf"
+    ],
+    [
+     "Jersey Standard Oil Refineries seized by Castro",
+     "https://www.reuters.com/article/idUSKCN1S925X/"
+    ],
+    [
+     "Tallahassee Democrat Article, 1958",
+     "https://tallahassee.newspapers.com/image/245075918/"
+    ],
+    [
+     "Bay of Pigs Planning started without Eisenhower",
+     "https://www.sog.unc.edu/sites/www.sog.unc.edu/files/course_materials/Bay%20of%20Pigs%20case.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "GP-sfcmQQbY",
+   "t": "Season 4, Roots of the American Deep State",
+   "d": "2026-10-30",
+   "s": "coldwar",
+   "src": []
+  },
+  {
+   "id": "ml9BARKd9Vw",
+   "t": "Spy Stories: OSS Detachment 202, Secret Cold Warriors",
+   "d": "2023-09-05",
+   "s": "vietnam",
+   "src": [
+    "eb-the-strength-of-the-wolf-the-secret-history-of-america-s-war",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence",
+    "ew-in-banks-we-trust-penny-lernoux",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "ew-the-last-confession-of-e-howard-hunt-hedegaard",
+    "ew-undercover-e-howard-hunt",
+    "ew-the-last-investigation-gaeton-fonzi"
+   ],
+   "also": [
+    [
+     "Helliwell “Three stick brown bars” from Wall Street Journal",
+     "https://www.cia.gov/readingroom/docs/CIA-RDP90-01208R000100100061-5.pdf"
+    ],
+    [
+     "John Singlaub obituary Washington Post",
+     "https://www.washingtonpost.com/local/obituaries/general-john-singlaub-commando-dead/2022/01/31/68486e7e-6a20-11ea-b313-df458622c2cc_story.html"
+    ],
+    [
+     "Lucien Conein Biography",
+     "https://www.cia.gov/static/0fd5f042db5a616dad7311916ab1ae55/Conein-Contrasts-and-Controversy.pdf"
+    ],
+    [
+     "Lucien Conein Obituary New York Times Archived",
+     "https://web.archive.org/web/20210911141748/https://www.nytimes.com/1998/06/07/world/lucien-conein-79-legendary-cold-war-spy.html"
+    ],
+    [
+     "Werbell Article from Atlanta Magazine via Washington Post",
+     "https://archive.org/details/nsia-WerBellMitchLivingstonIII/nsia-WerBellMitchLivingstonIII/WerBell%20Mitchell%20Livingstone%2002/page/n3/mode/2up"
+    ],
+    [
+     "Werbell FBI File",
+     "https://ia902807.us.archive.org/13/items/MitchellLivingstonWerBell/Mitchell%20Livingston%20WerBell%20III.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "bYRr3NhLvE4",
+   "t": "History of the CIA: Operation PAPER and Trouble in the Golden Triangle, part 6",
+   "d": "2023-10-04",
+   "s": "vietnam",
+   "src": [
+    "ew-opium-pierre-arnaud-chouvy",
+    "eb-the-strength-of-the-wolf-the-secret-history-of-america-s-war",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "ew-operation-paper-scott",
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence",
+    "ew-a-not-so-silent-partner-kislenko",
+    "ew-trouble-in-the-golden-triangle-kaufman"
+   ],
+   "also": []
+  },
+  {
+   "id": "btRnMLQcKP4",
+   "t": "Season 2",
+   "d": "2024-10-10",
+   "s": "vietnam",
+   "src": []
+  },
+  {
+   "id": "Uv56Qj8CZS4",
+   "t": "The Secret War in Laos: South East Asia's Heart of Darkness, Laos 1",
+   "d": "2024-11-01",
+   "s": "vietnam",
+   "src": [
+    "ew-a-history-of-laos-martin-stuart-fox",
+    "eb-whiteout-the-cia-drugs-and-the-press-alexander-cockburn-jeff",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "ew-opium-pierre-arnaud-chouvy",
+    "ew-the-road-to-dien-bien-phu-christopher-goscha"
+   ],
+   "also": [
+    [
+     "The Guardian, 2023, on unexploded bombs in Laos",
+     "https://www.theguardian.com/global-development/2023/apr/27/i-dont-want-more-children-to-suffer-what-i-did-the-50-year-fight-to-clear-us-bombs-from-laos"
+    ],
+    [
+     "Deer Mission 2",
+     "https://www.historynet.com/how-american-operatives-saved-the-man-who-started-the-vietnam-war/"
+    ],
+    [
+     "Letter from Ho Chi Minh",
+     "https://history.iowa.gov/history/education/educator-resources/primary-source-sets/cold-war-vietnam/letter-ho-chi-minh-to"
+    ]
+   ]
+  },
+  {
+   "id": "JNg_j4AnDe8",
+   "t": "Operation X and the French Indochina War, Laos 2",
+   "d": "2024-11-08",
+   "s": "vietnam",
+   "src": [
+    "ew-the-road-to-dien-bien-phu-christopher-goscha",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "eb-whiteout-the-cia-drugs-and-the-press-alexander-cockburn-jeff",
+    "z-5L34DR7D",
+    "ew-the-war-conspiracy-peter-dale-scott",
+    "ew-genesis-of-the-hmong-american-alliance-1949-1962-benson",
+    "ew-the-pentagon-papers-neil-sheehan"
+   ],
+   "also": [
+    [
+     "Agreement on the Cessation of Hostilities in Viet-Nam",
+     "https://avalon.law.yale.edu/20th_century/inch001.asp"
+    ],
+    [
+     "Agreement on the Cessation of Hostilities in Laos",
+     "https://avalon.law.yale.edu/20th_century/inch004.asp#:~:text=(a"
+    ]
+   ]
+  },
+  {
+   "id": "uT1SpQ41Dwk",
+   "t": "The French Connection in South East Asia, Laos 3",
+   "d": "2024-11-15",
+   "s": "vietnam",
+   "src": [
+    "ew-the-road-to-dien-bien-phu-christopher-goscha",
+    "ew-the-vietnam-lobby-joseph-g-morgan",
+    "ew-the-cia-and-the-house-of-ngo-jr",
+    "ew-the-two-viet-nams-bernard-b-fall",
+    "ew-forging-a-fateful-alliance-john-ernst",
+    "eb-gold-warriors-america-s-secret-recovery-of-yamashita-s-gold-",
+    "ew-warrior-jim-hunt",
+    "pl-surprise-kill-vanish-the-secret-history-of-cia-paramilitary-armies-ope",
+    "ew-the-pentagon-papers-neil-sheehan",
+    "eb-the-strength-of-the-wolf-the-secret-history-of-america-s-war",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra"
+   ],
+   "also": [
+    [
+     "CIA reading room document",
+     "https://www.cia.gov/readingroom/docs/CIA-RDP84-00499R000200080001-6.pdf"
+    ],
+    [
+     "Andrew Gough: The Golden Lilly Conspiracy: My Journey to Understanding",
+     "https://web.archive.org/web/20210117015520/https://andrewgough.co.uk/the-golden-lily-conspiracy-my-journey-of-discovery/"
+    ],
+    [
+     "Allen Dulles Comments to NSC regarding Viet Minh Strength",
+     "https://history.state.gov/historicaldocuments/frus1952-54v13p1/d534#:~:text=The%20most%20disheartening%20feature%20of,of%20the%20last%20ten%20days"
+    ],
+    [
+     "Info on Lansdale counterinsurgency and hiring of Filipinos",
+     "https://www.cia.gov/readingroom/docs/CIA-RDP80-01601R001000080001-5.pdf"
+    ],
+    [
+     "Pentagon Papers, part IV A 3",
+     "https://nara-media-001.s3.amazonaws.com/arcmedia/research/pentagon-papers/Pentagon-Papers-Part-IV-A-3.pdf"
+    ],
+    [
+     "CIA Operations Officer Lucien Conein: A Study in Contrasts and Controversy",
+     "https://www.beforethequagmire.com/Before_the_Quagmire_by_William_JRust/Aboutthe_Author_files/Conein-Contrasts-and-Controversy.pdf"
+    ],
+    [
+     "Life Magazine Article",
+     "https://books.google.ca/books?id=GlIEAAAAMBAJ&printsec=frontcover&source=gbs_ge_summary_r&cad=0#v=onepage&q&f=false"
+    ],
+    [
+     "Ramparts Magazine Article",
+     "https://vietnamproject.archives.msu.edu/recordFiles/159-547-2349/UA17-234_000015.pdf"
+    ],
+    [
+     "Wesley Fishel Obituary",
+     "https://www.nytimes.com/1977/04/15/archives/wesley-l-fishel-a-professor-dies-leading-advocate-of-vietnam-war.html"
+    ]
+   ]
+  },
+  {
+   "id": "BD7axcbr1M8",
+   "t": "The Paramilitary CIA and the Seeds of a Secret War, Laos 4",
+   "d": "2024-11-22",
+   "s": "vietnam",
+   "src": [
+    "ew-a-great-place-to-have-a-war-joshua-kurlantzick",
+    "ew-genesis-of-the-hmong-american-alliance-1949-1962-benson",
+    "ew-the-war-conspiracy-peter-dale-scott",
+    "eb-manufacturing-consent-the-political-economy-of-the-mass-medi",
+    "ew-a-history-of-laos-martin-stuart-fox",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "ew-at-war-in-the-shadow-of-vietnam-timothy-n-castle",
+    "ew-spies-on-the-mekong-ken-conboy",
+    "ew-a-thousand-days-arthur-m-schlesinger-jr",
+    "ew-conflict-in-laos-arthur-j-dommen",
+    "ew-operation-paper-scott",
+    "pl-surprise-kill-vanish-the-secret-history-of-cia-paramilitary-armies-ope",
+    "ew-kennedy-theodore-c-sorensen"
+   ],
+   "also": [
+    [
+     "Agreement on the Cessation of Hostilities in Laos",
+     "https://avalon.law.yale.edu/20th_century/inch004.asp#:~:text=(a"
+    ],
+    [
+     "Letter certifying Operation Brotherhood from Allen Dulles to Eisenhower",
+     "https://www.eisenhowerlibrary.gov/sites/default/files/research/online-documents/declassified/fy-2014/091-004.pdf"
+    ],
+    [
+     "Operation Brotherhood Memo",
+     "https://www.cia.gov/readingroom/docs/OPERATION%20BROTHERHOOD%2C%20LA%5B15719097%5D.pdf"
+    ],
+    [
+     "J. Vinton Lawrence interview",
+     "https://digitalcommons.csp.edu/cgi/viewcontent.cgi?article=1000&context=lawrence-interviews"
+    ],
+    [
+     "June 4, 1958 telegram from Embassy in Laos to the Department of State",
+     "https://history.state.gov/historicaldocuments/frus1958-60v16/d182"
+    ],
+    [
+     "Bill Lair interview 1",
+     "https://vva.vietnam.ttu.edu/images.php?img=/OH/OH0200/OH0200-part1.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "YAi_OX-DqtQ",
+   "t": "The CIA's Operation 40",
+   "d": "2024-12-13",
+   "s": "cuba",
+   "src": [
+    "ew-official-history-of-the-bay-of-pigs-operation-volume-iii-pfeiffer",
+    "ew-brothers-david-talbot",
+    "ew-the-bay-of-pigs-haynes-johnson",
+    "eb-the-yankee-and-cowboy-war-carl-oglesby",
+    "ew-prelude-to-terror-joseph-j-trento",
+    "pl-barry-and-the-boys-the-cia-the-mob-and-america-s-secret-history-daniel"
+   ],
+   "also": [
+    [
+     "JC King Military Records",
+     "https://digital-library.usma.edu/digital/collection/p16919coll3/id/24056/rec/4"
+    ],
+    [
+     "Original WH-4 memo",
+     "https://www.cia.gov/readingroom/docs/CIA-RDP80R01731R000300250001-5.pdf"
+    ],
+    [
+     "Georgetown Set article",
+     "https://www.politico.com/magazine/story/2014/10/the-georgetown-set-112125/"
+    ],
+    [
+     "WH-4 Organizational Chart",
+     "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB29/docs/doc02.pdf"
+    ],
+    [
+     "Jake Esterline interview",
+     "https://nsarchive2.gwu.edu/bayofpigs/esterlineinterv.pdf"
+    ],
+    [
+     "Barker and Artime",
+     "https://www.cia.gov/readingroom/docs/CIA-RDP90-00845R000100460002-5.pdf"
+    ],
+    [
+     "David Morales reportedly wanting Barker to be dropped by CIA",
+     "https://www.archives.gov/files/research/jfk/releases/2018/180-10144-10219.pdf"
+    ],
+    [
+     "Schlesinger memo June 30, 1961, referencing Operation 40 and torture",
+     "https://nsarchive.gwu.edu/document/18285-national-security-archive-doc-02-memorandum"
+    ],
+    [
+     "Schlesinger memo June 9, 1961 regarding Operation 40, mentioning \"Felix\"",
+     "https://x.com/eyes_wideopentv/status/1811898940045812005?s=46"
+    ],
+    [
+     "New York Times Article on Operation 40",
+     "https://timesmachine.nytimes.com/timesmachine/1975/01/04/109379807.html?pageNumber=8"
+    ],
+    [
+     "Frank Sturgis and Operation 40",
+     "https://www.maryferrell.org/showDoc.html?docId=59913#relPageId=3"
+    ],
+    [
+     "David Morales talks Kennedy assassinations",
+     "https://www.theguardian.com/world/2006/nov/20/usa.features11"
+    ],
+    [
+     "Manuel Ray on Operation 40 in 1961",
+     "https://documents.theblackvault.com/documents/jfk/Operation40-CIA.pdf"
+    ],
+    [
+     "Gaeton Fonzi on Ricardo Morales",
+     "https://www.archives.gov/files/research/jfk/releases/2018/docid-32262491.pdf"
+    ],
+    [
+     "Miami Herald on Ricardo Morales",
+     "https://www.miamiherald.com/news/local/community/miami-dade/article255356661.html"
+    ],
+    [
+     "New York Times article on Bosch crew",
+     "https://timesmachine.nytimes.com/timesmachine/1978/07/16/110891507.html?pageNumber=286"
+    ]
+   ]
+  },
+  {
+   "id": "78nhCYtgS-4",
+   "t": "The CIA-Mafia Legend",
+   "d": "2024-12-20",
+   "s": "cuba",
+   "src": [
+    "pl-spooks-the-haunting-of-america-the-private-use-of-secret-agents-jim-ho",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "ew-citizen-hughes-michael-drosnin",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "eb-the-strength-of-the-wolf-the-secret-history-of-america-s-war",
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence",
+    "pl-the-secret-life-of-j-edgar-hoover-anthony-summers",
+    "eb-poisoner-in-chief-sidney-gottlieb-and-the-cia-search-for-min"
+   ],
+   "also": [
+    [
+     "Las Vegas Sun Article on Howard Hughes Watergate ties",
+     "https://lasvegassun.com/news/2005/feb/28/hughes-bribe-of-nixon-alleged/"
+    ],
+    [
+     "Daily Record October 21, 1976",
+     "https://www.newspapers.com/image/253737299/"
+    ],
+    [
+     "Howard Hughes vs TWA lawsuit",
+     "https://law.justia.com/cases/federal/appellate-courts/F2/332/602/327056/"
+    ],
+    [
+     "Orlando Sentinel November 23, 1969",
+     "https://www.newspapers.com/image/237254171/"
+    ],
+    [
+     "Sheffield Edwards interview",
+     "https://www.archives.gov/files/research/jfk/releases/2022/178-10002-10352.pdf"
+    ],
+    [
+     "Chicago Tribune 7 January 1981: Interview with Jimmy the Weasel",
+     "https://www.cia.gov/readingroom/docs/CIA-RDP90-00806R000100680012-3.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "Vr1-UpvMQhw",
+   "t": "Season 3",
+   "d": "2025-08-01",
+   "s": "cuba",
+   "src": []
+  },
+  {
+   "id": "CFr5-otIKNY",
+   "t": "JFK and the CIA",
+   "d": "2025-09-05",
+   "s": "cuba",
+   "src": [
+    "pl-spooks-the-haunting-of-america-the-private-use-of-secret-agents-jim-ho",
+    "ew-brothers-david-talbot",
+    "pl-the-fish-is-red-the-story-of-the-secret-war-against-castro-warren-hinc",
+    "ew-the-ghosts-of-langley-john-prados",
+    "ew-blond-ghost-david-corn",
+    "ew-the-samson-option-seymour-m-hersh",
+    "ew-prelude-to-terror-joseph-j-trento",
+    "ew-fleshing-out-skull-and-bones-kris-millegan-ed",
+    "ew-prospect-for-america-rockefeller-brothers-fund",
+    "pl-the-man-who-knew-too-much-dick-russell",
+    "eb-the-strength-of-the-wolf-the-secret-history-of-america-s-war"
+   ],
+   "also": [
+    [
+     "December 19, 1960: John McCone US Atomic Commission Memo re: Israeli nuclear program",
+     "https://digitalarchive.wilsoncenter.org/document/white-house-office-staff-secretary-memorandum-conference-president-december-19-1960"
+    ],
+    [
+     "Operation Rusty memos",
+     "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB146/doc59.pdf"
+    ],
+    [
+     "Operation Rusty memos, second file",
+     "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB146/doc19.pdf"
+    ],
+    [
+     "Gates McGarrah obituary New York Times",
+     "https://www.nytimes.com/1940/11/06/archives/gates-wmgarrah-noted-banker-dies-first-president-of-bank-for.html"
+    ],
+    [
+     "Lansdale and Makiewicz",
+     "https://www.hoover.org/research/edward-lansdale-american-folk-hero"
+    ],
+    [
+     "Operation Mongoose Timetable",
+     "https://nsarchive.gwu.edu/document/19643-national-security-archive-doc-11b-general-edward"
+    ],
+    [
+     "Abridged Timeline",
+     "https://www.archives.gov/files/research/jfk/releases/2023/157-10014-10109.pdf"
+    ],
+    [
+     "Full tranche of documents",
+     "https://www.maryferrell.org/showDoc.html?docId=9983#relPageId=45"
+    ]
+   ]
+  },
+  {
+   "id": "GCITKTqLDxk",
+   "t": "The CIA's Blond Ghost: Ted Shackley",
+   "d": "2025-10-03",
+   "s": "cuba",
+   "src": [
+    "ew-blond-ghost-david-corn",
+    "pl-the-fish-is-red-the-story-of-the-secret-war-against-castro-warren-hinc",
+    "ew-the-third-option-theodore-shackley",
+    "ew-you-re-the-target-coping-with-terror-and-crime-theodore-shackley",
+    "ew-spymaster-ted-shackley",
+    "ew-yakuza-david-e-kaplan",
+    "ew-gehlen-e-h-cookridge",
+    "ew-the-belarus-secret-john-loftus",
+    "eb-blowback-america-s-recruitment-of-nazis-and-its-destructive-",
+    "ew-inside-the-green-berets-charles-m-simpson-iii",
+    "ew-a-soldier-under-three-flags-h-a-gill-iii"
+   ],
+   "also": [
+    [
+     "Ted Shackley Deposition at the Senate Select Committee on Secret Military Assistance to Iran and the Nicaraguan Opposition",
+     "https://ia803108.us.archive.org/6/items/reportofcongress25unit/reportofcongress25unit.pdf"
+    ],
+    [
+     "Archive page of disclosure of US intelligence ties to former Nazis",
+     "https://www.archives.gov/iwg/declassified-records/rg-263-cia-records/rg-263-report.html#augsburg"
+    ],
+    [
+     "Lucien Conein Fort Bragg 1956",
+     "https://www.beforethequagmire.com/Before_the_Quagmire_by_William_JRust/Aboutthe_Author_files/Conein-Contrasts-and-Controversy.pdf"
+    ],
+    [
+     "Private Law from 1953 allowing Torni to immigrate legally",
+     "https://www.govinfo.gov/content/pkg/STATUTE-67/pdf/STATUTE-67-PgA60.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "qW9jpwPSEyo",
+   "t": "The CIA's Miami Station, JMWAVE",
+   "d": "2025-11-07",
+   "s": "cuba",
+   "src": [
+    "pl-the-fish-is-red-the-story-of-the-secret-war-against-castro-warren-hinc",
+    "eb-the-strength-of-the-wolf-the-secret-history-of-america-s-war",
+    "ew-prelude-to-terror-joseph-j-trento",
+    "ew-spymaster-ted-shackley",
+    "ew-the-crimes-of-patriots-jonathan-kwitny",
+    "ew-the-war-conspiracy-peter-dale-scott",
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "ew-blond-ghost-david-corn",
+    "eb-dallas-63-the-first-deep-state-revolt-against-the-white-hous",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "pl-the-man-who-knew-too-much-dick-russell"
+   ],
+   "also": [
+    [
+     "CIA clandestine services history of Civil Air Transport",
+     "https://www.cia.gov/static/CIAs-Clandestine-Services-Histories-of-Civil-Air-Transport.pdf"
+    ],
+    [
+     "Disney World Helliwell law firm",
+     "https://www.floridamemory.com/items/show/346201"
+    ],
+    [
+     "CIA Bay of Pigs review Document",
+     "http://archives.gov/files/research/jfk/releases/2023/104-10301-10004.pdf"
+    ],
+    [
+     "Tangodown63 David Morales photos",
+     "https://tangodown63.com/morales-david-sanchez/"
+    ],
+    [
+     "David Morales summary document",
+     "https://www.maryferrell.org/showDoc.html?docId=14990#relPageId=2"
+    ],
+    [
+     "Shackley and Harvey and the U-Haul truck",
+     "https://www.archives.gov/files/research/jfk/releases/2023/157-10014-10109.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "12HmCZbU_3s",
+   "t": "The Road to Dallas Chapter 0: the JFK Assassination Thesis",
+   "d": "2025-11-13",
+   "s": "cuba",
+   "src": []
+  },
+  {
+   "id": "Gynx5bDIOfc",
+   "t": "The Road to Dallas Chapter 1, Frank Sturgis and the Soldiers of Fortune",
+   "d": "2025-11-14",
+   "s": "cuba",
+   "src": [
+    "ew-warrior-jim-hunt",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "pl-the-fish-is-red-the-story-of-the-secret-war-against-castro-warren-hinc"
+   ],
+   "also": [
+    [
+     "Argosy Magazine 1975: Peter Model, Killing the Kennedys",
+     "https://archive.org/details/killing-the-kennedys-f.-peter-model/mode/2up"
+    ],
+    [
+     "Hemming and Oswald document 1977",
+     "https://www.archives.gov/files/research/jfk/releases/2021/docid-32361849.pdf"
+    ],
+    [
+     "Argosy Magazine 1993: Dick Russell, An Ex-CIA Man's Stunning Revelations",
+     "http://jfk.hood.edu/Collection/Weisberg%20Subject%20Index%20Files/H%20Disk/Hemming%20Gerald%20Patrick/Item%2015.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "-5pWFoEXoag",
+   "t": "David Atlee Phillips: the Spy's Spy, The Road to Dallas Chapter 2",
+   "d": "2025-11-21",
+   "s": "cuba",
+   "src": [
+    "ew-the-ghosts-of-langley-john-prados",
+    "eb-the-devil-s-chessboard-allen-dulles-the-cia-and-the-rise-of-",
+    "pl-the-fish-is-red-the-story-of-the-secret-war-against-castro-warren-hinc",
+    "pl-the-man-who-knew-too-much-dick-russell",
+    "ew-ernesto-che-guevara-douglas-kellner",
+    "ew-his-finest-hour-eisenhower-lebanon-and-the-1958-middle-east-crisis-lit",
+    "eb-the-politics-of-heroin-cia-complicity-in-the-global-drug-tra",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "ew-democracy-s-porous-borders-morris-suzuki"
+   ],
+   "also": [
+    [
+     "Tangodown63 Blog",
+     "https://tangodown63.com/u-s-intelligence-officers/"
+    ],
+    [
+     "Phillips testimony to the HSCA unredacted",
+     "https://www.archives.gov/files/research/jfk/releases/2023/180-10131-10327.pdf"
+    ],
+    [
+     "Phillips New York Times Obituary",
+     "https://timesmachine.nytimes.com/timesmachine/1988/07/10/571688.html?pageNumber=24"
+    ],
+    [
+     "Memo on Operation PECTATE",
+     "https://www.maryferrell.org/showDoc.html?docId=157189#relPageId=24"
+    ]
+   ]
+  },
+  {
+   "id": "rI8-0kMsaBY",
+   "t": "Cactus Jack Canon Does Havana, The Road to Dallas Chapter 3",
+   "d": "2025-11-28",
+   "s": "cuba",
+   "src": [
+    "ew-warrior-jim-hunt",
+    "ew-someone-would-have-talked-larry-hancock",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott",
+    "ew-tension-under-the-sun-gustavsen"
+   ],
+   "also": [
+    [
+     "Gerry Patrick Hemming FBI file",
+     "https://www.archives.gov/files/research/jfk/releases/104-10218-10110.pdf"
+    ],
+    [
+     "Interpen and Frank Sturgis",
+     "https://documents3.theblackvault.com/documents/jfkfiles/NARA-Oct2017/2018/104-10132-10273.pdf"
+    ],
+    [
+     "Argosy Magazine 1993-06-28 Interview of Hemming by Dick Russell",
+     "https://www.maryferrell.org/showDoc.html?docId=110790#relPageId=4"
+    ],
+    [
+     "Loran Eugene Hall FBI file and arrest Record",
+     "https://www.archives.gov/files/research/jfk/releases/docid-32357166.pdf"
+    ],
+    [
+     "Gerry Patrick Hemming interview HSCA",
+     "https://history-matters.com/archive/jfk/hsca/unpub_testimony/pdf/Hemming_3-21-78.pdf"
+    ],
+    [
+     "Yoshiko Yamaguchi Memoir",
+     "https://yoshikoyamaguchi.blogspot.com/p/hongo-house-and-jack-canon.html"
+    ],
+    [
+     "NSA Archive interview of Hunt",
+     "https://nsarchive2.gwu.edu/coldwar/interviews/episode-18/hunt3.html"
+    ]
+   ]
+  },
+  {
+   "id": "LwyYuZcbp-4",
+   "t": "Meyer Lansky, Cuban Tabloid, The Road to Dallas Chapter 4",
+   "d": "2025-12-05",
+   "s": "cuba",
+   "src": [
+    "ew-meyer-lansky-dennis-eisenberg",
+    "pl-spooks-the-haunting-of-america-the-private-use-of-secret-agents-jim-ho",
+    "ew-someone-would-have-talked-larry-hancock",
+    "pl-barry-and-the-boys-the-cia-the-mob-and-america-s-secret-history-daniel",
+    "ew-warrior-jim-hunt",
+    "ew-yakuza-david-e-kaplan",
+    "ew-democracy-s-porous-borders-morris-suzuki"
+   ],
+   "also": [
+    [
+     "Loran Hall shared cell with Trafficante",
+     "https://www.archives.gov/files/research/jfk/releases/docid-32356696.pdf"
+    ],
+    [
+     "Lewis McWillie info from HSCA",
+     "https://history-matters.com/archive/jfk/hsca/reportvols/vol5/pdf/HSCA_Vol5_0927_2_McWillie.pdf"
+    ],
+    [
+     "Hall shares a cell with Santo Trafficante",
+     "https://www.maryferrell.org/showDoc.html?docId=194121#relPageId=8&search=hemming_stated%20he%20next%20met%20hall"
+    ],
+    [
+     "Edward Browder FBI file",
+     "https://www.archives.gov/files/research/jfk/releases/124-10208-10438.pdf"
+    ],
+    [
+     "Edward Browder Warren Commission volume 26",
+     "https://archive.org/details/WARREN_COMMISSION_VOLUMES/WARREN%20COMMISSION%2026/page/n673/mode/2up?q=browder"
+    ]
+   ]
+  },
+  {
+   "id": "SfWQv0HE6Kw",
+   "t": "The Secret History of the Havana Hilton, The Road to Dallas Chapter 5",
+   "d": "2025-12-12",
+   "s": "cuba",
+   "src": [
+    "ew-warrior-jim-hunt",
+    "ew-brandy-our-man-in-acapulco-rodney-p-carlisle",
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "eb-dallas-63-the-first-deep-state-revolt-against-the-white-hous"
+   ],
+   "also": [
+    [
+     "Claims that McLaney and Rosenbloom bought the Hotel Nacional Casino in 1958",
+     "https://www.newspapers.com/image/619595413/"
+    ],
+    [
+     "Bombs found at Bill McLaney's cottage near Lacombe",
+     "https://www.newspapers.com/image/213642726/"
+    ],
+    [
+     "The Sunday Oregonian, October 15, 1972 Astronaut Favors",
+     "https://www.newspapers.com/article/the-sunday-oregonian-resort-owner-tied-t/172870203/"
+    ],
+    [
+     "Jack Canon at Fort Sam Houston",
+     "https://www.newspapers.com/image/1008398024/"
+    ],
+    [
+     "George Finegan Testimony 7-29-61",
+     "https://www.maryferrell.org/showDoc.html?docId=114596#relPageId=2&search=%22jack_cannon%22"
+    ]
+   ]
+  },
+  {
+   "id": "ylpX_dzuv1M",
+   "t": "Bush the Father, Chapter 1",
+   "d": "2024-12-25",
+   "s": "bush",
+   "src": [
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence",
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "ew-prelude-to-terror-joseph-j-trento",
+    "ew-fleshing-out-skull-and-bones-kris-millegan-ed",
+    "ew-in-the-company-of-friends-kimery"
+   ],
+   "also": [
+    [
+     "Sullivan and Cromwell and Brown Brothers Harriman still work together",
+     "https://www.sullcrom.com/About/News-and-Events/Highlights/2021/September/SC-Advising-Brown-Brothers-Harriman-in-35-Billion-Sale-of-Investor-Services-Business-to-State-Street"
+    ],
+    [
+     "Official purpose of PFIAB",
+     "https://obamawhitehouse.archives.gov/administration/eop/piab"
+    ]
+   ]
+  },
+  {
+   "id": "NriuaTNdnoE",
+   "t": "Bush and the Cowboys, Chapter 2",
+   "d": "2025-02-16",
+   "s": "bush",
+   "src": [
+    "ew-prelude-to-terror-joseph-j-trento",
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "pl-cronies-oil-the-bushes-and-the-rise-of-texas-america-s-superstate-robe",
+    "pl-the-secret-life-of-j-edgar-hoover-anthony-summers",
+    "pl-one-nation-under-blackmail-vol-1-the-sordid-union-between-intelligence",
+    "ew-the-murchisons-jane-wolfe",
+    "ew-mafia-kingfish-john-h-davis",
+    "ew-dark-quadrant-jonathan-marshall",
+    "eb-deep-politics-and-the-death-of-jfk-peter-dale-scott"
+   ],
+   "also": []
+  },
+  {
+   "id": "cQe6tujoFbs",
+   "t": "Bush and the CIA, Chapter 3",
+   "d": "2025-04-04",
+   "s": "bush",
+   "src": [
+    "eb-family-of-secrets-the-bush-dynasty-america-s-invisible-gover",
+    "pl-cronies-oil-the-bushes-and-the-rise-of-texas-america-s-superstate-robe",
+    "ew-prelude-to-terror-joseph-j-trento",
+    "ew-the-crimes-of-patriots-jonathan-kwitny"
+   ],
+   "also": [
+    [
+     "Thomas Devine obituary",
+     "https://www.legacy.com/us/obituaries/nytimes/name/thomas-devine-obituary?id=14778452"
+    ],
+    [
+     "November 29 1975 memo concerning Devine",
+     "https://www.archives.gov/files/research/jfk/releases/2021/docid-32401650.pdf"
+    ],
+    [
+     "History of Cay Sal",
+     "https://bahamianology.com/howard-hughes-leases-cay-sal-from-company-owned-by-roland-t-symonette-1957/"
+    ],
+    [
+     "Clarence O. Moody",
+     "https://www.maryferrell.org/showDoc.html?docId=86259#relPageId=5"
+    ],
+    [
+     "Newspaper article regarding Cay Sal landing strip",
+     "https://www.newspapers.com/image/603329981/"
+    ]
+   ]
+  }
+ ]
+}

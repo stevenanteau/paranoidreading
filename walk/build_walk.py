@@ -253,6 +253,13 @@ for x in SEC:
 nap = sum(1 for i in items if out[i].get('ap'))
 rooms.append(dict(label='Behind the Locked Door', look='bunker', topics=tops, items=items, n=len(items), best=[done[i] for i in AQUINO if i in done], show=[v[1] for i, v in AQUINO.items() if i in done], kind='gladio', locked=1, ap=nap, unit='files, most of them academic papers',
     blurb=f'{nap} academic papers: journal articles, book chapters and theses, each with a navy band across the cover. Press and the Gladio dossier are on the shelves after them. Dossier files are stamped with the kind of claim they make, not how good they are. Ask at the desk. Mind the forklift.'))
+# ---------- Eyes Wide Open: books and papers by theme, under the videos that cite them ----------
+ew = json.load(open(P('data/eyes-wide-open.json'))); room = next(r for r in rooms if r['label'] == 'Eyes Wide Open'); where_is = {**index, **done}; left_ = set(room['items']); tops, items = [], []
+for x in ew['sections']:
+    L = [where_is[i] for i in x['shelf'] if i in where_is]; left_ -= set(L); L.sort(key=lambda i: (out[i].get('src', 0), last(out[i]['by']), norm(out[i]['t'])))
+    if x is ew['sections'][-1]: L += sorted(left_)
+    tops.append([x['t'], len(L)]); items += L
+room.update(topics=tops, items=items, n=len(items), unit='sources, shelved by theme', sections=[dict(id=x['id'], t=x['t'], d=x['d']) for x in ew['sections']], videos=[dict(id=v['id'], t=v['t'], d=v['d'], s=v['s'], src=[where_is[i] for i in v['src'] if i in where_is], also=len(v.get('also', []))) for v in ew['videos']])
 print('picks', len(top), 'lone', len(lone), '| videos', len(art), '| dossier', len(DOS), 'loose', len(left), 'articles', len(papers))
 
 sheet.save(P(f'walk/atlas-{(n - 1) // 96}.webp'), quality=84, method=6)

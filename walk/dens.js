@@ -1,6 +1,7 @@
 /* The nine list rooms. Each is an original set inspired by what the show or writer is about: no logos, artwork or likenesses.
    LOOK holds colours and lettering, SET builds the props, ICON is the emblem on the door. */
 import * as T from './three.module.min.js';
+import { stationSet } from './station.js';
 import { Sound } from './sound.js';
 
 /* shelf, wall, ceiling and plinth materials, spread over the plain colours used in walk.js */
@@ -33,7 +34,7 @@ export const DEN_LOOKS = {
     paint: paint(['wood', '#a8632f'], ['plaster', '#f3dfa6'], ['plaster', '#f6ead0'], ['stone', '#efe3c4'], '#c8202c'), pal: pal(['#d8232f', '#ffffff'], ['#fff3cf', '#1c2a6b'], ['#1f49c4', '#ffffff'], '#ffd52e') },
   bunker: { font: '"IM Fell English",Georgia,serif', file: ['IM Fell English', 'im-fell-english.woff2'], weight: 400, big: 1.1, fog: '#0d0906', near: 9, far: 32, sky: ['#ffe8c8', '#3a281c', 1.2], sun: .2, tint: [1, .97, .91],
     paint: paint(['wood', '#6b452c'], ['plaster', '#a08e70'], ['plaster', '#4a3c2c'], ['wood', '#7a5236'], '#2a190f'), pal: pal(['#5a1420', '#f6ecd8'], ['#efe6d0', '#1e1710'], ['#2a1a12', '#f4ead4'], '#d9a94e') },
-  screens: { font: '"Special Elite","Courier New",monospace', file: ['Special Elite', 'special-elite.woff2'], weight: 400, big: .84, fog: '#231d13', near: 5, far: 25, sky: ['#ffe0aa', '#3a2f20', 1.05], sun: .12, tint: [1, .95, .84],
+  screens: { font: '"Special Elite","Courier New",monospace', file: ['Special Elite', 'special-elite.woff2'], weight: 400, big: .84, fog: '#231d13', near: 11, far: 42, sky: ['#ffe0aa', '#3a2f20', 1.05], sun: .12, tint: [1, .95, .84],
     paint: paint(['metal', '#666a55'], ['plaster', '#84724d'], ['plaster', '#4a402c'], ['metal', '#74775f'], '#2a2115'), pal: pal(['#1f3a30', '#f3e7c4'], ['#e9dcb8', '#211c12'], ['#231e14', '#f3e4bd'], '#e8a93a') }
 };
 export const DOOR = { backroom: ['#14283f', '#e6c46a'], parlour: ['#131a2a', '#f0b23c'], boxcar: ['#7a3a22', '#f3ece2'], rooftop: ['#12245e', '#ffb02e'], pharmacy: ['#ffffff', '#d01c6c'], dig: ['#3a2d22', '#e0a526'], graveyard: ['#1b1c20', '#f5d019'], backyard: ['#2f6b3a', '#ffd9a6'], screens: ['#1f3a30', '#f0d9a0'], study: ['#3a1a0c', '#ffad55'], gallery: ['#7a3d1a', '#ffd52e'], bunker: ['#0b0b0b', '#ececec'] };
@@ -670,7 +671,7 @@ export function denSets(k) {
       const fan = new T.Group(); for (let i = 0; i < 4; i++) { const b = new T.Mesh(unit, dark); b.scale.set(1.15, .02, .2); b.position.set(Math.cos(i * H) * .68, 0, Math.sin(i * H) * .68); b.rotation.y = -i * H; fan.add(b); } fan.position.set(0, 3.95, 4); real.add(fan); add(cyl(.03, .03, .6), dark, 0, 4.25, 4); ticks.push(t => fan.rotation.y = t * .0011);
       /* the operator's desk, with nobody at it */
       const x = -5.9, z = 3.9, y = .77; list.push([x, .74, z, .9, .06, 2.6, 'wood', '#6b4a2c'], [x, .36, z - 1.05, .8, .72, .45, 'metal', '#666a55'], [x, .36, z + 1.05, .8, .72, .45, 'metal', '#666a55'], [x + .9, .48, z, .5, .07, .5, 'plain', '#4a2f20'], [x + 1.14, .86, z, .06, .6, .48, 'plain', '#4a2f20'], [x + .9, .24, z, .05, .44, .05, 'metal', '#8b8370'],
-        [x - .08, y + .09, z - .75, .5, .18, .72, 'plain', '#5b3a24'], [x - .08, y + .185, z - .75, .46, .015, .68, 'metal', '#a39d88'], [x - .12, y + .07, z + .1, .32, .14, .38, 'metal', '#3d4036'], [x - .2, y + .17, z + .1, .09, .07, .46, 'plain', '#1c1a16'], [x - .2, y + .28, z + .1, .01, .22, .26, 'plain', '#efe6cc'], [x + .24, y + .01, z + .5, .3, .02, .24, 'plain', '#d8b873'], [x + .22, y + .025, z + .52, .27, .012, .21, 'plain', '#efe6cc'], [x - .18, y + .06, z + .95, .2, .12, .22, 'plain', '#15130f'], [x - .18, y + .16, z + .95, .06, .05, .3, 'plain', '#15130f']); pile(list); block(x, z, .9, 2.6);
+        [x - .08, y + .09, z - .75, .5, .18, .72, 'plain', '#5b3a24'], [x - .08, y + .185, z - .75, .46, .015, .68, 'metal', '#a39d88'], [x - .12, y + .07, z + .1, .32, .14, .38, 'metal', '#3d4036'], [x - .2, y + .17, z + .1, .09, .07, .46, 'plain', '#1c1a16'], [x - .2, y + .28, z + .1, .01, .22, .26, 'plain', '#efe6cc'], [x + .24, y + .01, z + .5, .3, .02, .24, 'plain', '#d8b873'], [x + .22, y + .025, z + .52, .27, .012, .21, 'plain', '#efe6cc'], [x - .18, y + .06, z + .95, .2, .12, .22, 'plain', '#15130f'], [x - .18, y + .16, z + .95, .06, .05, .3, 'plain', '#15130f']); pile(list); block(x, z, .9, 2.6); stationSet(k);
       for (const s of [-1, 1]) reel(x - .1, y + .2, z - .75 + s * .17, .29, true, .0013); for (let i = 0; i < 24; i++) add(cyl(.011, .011, .012, 8), lam('#d9cba2'), x + .02 + (i >> 3) * .045, y + .146, z - .05 + (i % 8) * .043);
       /* headphones, left down in a hurry */
       const band = add(new T.TorusGeometry(.1, .011, 8, 20, Math.PI), dark, x + .26, y + .025, z - .2); band.rotation.x = -H; for (const s of [-1, 1]) add(cyl(.05, .05, .04, 16), dark, x + .26 + s * .1, y + .025, z - .19); smoke(x + .28, y, z + .85); pendant(x, z);
