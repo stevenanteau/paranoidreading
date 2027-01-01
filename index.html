@@ -138,11 +138,23 @@ a{color:var(--red)}
 .x-tc.ac div[style]{margin-top:6px!important}
 .hero{padding:12px 0 16px;margin-bottom:16px}
 .x-tile{min-height:0}
+
+.x-walk{position:relative;display:block;border:1px solid var(--ink);margin:0 0 22px;min-height:440px;background:#0a0a0a;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate}
+.x-walk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;z-index:-2;transition:transform .8s ease-out}
+.x-walk:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,5,5,.96) 6%,rgba(5,5,5,.72) 38%,rgba(5,5,5,0) 68%)}
+.x-walk .in{position:absolute;left:0;right:0;bottom:0;padding:26px 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.x-walk h2{margin:0 0 8px;font-size:clamp(34px,5.2vw,62px);line-height:.96;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;color:#fff;text-wrap:balance;max-width:11.5em}
+.x-walk p{margin:0;font-size:17px;line-height:1.45;color:#e6e6e6;text-wrap:balance}
+.x-walk .go{flex:none;background:#d7263d;color:#fff;font:800 18px/1 "Inter Tight",Helvetica,sans-serif;padding:19px 28px;white-space:nowrap}
+.x-walk:hover .go,.x-walk:focus-visible .go{background:#fff;color:#0a0a0a}.x-walk:hover img{transform:scale(1.03)}.x-walk:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:760px){.x-walk{min-height:370px}.x-walk .in{flex-direction:column;align-items:stretch;padding:18px;gap:16px}.x-walk .go{text-align:center}.x-walk img{object-position:38% 0}.x-walk p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.x-walk img{transition:none}.x-walk:hover img{transform:none}}
 </style>
 <!--pr-shell--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/pr-theme.css"><link rel="stylesheet" href="/assets/pr-shell.css"><style></style><!--/pr-shell-->
 </head>
 <body><script src="/assets/pr-shell.js"></script>
 <main class="x-main">
+  <a class="x-walk" href="/walk/"><img src="/img/walk-banner.webp" srcset="/img/walk-banner-small.webp 1080w, /img/walk-banner.webp 2160w" sizes="(max-width:760px) 940px, 1080px" width="2160" height="960" alt="" fetchpriority="high"><div class="in"><div><h2>Enter the 3D Paranoid Library</h2><p>Walk the shelves, pick up any title, and find out who took the missing file.</p></div><span class="go">Walk in</span></div></a>
   <section class="x-trio" aria-label="This month"><article class="x-tc"><p class="x-eyebrow">Book of the Month · January 2027</p>
     <div class="x-timg"><img src="/img/covers/eb-2666-roberto-bola-o.jpg" alt="Cover of 2666 by Roberto Bolaño" width="385" height="600"></div>
     <h2>2666</h2>
