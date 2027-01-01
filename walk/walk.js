@@ -6,6 +6,7 @@ import { arrange } from './curios.js';
 import { CAFE } from './dens.js';
 import { STORE, RACKS, shelveVideos } from './store.js';
 import { DESK, QUESTIONS, hello, reply, found, again, choose } from './librarian.js';
+import { clubSpots } from './club.js';
 import { TEXTS, PARENTI, marxSpots, marxBlocks } from './marx.js';
 import { lookFor, BAYOU, ALLEY } from './floors.js';
 import { WHO, cast, face, hands, show } from './hud.js';
@@ -207,7 +208,7 @@ if (den?.kind === 'picks') art.push(...CAFE);
 if (den?.kind === 'gallery') art.push(...STORE);
 if (studio) art.push(...AUTOPSY);
 if (huge) { art.push(...VAULT(NORTH)); SEMINAR.ids.forEach((id, k) => { const i = B.findIndex(b => b.id === id); if (i >= 0) put(i, 14.86, .875, 2.42 + k * .79, -Math.PI / 2, 1.5, true); }); }
-return { no, up, down, den, WX, CEIL, NAVE, ROWGAP, art, doors, order, title: ground ? 'the library' : den ? den.label : YEAR.label, ROWS, NORTH, midZ, deepZ, boxes, annex, signs, solid, blocks, pins, slots: mySlots, west: !!R3[2], meshes: [], rowZ, hall, show: hall ? [DESK, ...hall.exhibits, ...marxSpots(hall), ...art] : [] };
+return { no, up, down, den, WX, CEIL, NAVE, ROWGAP, art, doors, order, title: ground ? 'the library' : den ? den.label : YEAR.label, ROWS, NORTH, midZ, deepZ, boxes, annex, signs, solid, blocks, pins, slots: mySlots, west: !!R3[2], meshes: [], rowZ, hall, show: hall ? [DESK, ...hall.exhibits, ...marxSpots(hall), ...clubSpots(hall), ...art] : [] };
 }
 for (let n = 0; n <= TOP + DENS.length; n++) FLOORS.push(makeFloor(n));
 let F = FLOORS[0];
@@ -502,7 +503,7 @@ function parenti() { shut(); const el = $('film'), p = PARENTI, L = B.slice(0, C
   el.innerHTML = `<button class="btn x">Close</button><h2>${esc(p.t)}</h2><p class="by">${esc(p.by)}</p><p><b>${esc(p.talk)}</b></p><p>${esc(p.note)}</p><div class="acts"><a class="btn red wide" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${p.id}">Watch on YouTube</a></div>${L.length ? `<section class="rv"><h3>His books in the library</h3><ul class="pile">${L.map(([i, b]) => `<li><button class="go" data-i="${i}">${esc(b.t)}<small>${esc(by(b))}</small></button></li>`).join('')}</ul></section>` : ''}`;
   el.onclick = k => { const b = k.target.closest('button'); if (!b) return; shut(); canvas.focus(); if (b.dataset.i) visit(+b.dataset.i, true); else relock(); }; el.hidden = false; el.scrollTop = 0; unlock(); el.querySelector('.x').focus({ preventScroll: true }); Sound.cue('page'); mood('grin', 2000); }
 function onShow(e) { if (e.sb) { SB.show(); return; } if (X.show(e)) return; if (e.ask) { ask(); return; } if (e.tv) { parenti(); return; } if (e.text != null && e.kind === 'text') { Sound.cue('page'); mood('read', 2000); text(e.text); return; } shut(); const el = $('film'), L = B.slice(0, CATN).map((b, i) => [(`${b.t} ${b.s} ${b.tg.join(' ')}`.toLowerCase().match(new RegExp(e.find.source, 'gi')) || []).length + (b.ph ? 0 : .5), i, b]).filter(x => x[0] >= 1).sort((a, b) => b[0] - a[0]).slice(0, 5);
-  el.innerHTML = `<button class="btn x">Close</button><h2>${esc(e.head)}</h2><p class="by">${esc(e.date)}</p><p>${esc(e.text)}</p>${e.more ? `<p>${esc(e.more)}</p>` : ''}${L.length ? `<section class="rv"><h3>Read about it</h3><ul class="pile">${L.map(([, i, b]) => `<li><button class="go" data-i="${i}">${esc(b.t)}<small>${esc(by(b))}</small></button></li>`).join('')}</ul></section>` : ''}`;
+  el.innerHTML = `<button class="btn x">Close</button><h2>${esc(e.head)}</h2><p class="by">${esc(e.date)}</p><p>${esc(e.text)}</p>${e.more ? `<p>${esc(e.more)}</p>` : ''}${e.link ? `<div class="acts"><a class="btn red wide" target="_blank" rel="noopener" href="${e.link[0]}">${esc(e.link[1])}</a></div>` : ''}${L.length ? `<section class="rv"><h3>Read about it</h3><ul class="pile">${L.map(([, i, b]) => `<li><button class="go" data-i="${i}">${esc(b.t)}<small>${esc(by(b))}</small></button></li>`).join('')}</ul></section>` : ''}`;
   el.onclick = k => { const b = k.target.closest('button'); if (!b) return; shut(); canvas.focus(); if (b.dataset.i) visit(+b.dataset.i, true); else relock(); }; el.hidden = false; el.scrollTop = 0; unlock(); el.querySelector('.x').focus({ preventScroll: true }); Sound.cue('page'); mood('read', 2500); }
 function along(d) { if (!held || held.back) return; const O = F.order; let k = O.indexOf(held.slot); if (k < 0) k = O.findIndex(s => s.i === held.slot.i); const s = O[(k + d + O.length) % O.length], f = facing(s); walkTo(f.x, f.z, f.yaw, f.pitch); take(s, true); }
 function directory() {
@@ -516,7 +517,7 @@ function showPile() {
 $('pile').onclick = async e => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('c' in d) { shut(); canvas.focus(); } if (d.go) visit(B.findIndex(b => b.id === d.go), true); if (d.rm) { pile = pile.filter(x => x !== d.rm); save(); showPile(); }
   if ('copy' in d) { const t = pile.map(id => { const b = B.find(b => b.id === id); return `${b.t}, ${by(b)}${yr(b) && !b.ap ? ` (${yr(b)})` : ''}`; }).join('\n'); try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch (x) { e.target.textContent = 'Copy was blocked by the browser'; } } };
 const toggle = id => { const was = $(id).hidden; if (held) putBack(); shut(); if (id === 'pile') showPile(); if (id === 'dir') directory(); $(id).hidden = !was; if (was) $(id).querySelector('button').focus(); };
-$('bDir').onclick = () => toggle('dir'); $('bPile').onclick = () => toggle('pile'); $('bMenu').onclick = () => toggle('menu'); $('bAsk').onclick = () => ask(); $('bWeek').onclick = () => text(0); $('menu').querySelector('.x').onclick = () => { shut(); canvas.focus(); };
+$('bDir').onclick = () => toggle('dir'); $('bPile').onclick = () => toggle('pile'); $('bMenu').onclick = () => toggle('menu'); $('bAsk').onclick = () => ask(); $('bWeek').onclick = () => text(0); $('bClub').onclick = () => { shut(); canvas.focus(); X.club(); }; $('menu').querySelector('.x').onclick = () => { shut(); canvas.focus(); };
 const seek = () => { if (held) putBack(); shut(); $('find').hidden = false; $('hits').hidden = true; $('q').value = ''; $('q').focus(); }; $('bFind').onclick = seek;
 
 /* light up a list */
@@ -623,7 +624,7 @@ addEventListener('keydown', e => { if (!open) { if (/^Key[WASD]$/.test(code(e)) 
 addEventListener('keyup', e => lift(code(e))); addEventListener('blur', () => { keys.clear(); lamp(); });
 
 /* ---------- sitting, the radio, links, the case and the surprises ---------- */
-const X = extras({ $, esc, me, FLOORS, B, Sound, tell, keep, canvas, by, shut, unlock, relock, walkTo, clear, free, travel, mood, level, lookFor, DESK, pile: () => pile, get F() { return F; },
+const X = extras({ $, esc, me, FLOORS, B, Sound, tell, keep, canvas, by, shut, unlock, relock, walkTo, clear, free, travel, mood, level, lookFor, DESK, TEXTS, readCount: () => TEXTS.filter(x => read.includes(x.t)).length, pile: () => pile, get F() { return F; },
   hold: i => take(F.order.find(s => s.i === i) || slotOf[i]), still() { path = null; vel.f = vel.s = vel.t = 0; keys.clear(); lamp(); }, blink() { if (still) return; $('fade').classList.add('on'); setTimeout(() => $('fade').classList.remove('on'), 90); } });
 const SB = stringBoard({ $, esc, B, by, tell, Sound, canvas, cell: DB.cell, fold, hay, pages: a => ready[a].then(() => PAGES[a]?.image), pile: () => pile, root: FLOORS[0].root, solid: FLOORS[0].solid, spot: e => FLOORS[0].show.push(e), sign: [-2.2, 1.9, .32], wall: [9.72, 1.95, 3.9],
   before() { if (held) putBack(); shut(); unlock(); path = null; vel.f = vel.s = vel.t = 0; keys.clear(); lamp(); }, after() { relock(); }, visit: i => visit(i, true) });
