@@ -44,7 +44,8 @@ def surname(e):
     by = re.split(r',| and | & ', by)[0].strip().split(' ')
     return unicodedata.normalize('NFKD', by[-1]).lower(), e.get('y') or 9999
 
-AQUINO = {'z-E67LPDIG': (9, '1980, with Vallely'), 'z-GKZRJN58': (3, '1987')}      # on display in the warehouse: cover, line on the plinth
+import sys; sys.path.insert(0, P('walk')); from paper_covers import cover as paper_cover, spiral, halftone
+AQUINO = {'z-E67LPDIG': ((spiral, 9, 1), '1980, with Vallely'), 'z-GKZRJN58': ((halftone, 3, 1), '1987')}      # on display in the warehouse: cover, line on the plinth
 CLOTH = [((22,22,22),(236,236,236),(215,38,61)), ((125,22,34),(236,236,236),(10,10,10)), ((228,228,228),(14,14,14),(215,38,61)),
          ((58,58,60),(240,240,240),(215,38,61)), ((215,38,61),(12,12,12),(12,12,12))]
 def font(s): return ImageFont.truetype(FONT, s) if FONT else ImageFont.load_default()
@@ -55,12 +56,9 @@ def wrap(d, text, f, w):
         if d.textlength(t, font=f) <= w or not cur: cur = t
         else: out.append(cur); cur = word
     return out + [cur]
-import sys; sys.path.insert(0, P('walk')); from paper_covers import cover as paper_cover
-COVER = {}                                                           # which of the ten generic covers each paper wears: they take turns along the shelf
 def placeholder(e, k=1, folder=False):
     if e.get('ap') or e['id'] in AQUINO:
-        i = AQUINO.get(e['id'], (None, None))[0]; i = COVER.setdefault(e['id'], len(COVER)) if i is None else i
-        return paper_cover(e, i, 'ACADEMIC PAPER' if e.get('ap') else 'ARMY PAPER').resize((round(170 * k), round(256 * k)), Image.LANCZOS)
+        return paper_cover(e, AQUINO.get(e['id'], (None, None))[0], 'ACADEMIC PAPER' if e.get('ap') else 'ARMY PAPER').resize((round(170 * k), round(256 * k)), Image.LANCZOS)
     if folder: return casefile(e, k)
     CW, CH = 170 * k, 256 * k; px = lambda v: round(v * k)
     bg, fg, ac = CLOTH[zlib.crc32(e['id'].encode()) % len(CLOTH)]
@@ -191,7 +189,8 @@ for name, look in ROOMS.items():
 # ---------- Steven's Picks: everything he scored 4.5 or more ----------
 extra = []                                           # titles that live only in a room
 def group(label, rows): extra.append(dict(label=label, topics=[[label, len(rows)]])); return rows
-top = sorted([b for b in MINE if (b['sc'] or 0) >= 4.5], key=lambda b: (-b['sc'], last(b['by']), norm(b['t']))); at, lone = {}, []
+NOT_PICKS = ('Bossypants', 'On Writing: A Memoir', 'Discipline with Dignity')   # Steven took these out of the room on Jan 1, 2027
+top = sorted([b for b in MINE if (b['sc'] or 0) >= 4.5 and not b['t'].startswith(NOT_PICKS)], key=lambda b: (-b['sc'], last(b['by']), norm(b['t']))); at, lone = {}, []
 for f in reversed(floors):
     for i in range(f['start'], f['start'] + f['n']): at[out[i]['mid']] = i
 for b in top:
@@ -201,7 +200,7 @@ for b in top:
 group("Steven\u2019s Picks", lone); five = [at[b['id']] for b in top if b['sc'] == 5]; near = [at[b['id']] for b in top if b['sc'] < 5]
 best = sorted(five, key=lambda i: (-sum(x or 0 for x in out[i].get('sub', [])), -len(out[i].get('rv', ''))))[:2]
 rooms.append(dict(label="Steven\u2019s Picks", look='study', topics=[['Five stars', len(five)], ['Four and a half stars', len(near)]], items=five + near, n=len(top), best=best, kind='picks', unit='books scored 4.5 or higher',
-    blurb='Every book I have scored four and a half stars or higher. Pick one up to read what I said about it.'))
+    blurb='Books I have scored four and a half stars or higher. Pick one up to read what I said about it.'))
 
 # ---------- the gallery: public videos from the channel ----------
 YT = json.load(open(P('walk/youtube.json'))) if os.path.exists(P('walk/youtube.json')) else []; art = []
