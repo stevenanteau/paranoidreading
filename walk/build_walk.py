@@ -189,8 +189,8 @@ for name, look in ROOMS.items():
 # ---------- Steven's Picks: everything he scored 4.5 or more ----------
 extra = []                                           # titles that live only in a room
 def group(label, rows): extra.append(dict(label=label, topics=[[label, len(rows)]])); return rows
-NOT_PICKS = ('Bossypants', 'On Writing: A Memoir', 'Discipline with Dignity')   # Steven took these out of the room on Jan 1, 2027
-top = sorted([b for b in MINE if (b['sc'] or 0) >= 4.5 and not b['t'].startswith(NOT_PICKS)], key=lambda b: (-b['sc'], last(b['by']), norm(b['t']))); at, lone = {}, []
+NOT_PICKS = ('Bossypants', 'On Writing: A Memoir', 'Discipline with Dignity')   # Steven took these out of the room on Jan 1, 2027, and everything by Joseph P. Farrell
+top = sorted([b for b in MINE if (b['sc'] or 0) >= 4.5 and not b['t'].startswith(NOT_PICKS) and 'Farrell' not in (b['by'] or '')], key=lambda b: (-b['sc'], last(b['by']), norm(b['t']))); at, lone = {}, []
 for f in reversed(floors):
     for i in range(f['start'], f['start'] + f['n']): at[out[i]['mid']] = i
 for b in top:
