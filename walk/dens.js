@@ -5,6 +5,9 @@ import { stationSet } from './station.js';
 import { jerrySet } from './jerry.js';
 import { ghostSet } from './ghost.js';
 import { cornerSet } from './corner.js';
+import { gumSet } from './gumshoe.js';
+import { pillsSet } from './pills.js';
+import { ridersSet } from './riders.js';
 import { Sound } from './sound.js';
 
 /* shelf, wall, ceiling and plinth materials, spread over the plain colours used in walk.js */
@@ -180,11 +183,11 @@ export function denSets(k) {
       /* mountains of evidence. Each rises away from its front row. s is the way back: 1 south, -1 north */
       const carton = (x, y, z, s, k) => { const tone = ['#b18d5c', '#a27f50', '#bd9a68', '#d8d2c2'][k % 4]; list.push([x, y + .145, z, .45, .29, .4, 'plain', tone], [x, y + .265, z, .465, .06, .415, 'plain', k % 4 === 3 ? '#b9b3a3' : '#8a6a40'], [x, y + .13, z - s * .202, .22, .1, .006, 'plain', '#f6f0df']); };
       const mountain = (x0, n, zf, s, deep, peak) => { for (let i = 0; i < n; i++) for (let j = 0; j < deep; j++) { const q = Math.max(2, Math.min(13, Math.round(peak * (.35 + .65 * j / Math.max(1, deep - 1)) * (.72 + .28 * Math.sin(i * 1.3 + 1))))); for (let k = 0; k < q; k++) carton(x0 + .24 + i * .49 + (r() - .5) * .03, k * .297, zf + s * (.21 + j * .425), s, i * 7 + j * 3 + k * 5); if (r() > .5) stack(x0 + .24 + i * .49, q * .297, zf + s * (.21 + j * .425), 2 + r() * 5 | 0); } };
-      mountain(2.6, 10, 6.28, 1, 4, 11.5); mountain(7.55, 4, 7.12, 1, 2, 10); mountain(5.3, 9, .72, -1, 3, 10); solid.push([2.55, 6.25, 7.55, 8], [7.5, 7.08, WX, 8], [5.25, -.6, WX, .75]);
-      const tag = (text, x, z, ry, y = .43) => card(words(text, 420, 200, '#f6f0df', '#8c1420', 62, '"Special Elite","Courier New",monospace'), .42, .2, x, y, z, ry); ['Exhibit A', 'Flight logs', 'Wire\ntransfers', 'Black book', 'Exhibit\nA to ZZZ'].forEach((t, i) => tag(t, 2.84 + i * 2 * .49, 6.262, Math.PI)); ['Depositions', 'Shell\ncompanies', 'Still sealed', 'Redacted'].forEach((t, i) => tag(t, 5.54 + i * 2 * .49, .738, 0));
+      mountain(2.6, 10, 6.28, 1, 4, 11.5); mountain(7.55, 4, 7.12, 1, 2, 10);  solid.push([2.55, 6.25, 7.55, 8], [7.5, 7.08, WX, 8]);
+      const tag = (text, x, z, ry, y = .43) => card(words(text, 420, 200, '#f6f0df', '#8c1420', 62, '"Special Elite","Courier New",monospace'), .42, .2, x, y, z, ry); ['Exhibit A', 'Flight logs', 'Wire\ntransfers', 'Black book', 'Exhibit\nA to ZZZ'].forEach((t, i) => tag(t, 2.84 + i * 2 * .49, 6.262, Math.PI));
       /* overflow: low boxes under the notice, and paper on the floor */
       for (const [x, z, n] of [[9.45, 2, 2], [9.45, 2.5, 1], [9.45, 3.4, 2], [9.45, 3.9, 2], [9.45, 5.1, 1], [6.3, 2.9, 2], [6.45, 4.7, 3]]) { for (let k = 0; k < n; k++) carton(x, k * .297, z, 1, k + (z * 10 | 0)); block(x, z, .48, .44); } for (let i = 0; i < 38; i++) { const x = 2.2 + r() * 6.8, z = 1.7 + r() * 4.4; list.push([x, .012 + i * .0006, z, r() > .5 ? .21 : .29, .003, .25, 'plain', i % 5 ? '#f2ecdc' : '#d9cdb0']); } lamp(6.2, 3.4, 3.6, '#ffe6bd', 15, 8);
-      pile(list);
+      pile(list); gumSet({ ...k, G: k.full });
     },
     /* the first set for that room, a recording table in the back of a bar. No room uses it now. */
     recording() {
@@ -267,13 +270,14 @@ export function denSets(k) {
       even('#a9bcff', 8); const list = [], r = rnd(6);
       for (const [x, z, w, h, d] of [[-7.6, 2.6, 1.8, 1, 1.3], [-8.3, 5.4, 1, .8, 1]]) { list.push([x, h / 2, z, w, h, d, 'metal', '#7a8494'], [x, h + .03, z, w + .06, .06, d + .06, 'metal', '#59616e']); block(x, z, w, d); const f = new T.Group(); for (let i = 0; i < 5; i++) { const b = new T.Mesh(unit, lam('#2b303a')); b.scale.set(d * .76, .02, .12); b.rotation.y = i * Math.PI / 5; f.add(b); } f.position.set(x, h + .08, z); real.add(f); ticks.push(t => f.rotation.y = t * .012); }
       /* water tank on legs */
-      const wood = skin('wood'); wood.color.set('#6a5443'); add(cyl(.95, 1, 1.5, 20), wood, -7.2, 3, 7.1 - 8.2); add(new T.ConeGeometry(1.08, .6, 20), lam('#343944'), -7.2, 4.05, -1.1); if (ROWS) return; for (const [a, b] of [[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]]) list.push([-7.2 + a, 1.15, -1.1 + b, .09, 2.3, .09, 'metal', '#4b515c']);
+      const wood = skin('wood'); wood.color.set('#6a5443'); add(cyl(.95, 1, 1.5, 20), wood, -7.2, 3, 7.1 - 8.2); add(new T.ConeGeometry(1.08, .6, 20), lam('#343944'), -7.2, 4.05, -1.1); for (const [a, b] of [[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]]) list.push([-7.2 + a, 1.15, -1.1 + b, .09, 2.3, .09, 'metal', '#4b515c']);
       for (let i = 0; i < 3; i++) { const x = 4.6 + i * 1.9; list.push([x, 1.8, SOUTH - .6, .04, 3.6, .04, 'metal', '#8c95a5']); for (let j = 0; j < 4; j++) list.push([x, 2.5 + j * .3, SOUTH - .6, .9 - j * .15, .03, .03, 'metal', '#8c95a5']); } pile(list, false);
       /* the searchlight */
       const cone = new T.Mesh(keep(new T.ConeGeometry(1.5, 17, 28, 1, true)), basic('#cfe0ff', { transparent: true, opacity: .085, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false, fog: false })); real.add(cone); const spot = new T.Mesh(keep(new T.CircleGeometry(1.5, 32)), basic('#dfeaff', { transparent: true, opacity: .3, blending: T.AdditiveBlending, depthWrite: false })); spot.rotation.x = -Math.PI / 2; real.add(spot); const hl = lamp(0, 2, 0, '#dfeaff', 14, 6), nav = halo(0, 16, 0, 1, 1, '#ffffff', 1), rb = halo(0, 16, 0, 1.4, 1.4, '#ff2a2a', 1); const up = new T.Vector3(0, 1, 0), a = new T.Vector3(), b = new T.Vector3();
       ticks.push(t => { a.set(Math.sin(t * .00016) * 9, 15, 3 + Math.cos(t * .00016) * 8); b.set(Math.sin(t * .00037) * 7.5, .02, 2.8 + Math.sin(t * .00053) * 3.6); cone.position.copy(a).add(b).multiplyScalar(.5); cone.quaternion.setFromUnitVectors(up, a.clone().sub(b).normalize()); cone.scale.y = a.distanceTo(b) / 17; spot.position.set(b.x, .016, b.z); hl.position.set(b.x, 1.9, b.z); nav.position.copy(a); rb.position.copy(a); rb.position.y -= .3; rb.material.opacity = t % 900 < 120 ? 1 : 0; });
       /* squad car lights from the street, washing up over the edge */
       const p1 = lamp(WX - .6, .8, 7, '#ff2433', 0, 9), p2 = lamp(WX - .6, .8, 1, '#2a55ff', 0, 9); ticks.push(t => { const q = t % 1100 / 1100; p1.intensity = q < .45 ? 12 * Math.abs(Math.sin(q * 21)) : 0; p2.intensity = q >= .5 && q < .95 ? 14 * Math.abs(Math.sin(q * 21)) : 0; });
+      ridersSet({ ...k, G: k.full });
     },
     /* Plastic Pills: a wax museum of the famous, every face censored. The room keeps its first name, pharmacy, in the data. */
     pharmacy() {
@@ -329,6 +333,7 @@ export function denSets(k) {
       figure(7.6, 6.9, 'El Comandante', { top: '#66704a', hair: '#1d1612', beard: 1.5, arms: [[[.3, 1.13, .1], [.16, 1.38, .25]]], more({ part, slab, head, hands }) { const cloth = wax('#59633f', 15); part(cyl(.118, .112, .085, 26), cloth, [0, .245, 0], head); slab(cloth, [0, .212, .125], [.16, .012, .1], head); part(new T.CylinderGeometry(.195, .195, .05, 26), shoe, [0, .97, 0]).scale.z = .8; for (const s of [-1, 1]) slab(cloth, [s * .09, 1.28, .12], [.1, .1, .02]); const cigar = part(cyl(.012, .012, .13, 10), wax('#5a3420'), [0, .03, .08], hands[0]); cigar.rotation.x = 1.3; part(new T.SphereGeometry(.013, 8, 6), basic('#ff7a3a'), [0, .066, 0], cigar); } });
       figure(6.3, .5, 'Actor, then president', { top: '#8a5f42', leg: '#3f5f93', hair: '#4a2d1e', tie: '#3a63b8', shoe: '#6a4328', arms: [null, [[.36, 1.3, .06], [.42, 1.56, .12]]], more({ part, head }) { const felt = wax('#efe6da', 15), brim = part(cyl(.21, .21, .016, 32), felt, [0, .225, 0], head); brim.scale.z = 1.15; part(cyl(.088, .112, .13, 28), felt, [0, .295, 0], head); part(cyl(.114, .115, .025, 28), shoe, [0, .245, 0], head); } });
       figure(8.5, -.5, 'On loan', null);
+      pillsSet({ ...k, G: k.full });
     },
     /* 4th Reich Archaeology: a trench, cut down to what was buried after the war */
     dig() {

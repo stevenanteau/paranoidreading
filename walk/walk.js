@@ -23,8 +23,11 @@ import { WING } from './wings.js';
 import { JERRY } from './jerry.js';
 import { GHOST } from './ghost.js';
 import { CORNER } from './corner.js';
+import { GUM } from './gumshoe.js';
+import { PILLS } from './pills.js';
+import { RIDERS } from './riders.js';
 import { TURIN, turinBlock } from './turin.js';
-const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN, screens: STATION, dig: WING, graveyard: WING, parlour: WING }, SHOWN = { autopsy: AUTOPSY, boxcar: YARD, backyard: LAWN, screens: station, dig: JERRY, graveyard: GHOST, parlour: CORNER };      // rooms with a size and a set of their own
+const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN, screens: STATION, dig: WING, graveyard: WING, parlour: WING, backroom: WING, pharmacy: WING, rooftop: WING }, SHOWN = { autopsy: AUTOPSY, boxcar: YARD, backyard: LAWN, screens: station, dig: JERRY, graveyard: GHOST, parlour: CORNER, backroom: GUM, pharmacy: PILLS, rooftop: RIDERS };      // rooms with a size and a set of their own
 import { ROOMS, LOOKS, makeRooms, loadLettering } from './rooms.js';
 
 const $ = id => document.getElementById(id);
