@@ -5,10 +5,6 @@ import * as T from './three.module.min.js';
 import { folkKit } from './people.js';
 import { SEMINAR, MONTH, night } from './seminar.js';
 const H = Math.PI / 2, font = '"Stardos Stencil","Inter Tight",Helvetica,sans-serif', steel = '#4f5a52', ORANGE = '#c65a24', no = /(?!)/;
-export const SIZE = { WX: 24, CEIL: 13, NAVE: 2.4, ROWGAP: 4.6 };
-export const VAULT_LOOK = { font, file: ['Stardos Stencil', 'stardos-stencil.woff2'], weight: 400, big: .95, fog: '#0b0907', near: 20, far: 104, sky: ['#ffe9cc', '#3b2f25', .8], sun: .22, tint: [1, .97, .92],
-  paint: { '#3b3b3b': ['metal', steel], '#777777': ['metal', ORANGE], '#141414': ['metal', '#2b302c'], '#2a2a2a': ['metal', '#3d463f'], '#0d0d0d': ['metal', '#262b27'], '#1a1a1a': ['metal', steel], '#101010': ['metal', '#3d463f'], '#1b1b1b': ['block', '#6d685e'], '#202020': ['block', '#6d685e'], '#0b0b0b': ['metal', '#2c2a27'], '#151515': ['metal', '#3a3733'], '#2b2b2b': ['metal', '#39413b'], '#0a0a0a': ['metal', '#22201d'], '#444444': ['metal', '#5d5a52'], '#e4e4e4': ['wood', '#a07a4c'], '#d7263d': ['metal', ORANGE], '#2c2c2c': ['cork', '#a0764e'], '#5e101c': ['metal', '#2b2824'], '#4d4d4d': ['metal', steel], '#3c3c3c': ['block', '#6d685e'] },
-  pal: { red: ['#e8dcc0', '#1d1a15'], white: ['#e8dcc0', '#1d1a15'], film: ['#1d1a15', '#e8dcc0'], title: ['#1d1a15', '#e8b45a'], screen: ['#1d1a15', '#e8dcc0', ORANGE], plinth: ['#e8dcc0', '#1d1a15', '#a23c12'], wall: ['#1d1a15', '#e8dcc0', '#e8b45a'], door: ['#1d1a15', '#000', '#e8dcc0'] } };
 const note = (t, d, x, y, z, ry, w, h, text, link, ids) => ({ v: { t, d, q: no, note: text, link, ids }, x, y, z, ry, nx: Math.sin(ry), nz: Math.cos(ry), w, h });
 export const VAULT = NORTH => [                                   // the last two stand by the back wall, wherever the shelves have pushed it
  

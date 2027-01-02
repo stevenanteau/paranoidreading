@@ -2,15 +2,9 @@
    Something under the building is asleep: every hint of it is small, and most of them stop when you come close.
    The channel has its own section, the far wall and the left wall. The racks hold the library's films, and the right wall is all spines. */
 import * as T from './three.module.min.js';
-import { DOOR, ICON } from './dens.js';
 import { folkKit } from './people.js';
 const inter = '"Inter Tight",Helvetica,Arial,sans-serif', H = Math.PI / 2, BLUE = '#14307a', GOLD = '#ffc629';
-DOOR.gallery = [BLUE, GOLD];
-ICON.gallery = g => { g.beginPath(); g.roundRect(-1, -.62, 2, 1.24, .1); g.stroke(); for (const x of [-.45, .45]) { g.beginPath(); g.arc(x, -.02, .26, 0, 7); g.stroke(); g.beginPath(); g.arc(x, -.02, .07, 0, 7); g.fill(); } g.fillRect(-.45, .33, .9, .1); };
 const k = (c, f) => '#' + new T.Color(c).multiplyScalar(f).getHexString(), rack = '#3c56a8';
-export const STORE_LOOK = { font: inter, weight: 900, fog: '#d3dcd2', near: 18, far: 50, sky: ['#f3fbf1', '#9fb3ad', 1.8], sun: .45, tint: [1, 1, 1],
-  paint: { '#3b3b3b': ['plain', rack], '#777777': ['plain', GOLD], '#141414': ['plain', k(rack, .4)], '#2a2a2a': ['plain', k(rack, .8)], '#0d0d0d': ['plain', k(rack, .45)], '#1a1a1a': ['plain', rack], '#101010': ['plain', k(rack, .6)], '#1b1b1b': ['plain', '#ece6d6'], '#202020': ['plain', '#ece6d6'], '#0b0b0b': ['tiles', '#dcdad2'], '#151515': ['plain', '#cfccc2'], '#5e101c': ['plain', BLUE], '#2b2b2b': ['plain', '#20242f'], '#0a0a0a': ['plain', GOLD], '#444444': ['metal', '#8a8d92'], '#e4e4e4': ['plain', '#ffffff'], '#d7263d': ['plain', GOLD], '#2c2c2c': ['plain', rack], '#4d4d4d': ['plain', rack], '#3c3c3c': ['plain', '#ece6d6'] },
-  pal: { red: [BLUE, GOLD], white: [GOLD, BLUE], film: [GOLD, BLUE], title: [BLUE, GOLD], screen: [BLUE, GOLD, '#ffffff'], plinth: ['#ffffff', BLUE, '#c8202c'], wall: [BLUE, '#ffffff', GOLD], door: [BLUE, '#000', GOLD] } };
 const no = /(?!)/;
 export const STORE = [
   { v: { t: 'The clerk', d: 'Shift ends at midnight', q: no, note: new Date().getHours() < 5 ? 'This is not the same clerk. He has the same badge, and it is on the wrong side. He says the other one went home, and that he has been here much longer. He does not blink. The tapes are still due back on Friday.' : 'You want the one with the guy who finds the thing? He has seen it. He has seen all of them. He says the book was better, and that it is right through that door. He has not been sleeping well. Nobody on this street has.' }, x: 6.3, y: 1.35, z: 6.3, ry: Math.PI, nx: 0, nz: -1, w: 2.4, h: 1.5 },
@@ -20,11 +14,6 @@ export const STORE = [
   { v: { t: 'Lost property', d: 'Green stone, origin unknown', q: no, note: 'It came back in a tape box in 1997. Nobody has claimed it, and nobody has dusted it. The clerk turns it to face the wall at closing. In the morning it is facing the door.' }, x: 4.82, y: 1.27, z: 6.42, ry: Math.PI, nx: 0, nz: -1, w: .36, h: .42 },
   { v: { t: 'The wall of tapes', d: 'Filed by feeling', q: no, note: 'The clerk counted them once and got two thousand and eleven. He counted again and got two thousand and twelve. The last shelf, the one marked The sea, is always a little damp.' }, x: 9.4, y: 1.35, z: 2.2, ry: -H, nx: -1, nz: 0, w: 8.4, h: 2.6 }
 ];
-/* where the videos hang: five new releases on the far wall, the rest together down the left wall: the channel's own section */
-export function shelveVideos(list, { WX, NORTH }, hang) { list.slice(0, 5).forEach((v, i) => hang(v, -7.2 + i * 3.6, 1.55, NORTH + .1, 0, 2.7)); list.slice(5, 23).forEach((v, i) => hang(v, -WX + .2, 2.227 - (i / 6 | 0) * .7635, 5.72 - (i % 6) * 1.37, H, .96)); }
-/* the racks: the library's films, face out, four faces of thirty-three */
-export const RACKS = { x: 3.9, z0: -.35, cols: 11, tiers: 3 };
-
 export function storeSet(kit) {
   const { G, real, mirror, pile, basic, keep, halo, lamp, add, ticks, solid, unit, plane, rnd } = kit, { WX, NORTH, SOUTH, CEIL } = G, midZ = (NORTH + SOUTH) / 2, deep = SOUTH - NORTH, W = -WX, r = rnd(1996), list = [], { folk, pose, part, tube, ball, lam, block } = folkKit(kit);
   const shot = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = keep(new T.CanvasTexture(c)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }, card = (map, w, h, x, y, z, ry = 0, o = {}) => { const m = new T.Mesh(plane, keep(new T.MeshBasicMaterial({ map, ...o }))); m.position.set(x, y, z); m.rotation.y = ry; m.scale.set(w, h, 1); real.add(m); return m; };

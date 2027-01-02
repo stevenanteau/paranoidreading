@@ -4,10 +4,6 @@
 import * as T from './three.module.min.js';
 import { folkKit } from './people.js';
 const H = Math.PI / 2, font = '"Special Elite","Courier New",monospace', black = '"Inter Tight",Helvetica,Arial,sans-serif', UFO = /\bufos?\b|saucer|alien|roswell|disinformation/, CIA = /\bcia\b|covert|secrecy/, FILM = /hollywood|propaganda|conspiracy film|spectacle/;
-export const SIZE = { WX: 14, CEIL: 5.4, NAVE: 1.7, ROWGAP: 3.4, NORTH: -8.6 };
-export const AUTOPSY_LOOK = { font, file: ['Special Elite', 'special-elite.woff2'], weight: 400, big: .84, fog: '#07090b', near: 12, far: 46, sky: ['#b9c6d4', '#343941', 1.15], sun: .2, tint: [.96, 1, 1],
-  paint: { '#3b3b3b': ['metal', '#59616a'], '#777777': ['metal', '#8f9aa5'], '#141414': ['metal', '#22262b'], '#2a2a2a': ['metal', '#3a4047'], '#0d0d0d': ['metal', '#1b1e22'], '#1a1a1a': ['metal', '#4a525b'], '#101010': ['metal', '#262a2f'], '#1b1b1b': ['block', '#3a4046'], '#202020': ['block', '#3a4046'], '#0b0b0b': ['metal', '#15181b'], '#151515': ['metal', '#25292e'], '#2b2b2b': ['metal', '#2b3036'], '#0a0a0a': ['metal', '#14171a'], '#444444': ['metal', '#4c545c'], '#e4e4e4': ['wood', '#9c8260'], '#d7263d': ['metal', '#b3202e'], '#2c2c2c': ['cork', '#a0764e'], '#5e101c': ['metal', '#1b1e22'], '#4d4d4d': ['metal', '#59616a'], '#3c3c3c': ['block', '#3a4046'] },
-  pal: { red: ['#b3202e', '#ffffff'], white: ['#e9e6dc', '#16181a'], film: ['#16181a', '#e9e6dc'], title: ['#101315', '#9ff0c0'], screen: ['#101315', '#e9e6dc', '#b3202e'], plinth: ['#e9e6dc', '#16181a', '#b3202e'], wall: ['#101315', '#e9e6dc', '#9ff0c0'], door: ['#3a1016', '#000', '#d9c08a'] } };
 const note = (t, d, x, y, z, ry, w, h, text, q = UFO) => ({ v: { t, d, q, note: text }, x, y, z, ry, nx: Math.sin(ry), nz: Math.cos(ry), w, h });
 export const AUTOPSY = [
   note('The autopsy', 'Layer one: the film', 9.75, 1.1, 0, -H, 2.3, 1, 'In 1995 a grainy black and white film was sold around the world as an army autopsy from Roswell, and the Fox network built a prime time special around it. In 2006 the man who sold it admitted that it had been staged in a London flat. He said it was a reconstruction of something real. Nobody has seen the something.'),

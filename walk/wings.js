@@ -3,7 +3,7 @@
 import * as T from './three.module.min.js';
 import { kit, note, wrap, H, inter } from './talk.js';
 export { T, note, wrap, H, inter };
-export const CORE = 9.8, WING = { WX: 24, CEIL: 4.5, NAVE: 1.7, ROWGAP: 3.4, wings: 1 };
+
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /* a panel with buttons: [label, key, class] */
 export const ask = (w, t, by, body, btns, on) => w.panel(`<h2>${t}</h2>${by ? `<p class="by">${by}</p>` : ''}${body}<div class="acts">${btns.map(([l, k, c]) => `<button class="btn ${c || ''} wide" data-k="${k}">${l}</button>`).join('')}</div>`, b => on(b.dataset.k));

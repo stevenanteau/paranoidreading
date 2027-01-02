@@ -4,9 +4,6 @@
    To add a novel, add a line to WESTWARD or EASTWARD and a set with the same key in SETS. Original sets. The author is not drawn anywhere. */
 import * as T from './three.module.min.js';
 import { kit, note, H, inter } from './talk.js';
-export const SIZE = { WX: 14, CEIL: 4.5, NAVE: 1.7, ROWGAP: 3.4, NORTH: -27, plinth: [3, -23.4] };
-export const YARD_LOOK = { font: '"Stardos Stencil",' + inter, file: ['Stardos Stencil', 'stardos-stencil.woff2'], weight: 400, big: .95, fog: '#0b101c', near: 18, far: 62, sky: ['#a9bbdf', '#2b251f', 1.15], sun: .35, tint: [1, .95, .88], open: 1, wallH: 2.3,
-  paint: { '#1b1b1b': ['wood', '#6b4a33'], '#202020': ['wood', '#5d4534'], '#0b0b0b': ['plain', '#000000'] } };
 const VOL = /Vollmann/, state = { tilt: 0, ring: 0, marks: new Set(), train: 0 }; try { for (const i of JSON.parse(localStorage.getItem('pr-walk-chalk') || '[]')) state.marks.add(i); } catch (e) {}
 const MARKS = [['a kind woman lives here', 'A cat'], ['danger', 'Three lines on a slope'], ['a good place to camp', 'A roof over a fire'], ['leave quickly', 'Two arrows through a ring'], ['safe water', 'Waves under a cup']];
 /* ---------- things that answer ---------- */

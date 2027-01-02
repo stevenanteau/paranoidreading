@@ -1,0 +1,11 @@
+/* The test readout: open /walk/?stats, walk through a few rooms, and take a picture of the box. Nothing is sent anywhere. */
+export function readout(w) {
+  const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:8px;top:60px;z-index:9;background:rgba(0,0,0,.82);color:#fff;font:600 13px/1.4 "Inter Tight",Helvetica,sans-serif;padding:8px 10px;pointer-events:none;white-space:pre;max-width:calc(100vw - 16px);overflow:hidden'; document.body.append(el);
+  const gl = w.renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'), gpu = String(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)).slice(0, 46), rooms = new Map(), start = Math.round(performance.now() / 100) / 10, nav = performance.getEntriesByType('navigation')[0];
+  let prev = 0, drawn = 0, skip = 0, was = null, recent = [];
+  const fps = L => L.length ? Math.round(1000 * L.length / L.reduce((a, b) => a + b, 0)) : 0, low = L => { const S = [...L].sort((a, b) => b - a).slice(0, Math.max(1, Math.ceil(L.length / 50))); return fps(S); };      // low: the slowest one frame in fifty
+  (function tick(t) { requestAnimationFrame(tick); const ms = t - prev; prev = t; if (document.hidden || ms > 2000 || ms <= 0) return; if (was !== w.F) { was = w.F; skip = 0; recent = []; } recent.push(ms); if (recent.length > 120) recent.shift();
+    if (++skip > 40) { let r = rooms.get(was); if (!r) rooms.set(was, r = []); r.push(ms); if (r.length > 3000) r.shift(); }
+    if (t - drawn < 500) return; drawn = t; const i = w.renderer.info, h = performance.memory, c = w.renderer.domElement;
+    el.textContent = [`${fps(recent)} frames a second, slowest ${low(recent)}`, `Opened in ${start} s`, `Last door ${w.door ? (w.door.ms / 1000).toFixed(1) + ' s' + (w.door.ready ? ', was ready' : ', was not ready') : 'none yet'}`, `${i.render.calls} pieces, ${Math.round(i.render.triangles / 1000)}k triangles`, `${i.memory.textures} pictures, ${w.COVERS.loaded} full cover sheets${h ? `, ${Math.round(h.usedJSHeapSize / 1e6)} MB` : ''}`, `${c.width} x ${c.height}, screen ${devicePixelRatio}x${w.lite ? ', light version' : ''}`, gpu, '', 'Room: average, slowest', ...[...rooms].map(([f, L]) => `${f.title.slice(0, 26)}: ${fps(L)}, ${low(L)}`)].join('\n'); })(0);
+}

@@ -3,34 +3,19 @@ import * as T from './three.module.min.js';
 import { Sound } from './sound.js';
 import { HALL, hallPlan, level, pitOf } from './hall.js';
 import { arrange } from './curios.js';
-import { CAFE } from './dens.js';
-import { STORE, RACKS, shelveVideos } from './store.js';
 import { DESK, QUESTIONS, hello, reply, found, again, choose } from './librarian.js';
 import { clubSpots } from './club.js';
-import { TEXTS, PARENTI, marxSpots, marxBlocks } from './marx.js';
-import { lookFor, BAYOU, ALLEY } from './floors.js';
+import { TEXTS, PARENTI, marxSpots, marxBlocks, marxCovers } from './marx.js';
 import { WHO, cast, face, hands, show } from './hud.js';
 import '../assets/cite.js';
 import { stringBoard } from './board.js';
 import { SEMINAR, night } from './seminar.js';
 import { extras, restricted } from './extras.js';
-import { SIZE as HUGE, VAULT } from './vault.js';
-import { SIZE as STUDIO, AUTOPSY } from './autopsy.js';
-import { SIZE as RAILS, YARD } from './yard.js';
-import { SIZE as GARDEN, LAWN } from './lawn.js';
-import { SIZE as STATION, station } from './station.js';
-import { WING } from './wings.js';
-import { JERRY } from './jerry.js';
-import { GHOST } from './ghost.js';
-import { CORNER } from './corner.js';
-import { GUM } from './gumshoe.js';
-import { PILLS } from './pills.js';
-import { RIDERS } from './riders.js';
-import { BREW } from './brew.js';
 import { TURIN, turinBlock } from './turin.js';
-const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN, screens: STATION, dig: WING, graveyard: WING, parlour: WING, backroom: WING, pharmacy: WING, rooftop: WING, study: WING }, SHOWN = { autopsy: AUTOPSY, boxcar: YARD, backyard: LAWN, screens: station, dig: JERRY, graveyard: GHOST, parlour: CORNER, backroom: GUM, pharmacy: PILLS, rooftop: RIDERS, study: BREW };      // rooms with a size and a set of their own
+const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN, screens: STATION, dig: WING, graveyard: WING, parlour: WING, backroom: WING, pharmacy: WING, rooftop: WING, study: WING };      // rooms with a size and a set of their own
 import { coverSheets } from './thrift.js';
-import { ROOMS, LOOKS, makeRooms, loadLettering } from './rooms.js';
+import { lookFor, RACKS, shelveVideos, WING, VAULT_SIZE as HUGE, AUTOPSY_SIZE as STUDIO, YARD_SIZE as RAILS, LAWN_SIZE as GARDEN, STATION_SIZE as STATION } from './plans.js';
+import { ROOMS, LOOKS, makeRooms, fetchRoom, here, MOD } from './rooms.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -223,11 +208,7 @@ if (den?.art) { const hang = (v, x, y, z, ry, w) => art.push({ v, x, y, z, ry, n
     const names = [...new Set(all.slice(f * per, (f + 1) * per))]; if (names.length) signs.push({ w: L - .1, h: .2, x: X + face * .305, y: 1.95, z: mid, ry, style: 'red', text: names.join(', ') }); }); }
 /* the exhibits in the entrance hall */
 if (ground) { arrange({ SOUTH, box, signs, solid, art }); art.push(...TURIN); solid.push(turinBlock); }
-if (!den && !ground) art.push(...({ bayou: BAYOU, alley: ALLEY })[lookFor(YEAR.label)] || []);
-if (den?.kind === 'picks') art.push(...CAFE);
-if (den?.kind === 'gallery') art.push(...STORE);
-if (studio) { const S = SHOWN[den.look]; art.push(...typeof S === 'function' ? S(den) : S); }
-if (huge) { art.push(...VAULT(NORTH)); SEMINAR.ids.forEach((id, k) => { const i = B.findIndex(b => b.id === id); if (i >= 0) put(i, 14.86, .875, 2.42 + k * .79, -Math.PI / 2, 1.5, true); }); }
+if (huge) { SEMINAR.ids.forEach((id, k) => { const i = B.findIndex(b => b.id === id); if (i >= 0) put(i, 14.86, .875, 2.42 + k * .79, -Math.PI / 2, 1.5, true); }); }
 return { no, up, down, den, core: studio?.wings ? core : 0, WX, CEIL, NAVE, ROWGAP, art, doors, order, title: ground ? 'the library' : den ? den.label : YEAR.label, ROWS, NORTH, midZ, deepZ, boxes, annex, signs, solid, blocks, pins, slots: mySlots, west: !!R3[2], meshes: [], rowZ, hall, show: hall ? [DESK, ...hall.exhibits, ...marxSpots(hall), ...clubSpots(hall), ...art] : [] };
 }
 for (let n = 0; n <= TOP + DENS.length; n++) FLOORS.push(makeFloor(n));
@@ -273,7 +254,10 @@ function place(s, gone) { s.mesh.setMatrixAt(s.k, M.compose(V.set(s.x, s.y, s.z)
 /* ---------- rooms ---------- */
 for (const f of FLOORS) { f.planSolid = f.solid.length; f.rooms = makeRooms({ scene, root: f.root, boxes: f.boxes, annex: f.annex, signs: f.signs, pins: f.pins, solid: f.solid, renderer, G: { slots: f.slots, paper: i => B[i]?.ap, WX: f.WX, NORTH: f.NORTH, SOUTH, CEIL: f.CEIL, NAVE: f.NAVE, LEN, ROWS: f.ROWS, rowZ: f.rowZ, ROWGAP: f.ROWGAP, hall: f.hall, den: !!f.den, curios: f.no === 0, ST, west: f.west, doors: f.doors, art: f.art, sections: f.den?.sections, core: f.core, lite } }); }
 const lookOf = f => f.den ? f.den.look : f.no && lookFor(f.title) || roomId;
-function dressed(f) { const id = lookOf(f), R = LOOKS[id]; if (f.look !== id) { f.look = id; f.rooms.dress(id); } else f.rooms.air(); for (const m of f.meshes) { const u = m.material.uniforms; u.fogN.value = R.near; u.fogF.value = R.far; u.tint.value.set(...R.tint); } }
+/* the things to click in each room. They come with its set. */
+const NOTES = { bayou: 'BAYOU', alley: 'ALLEY', gallery: 'STORE', autopsy: 'AUTOPSY', boxcar: 'YARD', backyard: 'LAWN', dig: 'JERRY', graveyard: 'GHOST', parlour: 'CORNER', backroom: 'GUM', pharmacy: 'PILLS', rooftop: 'RIDERS' };
+const notesOf = (f, id) => id === 'study' ? [...MOD.CAFE, ...MOD.BREW] : id === 'screens' ? MOD.station(f.den) : id === 'bunker' ? MOD.VAULT(f.NORTH) : MOD[NOTES[id]] || [];
+function dressed(f) { if (f.no && !f.noted) { f.noted = true; f.art.push(...notesOf(f, lookOf(f))); } const id = lookOf(f), R = LOOKS[id]; if (f.look !== id) { f.look = id; f.rooms.dress(id); } else f.rooms.air(); for (const m of f.meshes) { const u = m.material.uniforms; u.fogN.value = R.near; u.fogF.value = R.far; u.tint.value.set(...R.tint); } }
 let roomId = 'library'; try { const k = localStorage.getItem('pr-walk-room'); if (ROOMS[k]) roomId = k; } catch (e) {}
 $('room').innerHTML = Object.entries(ROOMS).map(([k, r]) => `<option value="${k}">${r.name}</option>`).join('');
 $('rooms').innerHTML = Object.entries(ROOMS).map(([k, r]) => `<button class="btn" data-r="${k}">${r.name}</button>`).join('');
@@ -281,7 +265,7 @@ let turnNo = 0;
 async function setRoom(id) {
   const n = ++turnNo; roomId = id; $('room').value = id; for (const b of $('rooms').children) b.setAttribute('aria-pressed', b.dataset.r === id);
   try { localStorage.setItem('pr-walk-room', id); } catch (e) {}
-  await loadLettering(id); if (n !== turnNo) return; dressed(F);
+  await fetchRoom(id); if (n !== turnNo) return; dressed(F);
 }
 await setRoom(roomId);
 $('room').onchange = async e => { shut(); await setRoom(e.target.value); if (!clear(me.x, me.z)) Object.assign(me, { x: 0, z: 5.4 }); canvas.focus(); };
@@ -289,10 +273,27 @@ $('floor').innerHTML = `<optgroup label="Floors">${FLOORS.slice(0, TOP + 1).map(
 $('floor').onchange = e => { const n = +e.target.value; e.target.value = F.no; if (held) putBack(); shut(); canvas.focus(); climb(n, () => FLOORS[n].den ? 0 : walkTo(0, 5.2, 0, .03)); };
 $('bHome').onclick = () => { canvas.focus(); travel(0); };
 /* the last few rooms stay as you left them, older ones are cleared away and built again when you come back */
-let kept = [];
+let kept = [], warm = [], looked = 0, far = new Map();
+function park(f) { if (!f.no) return; kept = [f, ...kept.filter(k => k !== f)]; for (const k of kept.filter(k => k !== F).slice(f === F ? (lite ? 0 : 2) : (lite ? 1 : 3))) { k.rooms.empty(); k.look = null; kept.splice(kept.indexOf(k), 1); } }
+/* getting a room ready as you walk toward its door: its files from nine meters away, the room itself from five, then its pictures one at a time.
+   It is built out of sight, and the lights and fog of the room you are in are put back at once. */
+const allowed = f => f.den?.kind === 'secret' ? X.solved : !f.den?.locked || hasKey;
+function ahead(now) {
+  if (warm.length) { const t = warm.shift(); if (t.image) renderer.initTexture(t); return; }
+  if (now - looked < 200 || busy || held) return; looked = now;
+  const L = F.doors.map(d => [FLOORS[d.to], Math.hypot(d.x - me.x, d.z - me.z)]); if (!F.den) for (const e of [1, -1]) if ((e > 0 ? F.up : F.down) && FLOORS[F.no + e]) L.push([FLOORS[F.no + e], Math.hypot(e - me.x, SOUTH + 1 - me.z)]);
+  for (const [f, d] of L.sort((a, b) => a[1] - b[1])) { const was = far.get(f), id = lookOf(f); far.set(f, d); if (d > 9 || f.look === id || !allowed(f)) continue;
+    if (!here.has(id)) { fetchRoom(id).catch(() => {}); continue; } if (d < 5 && was - d > .08) { prepare(f); return; } }
+}
+function prepare(f) {
+  park(f); dressed(f); F.rooms.air(); scene.remove(f.root); F.root.visible = false; f.root.visible = true; const big = new Set();
+  try { renderer.compileAsync(f.root, cam, scene).catch(() => {}); } catch (e) {}
+  f.root.traverse(o => { for (const m of [o.material].flat()) { const t = m?.map, i = t?.image; if (i && i.width * i.height > 330000) big.add(t); } }); warm = [...big];
+  f.root.visible = false; F.root.visible = true; scene.add(f.root);
+}
 /* swap floors. This only happens inside the stairwell, behind a fade, or from a jump. */
 function setFloor(n) {
-  F.root.visible = false; F = FLOORS[n]; if (n) { kept = [F, ...kept.filter(f => f !== F)]; for (const f of kept.splice(lite ? 1 : 3)) { f.rooms.empty(); f.look = null; } } cam.far = F.WX > 10 ? 125 : 60; cam.updateProjectionMatrix(); dressed(F); F.root.visible = true; hover(null); $('floor').value = n; Sound.room(lookOf(F)); gate = null; $('bHome').hidden = n === 0; $('look').hidden = lookOf(F) !== roomId; where(); sizeMap();
+  F.root.visible = false; F = FLOORS[n]; park(F); warm = []; cam.far = F.WX > 10 ? 125 : 60; cam.updateProjectionMatrix(); dressed(F); F.root.visible = true; hover(null); $('floor').value = n; Sound.room(lookOf(F)); gate = null; $('bHome').hidden = n === 0; $('look').hidden = lookOf(F) !== roomId; where(); sizeMap();
   tell(!n ? 'The library. Rooms open off the ends of the aisles, and two more either side of the stairs.' : F.den?.kind === 'gallery' ? 'Paranoid Video. The YouTube section is the back wall and the left wall: click a tape to watch it. The films in the racks can be picked up too.' : F.den?.kind === 'picks' ? `${F.title}: Steven\u2019s ${F.den.n} top picks. Coffee is through the left arch and yoga is through the right one. The records can be clicked too. The door behind you leads back to the library.` : F.den ? F.den.kind === 'gladio' ? `${F.title}: ${F.den.ap} academic papers, then the press and the Gladio dossier. ${night() ? 'It is after eight, so the readers have gone home. Somebody is still working.' : 'A navy band marks a paper.'} The door behind you leads back to the library.` : `${F.title}: ${F.den.n} titles. The door behind you leads back to the library.` : `Floor ${n}: the books Steven read in ${F.title}. To go back, take the stairs down behind you or press G.`);
 }
 /* the locked door. Its key is pinned to the red string board by the entrance. */
@@ -306,10 +307,11 @@ function barred() { Sound.cue('locked'); mood('shock'); path = null; tell('Locke
 let busy = false;
 async function travel(n, then, pass) {
   if (n === F.no || busy) { if (!busy) then?.(); return; } if (FLOORS[n].den?.kind === 'secret') { if (!X.solved) { path = null; X.barred(); return; } } else if (FLOORS[n].den?.locked && !hasKey && !pass) { barred(); return; } X.stand(); busy = true; Sound.cue('door'); path = null; keys.clear(); lamp(); if (held) { place(held.slot); dropHand(); held = null; $('book').hidden = true; } shut();
-  const from = F, wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms)); $('fade').classList.add('on'); await loadLettering(lookOf(FLOORS[n])); await wait(230);
+  const from = F, wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms)); const t0 = performance.now(), ready = FLOORS[n].look === lookOf(FLOORS[n]); $('fade').classList.add('on');
+  try { await Promise.all([fetchRoom(lookOf(FLOORS[n])), wait(230)]); } catch (e) { $('fade').classList.remove('on'); busy = false; tell('The door is stuck. Check your connection and try it again.'); return; }
   setFloor(n); const d = from.den && !n ? F.doors.find(d => d.to === from.no) : null; vel.f = vel.s = vel.t = 0;
   Object.assign(me, d ? { x: d.x + d.nx * .9, z: d.z + d.nz * .9, yaw: Math.atan2(-d.nx, -d.nz), pitch: 0 } : { x: 0, z: F.den ? 6.5 : 6.2, yaw: 0, pitch: .03 });
-  await wait(60); $('fade').classList.remove('on'); busy = false; then?.();
+  await wait(60); $('fade').classList.remove('on'); busy = false; if (window.__walk) __walk.door = { ms: performance.now() - t0, ready }; then?.();
 }
 $('rooms').onclick = e => { const b = e.target.closest('button'); if (b) setRoom(b.dataset.r); };
 
@@ -328,7 +330,7 @@ const clear = (x, z) => {
   return x > -F.WX + R + .1 && x < F.WX - R && z > F.NORTH + R && !F.solid.some(([a, b, c, d]) => x > a - R && x < c + R && z > b - R && z < d + R); };
 /* height of the stairs under you, and the swap to the next floor as you round the landing */
 const rise = () => me.z <= ST.z0 ? level(F.hall, me.x, me.z) : (me.x < 0 ? -1 : 1) * Math.min(1, (me.z - ST.z0) / ST.run) * ST.half;
-const cross = was => { if (me.z > ST.z1 && (was < 0) !== (me.x < 0)) { const n = F.no + (me.x < 0 ? 1 : -1); if (n >= 0 && n <= TOP) setFloor(n); else me.x = was; } };
+const cross = was => { if (me.z > ST.z1 && (was < 0) !== (me.x < 0)) { const n = F.no + (me.x < 0 ? 1 : -1); if (n >= 0 && n <= TOP && here.has(lookOf(FLOORS[n]))) setFloor(n); else { me.x = was; if (n >= 0 && n <= TOP) fetchRoom(lookOf(FLOORS[n])).catch(() => tell('The next floor did not load. Check your connection and try again.')); } } };
 const turn = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 const aisle = z => { const rowZ = F.rowZ; if (F.WX > 10 && z > -1.6) return -.4; if (z > -1.6) return Math.abs(z - 1.2) < .75 ? 3 : z; for (let i = 0; i < F.ROWS; i++) if (Math.abs(z - rowZ(i)) < DEEP / 2 + R) return rowZ(i) + (z > rowZ(i) ? .75 : -.75); return z; };
 const lineOK = (a, b) => { const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / .15); for (let i = 1; i < n; i++) if (!clear(a.x + (b.x - a.x) * i / n, a.z + (b.z - a.z) * i / n)) return false; return true; };
@@ -342,12 +344,12 @@ function route(x, z) {
 function climb(n, then) {
   if (n === F.no) { then?.(); return; }
   if (F.den || FLOORS[n].den) { travel(n, then); return; }
-  if (still) { jump(n); then?.(); return; }
+  if (still) { jump(n).then(() => then?.()); return; }
   const d = n > F.no ? 1 : -1, pts = onStairs() && (me.x < 0 ? -1 : 1) === d ? [] : route(d, 7.1);
   for (let k = F.no; k !== n; k += d) { if (k !== F.no) pts.push({ x: d, z: 7.1 }); if (!(k === F.no && onStairs() && pts.length === 0 && me.z > ST.z1)) pts.push({ x: d, z: ST.z1 + .9 }); pts.push({ x: -d, z: ST.z1 + .9 }, { x: -d, z: 7.1 }); }
   path = { pts, then, stairs: true };
 }
-function jump(n) { if (n === F.no) return; setFloor(n); Object.assign(me, { x: 0, z: 6.2, yaw: 0, pitch: 0 }); path = null; }
+async function jump(n) { if (n === F.no) return; await fetchRoom(lookOf(FLOORS[n])); setFloor(n); Object.assign(me, { x: 0, z: 6.2, yaw: 0, pitch: 0 }); path = null; }
 function walkTo(x, z, yaw, pitch = 0, then) {
   X.stand(); const to = { x, z }, pts = route(x, z);
   if (still) { Object.assign(me, to); if (yaw != null) { me.yaw = yaw; me.pitch = pitch; } path = null; then?.(); return; }
@@ -655,7 +657,7 @@ const X = extras({ $, esc, me, FLOORS, B, Sound, tell, keep, canvas, by, shut, u
   hold: i => take(F.order.find(s => s.i === i) || slotOf[i]), still() { path = null; vel.f = vel.s = vel.t = 0; keys.clear(); lamp(); }, blink() { if (still) return; $('fade').classList.add('on'); setTimeout(() => $('fade').classList.remove('on'), 90); } });
 const SB = stringBoard({ $, esc, B, by, tell, Sound, canvas, cell: DB.cell, fold, hay, pages: a => COVERS.full(a).then(t => t?.image || COVERS.image(a)), pile: () => pile, root: FLOORS[0].root, solid: FLOORS[0].solid, spot: e => FLOORS[0].show.push(e), sign: [-2.2, 1.9, .32], wall: [9.72, 1.95, 3.9],
   before() { if (held) putBack(); shut(); unlock(); path = null; vel.f = vel.s = vel.t = 0; keys.clear(); lamp(); }, after() { relock(); }, visit: i => visit(i, true) });
-COVERS.ready.then(() => SB.refresh()); $('bBoard').onclick = () => SB.show();
+COVERS.ready.then(() => { SB.refresh(); marxCovers(); }); $('bBoard').onclick = () => SB.show();
 $('bSit').onclick = () => X.sit(); $('bRadio').onclick = () => X.radio(); $('bCase').onclick = () => X.dossier(); $('bLink').onclick = () => { const u = X.link(); shut(); canvas.focus(); X.copy(u); };
 
 /* ---------- floor plan ---------- */
@@ -682,11 +684,12 @@ function frame(now) {
   const v = path ? 3 : Math.hypot(vel.f, vel.s); const stride = Math.floor(bob / 3.1); bob += v * dt * 2.1; if (open && v > .6 && Math.floor(bob / 3.1) !== stride) Sound.step(); { const g = keyGroup.getObjectByName('glint'); g.scale.setScalar(.5 + .2 * Math.sin(now * .004)); }
   X.tick(now, open); pace(now, dt); cam.position.set(me.x, (X.sat ? (X.sat.floor ? .95 : 1.2) + (X.sat.y ?? rise()) : 1.62 + rise()) + (still ? 0 : Math.sin(bob * 2) * .008 * Math.min(1, v)), me.z); cam.rotation.set(me.pitch, me.yaw + (open || still ? 0 : Math.sin(now / 5200) * .09), F.den?.look === 'boxcar' && me.x < -10.3 && Math.abs(me.z + 23.1) < 2.2 && !still ? Math.sin(now * .0021) * .006 + Math.sin(now * .011) * .0015 : 0); cam.updateMatrixWorld();
   moveHand(dt); if (open) person(now, dt, v);
-  F.rooms.tick(now, cam.position, still); COVERS.tick(now);
+  F.rooms.tick(now, cam.position, still); COVERS.tick(now); if (open) ahead(now);
   if (now - lastAim > 80 && open) { lastAim = now; if (mode === 'lock') last = [innerWidth / 2, innerHeight / 2]; if (!drag?.far && !held && !path && last) { const a = reach(...last); hover(a?.slot && a.d < 7 ? a.slot : null); if (!hot) { const key = onKey(), d = key ? 'key' : artAt(...last, a?.d) || doorAt(...last, a?.d); canvas.classList.toggle('book', !!d); if (d !== gate) { gate = d; say(); } } else gate = null; } drawMap(); }
   renderer.render(scene, cam); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 if (location.hash && fromHashExists()) enter();
 function fromHashExists() { if (SB.is(location.hash.slice(1))) return true; if (X.spot(location.hash.slice(1))) return true; const id = decodeURIComponent(location.hash.slice(1)).replace(/^id=/, ''); return B.some(b => b.id === id); }
-window.__walk = { X, COVERS,  get F() { return F; }, get mode() { return mode; }, Sound, takeKey, toggleSound, toggleMouse, video, FLOORS, CATN, climb, jump, travel, flip, setRoom, me, slots, B, take, visit, renderer, walkTo, clear, level, exhibit: onShow, ask, text, parenti, get hand() { return held; }, spin, state: () => ({ held: held && B[held.slot.i].t, path: !!path, floor: F.no, y: rise() }) };
+window.__walk = { X, COVERS, lite, door: null,  get F() { return F; }, get mode() { return mode; }, Sound, takeKey, toggleSound, toggleMouse, video, FLOORS, CATN, climb, jump, travel, flip, setRoom, me, slots, B, take, visit, renderer, walkTo, clear, level, exhibit: onShow, ask, text, parenti, get hand() { return held; }, spin, state: () => ({ held: held && B[held.slot.i].t, path: !!path, floor: F.no, y: rise() }) };
+if (/[?&]stats\b/.test(location.search)) import('./stats.js').then(m => m.readout(window.__walk));

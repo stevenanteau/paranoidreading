@@ -2,18 +2,12 @@
    To add a room, add an entry to ROOMS. `paint` maps the plain colours used in walk.js to [texture, colour]. */
 import * as T from './three.module.min.js';
 import { lampPool, still as settle } from './thrift.js';
-import { DEN_LOOKS, DOOR, ICON, denSets } from './dens.js';
+import { DEN_LOOKS, DOOR, ICON, FLOOR_LOOKS, STORE_LOOK, VAULT_LOOK, AUTOPSY_LOOK, YARD_LOOK, LAWN_LOOK } from './plans.js';
 import { furnish, pitOf } from './hall.js';
 import { curioSet } from './curios.js';
-import { FLOOR_LOOKS, floorSets } from './floors.js';
-import { STORE_LOOK, storeSet } from './store.js';
-import { VAULT_LOOK, vaultSet } from './vault.js';
-import { AUTOPSY_LOOK, autopsySet } from './autopsy.js';
 import { librarian } from './librarian.js';
 import { marxShelf } from './marx.js';
 import { bookClub } from './club.js';
-import { YARD_LOOK, yardSet } from './yard.js';
-import { LAWN_LOOK, lawnSet } from './lawn.js';
 import { turinSet } from './turin.js';
 
 const lib = '"Inter Tight",Helvetica,Arial,sans-serif';
@@ -41,7 +35,11 @@ export const ROOMS = {
 
 export const LOOKS = { ...ROOMS, ...DEN_LOOKS, ...FLOOR_LOOKS, gallery: STORE_LOOK, bunker: VAULT_LOOK, autopsy: AUTOPSY_LOOK, boxcar: { ...DEN_LOOKS.boxcar, ...YARD_LOOK, paint: { ...DEN_LOOKS.boxcar.paint, ...YARD_LOOK.paint } }, backyard: { ...DEN_LOOKS.backyard, ...LAWN_LOOK } };
 const cache = {};                                  // textures are shared by every floor
-export async function loadLettering(id) { const N = LOOKS[id]; if (N.file && !N.loaded) { try { const f = new FontFace(N.file[0], `url(${N.file[1]})`, { weight: '100 900' }); document.fonts.add(await f.load()); } catch (e) {} N.loaded = true; } }
+/* a room's own files, fetched the first time you head for it. What they export is gathered in MOD. */
+const FILES = { backroom: ['dens', 'gumshoe'], parlour: ['dens', 'corner'], rooftop: ['dens', 'riders'], pharmacy: ['dens', 'pills'], dig: ['dens', 'jerry'], graveyard: ['dens', 'ghost'], study: ['dens', 'brew'], screens: ['dens', 'station'], boxcar: ['yard'], backyard: ['lawn'], gallery: ['store'], bunker: ['vault'], autopsy: ['autopsy'], bayou: ['floors'], alley: ['floors'] };
+export const MOD = {}, here = new Set(Object.keys(ROOMS)), got = {};
+const lettering = async N => { if (N.file && !N.loaded) { try { const f = new FontFace(N.file[0], `url(${N.file[1]})`, { weight: '100 900' }); document.fonts.add(await f.load()); } catch (e) {} N.loaded = true; } };
+export const fetchRoom = id => got[id] ||= Promise.all([lettering(LOOKS[id]), ...(FILES[id] || []).map(f => import(`./${f}.js`).then(m => { for (const k in m) MOD[k] = m[k]; }))]).then(() => { here.add(id); }).catch(e => { got[id] = null; throw e; });
 
 export function makeRooms({ scene, root, boxes, annex, signs, pins, solid, renderer, G }) {
   const { WX, NORTH, SOUTH, CEIL, NAVE, LEN, ROWS, rowZ, ROWGAP, ST } = G, midZ = (NORTH + SOUTH) / 2, deep = SOUTH - NORTH, baseSolid = solid.length;
@@ -236,7 +234,7 @@ export function makeRooms({ scene, root, boxes, annex, signs, pins, solid, rende
     }
   };
 
-  const sets = () => denSets({ R, full: G, G: G.core ? { ...G, WX: G.core } : G, real, mirror, pile, basic, keep, halo, lamp, add, floor, carpet, motes, flame, ticks, solid, unit, plane, rnd, skin });
+  const sets = () => MOD.denSets({ sets: MOD, R, full: G, G: G.core ? { ...G, WX: G.core } : G, real, mirror, pile, basic, keep, halo, lamp, add, floor, carpet, motes, flame, ticks, solid, unit, plane, rnd, skin });
 
   /* ---------- change rooms ---------- */
   /* the air belongs to the whole scene, so it is reset each time a floor comes into view */
@@ -248,7 +246,7 @@ export function makeRooms({ scene, root, boxes, annex, signs, pins, solid, rende
     air(); sky.color.set(R.sky[0]); sky.groundColor.set(R.sky[1]); sky.intensity = R.sky[2]; sun.intensity = R.sun;
     pile(boxes.filter(b => !((id === 'dungeon' || R.open) && b[6] === '#151515') && !(R.open && b[6] === '#0b0b0b')).map(b => { if (R.wallH && (b[6] === '#1b1b1b' || b[6] === '#202020')) b = [b[0], R.wallH / 2, b[2], b[3], R.wallH, b[5], b[6]]; const p = R.paint[b[6]] || ['plain', b[6]]; return [...b.slice(0, 6), ...p]; }));
     pile(annex.map(b => [...b.slice(0, 6), ...(R.paint[b[6]] || ['plain', b[6]])]), false);
-    drawSigns(); if (pins.length) strings(); const set = { renderer, scene, sky, sun, G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, flame, ticks, solid, unit, plane, rnd }; (DECOR[id] || (id === 'bunker' ? { bunker: () => vaultSet(set) } : id === 'autopsy' ? { autopsy: () => autopsySet(set) } : id === 'boxcar' ? { boxcar: () => yardSet(set) } : id === 'backyard' ? { backyard: () => lawnSet(set) } : id === 'gallery' ? { gallery: () => storeSet(set) } : id in FLOOR_LOOKS ? floorSets({ G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, ticks, solid, unit, plane, rnd }) : sets())[id])(); if (G.curios) curioSet({ G, real, mirror, pile, basic, keep, ticks, unit, plane, wrap, tint: R === ROOMS.dungeon ? '#d8c6b4' : '#ffffff' }); if (id in ROOMS) furnish({ G, real, mirror, pile, basic, keep, halo, lamp, add, flame, ticks, solid }, id, G.hall, true); if (G.hall) { turinSet(set); librarian(set, id); marxShelf(set, id, G.hall); bookClub(set, id, G.hall); } lights.ready(); calm.start(); return R;
+    drawSigns(); if (pins.length) strings(); const set = { renderer, scene, sky, sun, G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, flame, ticks, solid, unit, plane, rnd }; (DECOR[id] || (id === 'bunker' ? { bunker: () => MOD.vaultSet(set) } : id === 'autopsy' ? { autopsy: () => MOD.autopsySet(set) } : id === 'boxcar' ? { boxcar: () => MOD.yardSet(set) } : id === 'backyard' ? { backyard: () => MOD.lawnSet(set) } : id === 'gallery' ? { gallery: () => MOD.storeSet(set) } : id in FLOOR_LOOKS ? MOD.floorSets({ G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, ticks, solid, unit, plane, rnd }) : sets())[id])(); if (G.curios) curioSet({ G, real, mirror, pile, basic, keep, ticks, unit, plane, wrap, tint: R === ROOMS.dungeon ? '#d8c6b4' : '#ffffff' }); if (id in ROOMS) furnish({ G, real, mirror, pile, basic, keep, halo, lamp, add, flame, ticks, solid }, id, G.hall, true); if (G.hall) { turinSet(set); librarian(set, id); marxShelf(set, id, G.hall); bookClub(set, id, G.hall); } lights.ready(); calm.start(); return R;
   }
   return { dress, air, tick(t, eye, still) { const dt = Math.min(.1, (t - now) / 1000); now = t; ticks.eye?.copy(eye); for (const f of ticks) f(still ? 1000 : t, still ? 0 : dt); lights.tick(eye, still ? 1 : dt); calm.tick(); }, empty, saved: () => calm.saved, get room() { return R; } };
 }

@@ -2,7 +2,7 @@
    walk.js hands over what it needs as W and calls tick, show and go. Everything a visitor does is saved in their own browser. */
 import * as T from './three.module.min.js';
 import { folkKit } from './people.js';
-import { DOOR, ICON } from './dens.js';
+import { DOOR, ICON } from './plans.js';
 const BASE = 'https://paranoidreading.com/walk/', H = Math.PI / 2, slug = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* a stamped door for the Restricted Section */

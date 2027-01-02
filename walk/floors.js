@@ -3,17 +3,8 @@
 import * as T from './three.module.min.js';
 
 const inter = '"Inter Tight",Helvetica,Arial,sans-serif', han = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",' + inter, H = Math.PI / 2;
-const paint = ([st, sc], [wt, wc], [pt, pc], trim) => { const c = new T.Color(), k = f => '#' + c.set(sc).multiplyScalar(f).getHexString(); return {
-  '#3b3b3b': [st, sc], '#777777': [st, k(1.4)], '#141414': [st, k(.45)], '#2a2a2a': [st, k(.8)], '#0d0d0d': [st, k(.32)], '#1a1a1a': [st, k(.9)], '#101010': [st, k(.6)], '#1b1b1b': [wt, wc], '#202020': [wt, wc], '#0b0b0b': ['plain', '#000000'], '#151515': ['plain', '#000000'],
-  '#5e101c': ['plain', trim], '#2b2b2b': [st, k(.7)], '#0a0a0a': [st, k(.4)], '#444444': ['metal', '#3a3d40'], '#e4e4e4': [pt, pc], '#d7263d': [pt, pc], '#2c2c2c': [st, k(.6)], '#4d4d4d': [st, sc], '#3c3c3c': [wt, wc] }; };
-const pal = (head, sub, ground, accent) => ({ red: head, white: sub, film: sub, title: ground, screen: [...ground, accent], plinth: [sub[0], sub[1], head[0]], wall: [...ground, accent], door: [head[0], '#000000', head[1]] });
-export const FLOOR_LOOKS = {
-  bayou: { font: '"Special Elite","Courier New",monospace', file: ['Special Elite', 'special-elite.woff2'], weight: 400, big: .84, fog: '#6b6f57', near: 8, far: 40, sky: ['#e6dcb2', '#3c3a24', 1.25], sun: .7, tint: [1, .97, .88], open: 1,
-    paint: paint(['wood', '#7a6a54'], ['wood', '#5d5646'], ['wood', '#8a7a62'], '#3a3626'), pal: pal(['#2e3324', '#e9dfae'], ['#ded8c2', '#1f2118'], ['#1e2118', '#ece5c6'], '#d8b13c') },
-  alley: { font: inter, weight: 900, fog: '#12131c', near: 9, far: 34, sky: ['#b9b6dd', '#3a2a26', 1.05], sun: .2, tint: [1, .96, .92], open: 1,
-    paint: paint(['wood', '#7a4a34'], ['block', '#6f7077'], ['wood', '#a4673f'], '#2a2024'), pal: pal(['#b3201f', '#ffe9b8'], ['#f3ead8', '#1d1512'], ['#1b1318', '#ffe2a6'], '#ff5a3c') }
-};
-export const lookFor = label => ({ 2026: 'bayou', 2025: 'alley' })[label];
+
+
 const west = { ry: H, nx: 1, nz: 0 }, east = { ry: -H, nx: -1, nz: 0 };
 export const BAYOU = [
   { v: { t: 'The tree in the field', d: 'After True Detective, season one', q: /king in yellow|carcosa|ligotti|cosmic horror/i, note: 'Chalk on the ground, chalk on the bark, and a crown somebody took a long time over. The show took its Yellow King from the stories of Robert W. Chambers, and Chambers took the name Carcosa from Ambrose Bierce. This whole floor is a tribute, built from scratch.' }, x: -5.15, y: 1.5, z: 4.1, ...west, w: 1.4, h: 2.2 },

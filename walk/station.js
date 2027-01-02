@@ -2,9 +2,8 @@
    stand on the shelf below. The videos, themes and sources come from data/eyes-wide-open.json, through build_walk.py.
    To add a video, add it to that file. Original sets: no stills, faces or logos from the channel. */
 import * as T from './three.module.min.js';
+import { STATION_SIZE as SIZE } from './plans.js';
 import { kit, note, wrap, H } from './talk.js';
-export const SIZE = { WX: 11, CEIL: 4.5, NAVE: 1.7, ROWGAP: 3.4, NORTH: -23.6, plinth: [3.1, -21.9], bays: {          // side, near end, far end
-  ww2: [-1, -1.2, -7.9], vietnam: [-1, -7.9, -14.7], cuba: [-1, -14.7, -22.2], japan: [1, -1.2, -11.6], coldwar: [1, -11.6, -17.5], bush: [1, -17.5, -22.2] } };
 const TONE = { ww2: ['#23303a', '#d9c48a'], japan: ['#7a1f1c', '#f6e9cf'], coldwar: ['#3a3f45', '#e9e3d2'], vietnam: ['#2f4a2c', '#f1d98a'], cuba: ['#0f5a5c', '#ffd9a0'], bush: ['#6a3f1c', '#f7e3bd'] };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const state = { bang: 0, spin: 0, vote: 0, sack: 0 };
