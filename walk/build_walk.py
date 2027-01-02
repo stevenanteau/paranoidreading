@@ -173,7 +173,7 @@ for e in cat['entries']:                             # his review also sits on t
 
 # ---------- a room for each recommendation list ----------
 ROOMS = {'TrueAnon': 'backroom', 'Death Is Just Around the Corner': 'parlour', 'William T. Vollmann': 'boxcar', 'Ali Winston': 'rooftop', 'Plastic Pills': 'pharmacy',
-         '4th Reich Archaeology': 'dig', 'Ghost Stories for the End of the World': 'graveyard', 'Matt Christman': 'backyard', 'Eyes Wide Open': 'screens'}
+         '4th Reich Archaeology': 'dig', 'Ghost Stories for the End of the World': 'graveyard', 'Matt Christman': 'backyard', 'Eyes Wide Open': 'screens', 'The Brabant Killers': 'brabant'}
 front = html.unescape(open(P('index.html')).read()); blurbs = dict(re.findall(r'x-list-card"><span class="x-pl">(.*?)</span><h3>.*?</h3><p>(.*?)</p>', front))
 where = [(s['label'], t) for s in sections for t, k in s['topics'] for _ in range(k)]
 rooms, shown = [], set()
@@ -261,6 +261,10 @@ for x in ew['sections']:
     if x is ew['sections'][-1]: L += sorted(left_)
     tops.append([x['t'], len(L)]); items += L
 room.update(topics=tops, items=items, n=len(items), unit='sources, shelved by theme', sections=[dict(id=x['id'], t=x['t'], d=x['d']) for x in ew['sections']], videos=[dict(id=v['id'], t=v['t'], d=v['d'], s=v['s'], src=[where_is[i] for i in v['src'] if i in where_is], also=len(v.get('also', []))) for v in ew['videos']])
+# ---------- The Brabant Killers: the order of the reading guide, and the other files on the case ----------
+bg = json.load(open(P('data/brabant-guide.json'))); room = next(r for r in rooms if r['label'] == 'The Brabant Killers'); tops, items = [], []
+for x in bg['sections']: L = [where_is[i] for i in x['ids'] if i in where_is]; tops.append([x['t'], len(L)]); items += L
+room.update(topics=tops, items=items, n=len(items), best=[where_is[i] for i in ('z-7QH4GQJR', 'bk-tueurs-fous-leurquin') if i in where_is], unit='titles, in the order of the guide')
 print('picks', len(top), 'lone', len(lone), '| videos', len(art), '| dossier', len(DOS), 'loose', len(left), 'articles', len(papers))
 
 save_sheet((n - 1) // 96)

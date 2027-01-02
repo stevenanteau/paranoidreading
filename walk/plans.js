@@ -28,6 +28,8 @@ export const DEN_LOOKS = {
     paint: paint(['wood', '#a77f5b'], ['fence', '#b08a66'], ['plain', '#000000'], ['wood', '#c0946a'], '#4a3626'), pal: pal(['#2f6b3a', '#ffffff'], ['#f4efe6', '#1c1a17'], ['#1e2a20', '#ffffff'], '#ff9838') },
   study: { font: '"Limelight","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",' + inter, file: ['Limelight', 'limelight.woff2'], weight: 400, big: .9, fog: '#170b05', near: 9, far: 32, sky: ['#ffcf9a', '#3a1c0e', .95], sun: .15, tint: [1, .94, .85],
     paint: paint(['wood', '#7a4a2c'], ['plaster', '#8a5230'], ['wood', '#3a2013'], ['wood', '#80502f'], '#2a150b'), pal: pal(['#b8481a', '#fff1da'], ['#f6e6c8', '#2a150b'], ['#2a150b', '#ffd9a0'], '#ff9a3c') },
+  brabant: { font: inter, weight: 900, fog: '#101416', near: 11, far: 36, sky: ['#dfe8e4', '#2c302c', 1.05], sun: .15, tint: [1, 1, .97],
+    paint: paint(['metal', '#6f7a76'], ['plaster', '#8e958b'], ['plaster', '#555a53'], ['metal', '#7d8984'], '#242824'), pal: pal(['#7a1f24', '#ffffff'], ['#ece6d2', '#1a1c1a'], ['#1d211e', '#f0ead8'], '#e8b65a') },
   gallery: { font: inter, weight: 900, fog: '#bfe3ff', near: 18, far: 50, sky: ['#ffffff', '#c9b08a', 1.9], sun: .7, tint: [1, 1, 1],
     paint: paint(['wood', '#a8632f'], ['plaster', '#f3dfa6'], ['plaster', '#f6ead0'], ['stone', '#efe3c4'], '#c8202c'), pal: pal(['#d8232f', '#ffffff'], ['#fff3cf', '#1c2a6b'], ['#1f49c4', '#ffffff'], '#ffd52e') },
   bunker: { font: '"IM Fell English",Georgia,serif', file: ['IM Fell English', 'im-fell-english.woff2'], weight: 400, big: 1.1, fog: '#0d0906', near: 9, far: 32, sky: ['#ffe8c8', '#3a281c', 1.2], sun: .2, tint: [1, .97, .91],
@@ -35,7 +37,7 @@ export const DEN_LOOKS = {
   screens: { font: '"Special Elite","Courier New",monospace', file: ['Special Elite', 'special-elite.woff2'], weight: 400, big: .84, fog: '#231d13', near: 11, far: 42, sky: ['#ffe0aa', '#3a2f20', 1.05], sun: .12, tint: [1, .95, .84],
     paint: paint(['metal', '#666a55'], ['plaster', '#84724d'], ['plaster', '#4a402c'], ['metal', '#74775f'], '#2a2115'), pal: pal(['#1f3a30', '#f3e7c4'], ['#e9dcb8', '#211c12'], ['#231e14', '#f3e4bd'], '#e8a93a') }
 };
-export const DOOR = { backroom: ['#14283f', '#e6c46a'], parlour: ['#131a2a', '#f0b23c'], boxcar: ['#7a3a22', '#f3ece2'], rooftop: ['#12245e', '#ffb02e'], pharmacy: ['#ffffff', '#d01c6c'], dig: ['#3a2d22', '#e0a526'], graveyard: ['#1b1c20', '#f5d019'], backyard: ['#2f6b3a', '#ffd9a6'], screens: ['#1f3a30', '#f0d9a0'], study: ['#3a1a0c', '#ffad55'], gallery: ['#7a3d1a', '#ffd52e'], bunker: ['#0b0b0b', '#ececec'] };
+export const DOOR = { backroom: ['#14283f', '#e6c46a'], parlour: ['#131a2a', '#f0b23c'], boxcar: ['#7a3a22', '#f3ece2'], rooftop: ['#12245e', '#ffb02e'], pharmacy: ['#ffffff', '#d01c6c'], dig: ['#3a2d22', '#e0a526'], graveyard: ['#1b1c20', '#f5d019'], backyard: ['#2f6b3a', '#ffd9a6'], screens: ['#1f3a30', '#f0d9a0'], brabant: ['#3c4642', '#efe7cf'], study: ['#3a1a0c', '#ffad55'], gallery: ['#7a3d1a', '#ffd52e'], bunker: ['#0b0b0b', '#ececec'] };
 /* the cafe's logo: a tanned woman with long hair, a big toothy smile and a big thumbs up. Drawn in a box from -1 to 1 */
 export function cafeLogo(g) {
   const ink = '#2b120a', skin = '#c27a45', deep = '#9c5a2e', hair = '#4a2112', P = (fill, w, draw) => { g.beginPath(); draw(); if (fill) { g.fillStyle = fill; g.fill(); } if (w) { g.strokeStyle = ink; g.lineWidth = w; g.stroke(); } };
@@ -78,6 +80,7 @@ export const ICON = {
   study: cafeLogo,
   gallery(g) { starPath(g, 0, .05, 1); g.stroke(); g.beginPath(); g.moveTo(-.18, -.24); g.lineTo(.3, .05); g.lineTo(-.18, .34); g.closePath(); g.fill(); },
   bunker(g) { C(g, 0, 0, .5); },
+  brabant(g) { g.strokeRect(-.8, -.35, 1.6, 1.15); g.strokeRect(-.9, -.62, 1.8, .27); g.strokeRect(-.34, -.02, .68, .4); },
   screens(g) { g.beginPath(); g.moveTo(-.95, 0); g.quadraticCurveTo(0, -.95, .95, 0); g.quadraticCurveTo(0, .95, -.95, 0); g.stroke(); C(g, 0, 0, .34); C(g, 0, 0, .15, 1); }
 };
 

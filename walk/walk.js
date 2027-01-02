@@ -12,7 +12,7 @@ import { stringBoard } from './board.js';
 import { SEMINAR, night } from './seminar.js';
 import { extras, restricted } from './extras.js';
 import { TURIN, turinBlock } from './turin.js';
-const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN, screens: STATION, dig: WING, graveyard: WING, parlour: WING, backroom: WING, pharmacy: WING, rooftop: WING, study: WING };      // rooms with a size and a set of their own
+const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN, screens: STATION, dig: WING, graveyard: WING, parlour: WING, backroom: WING, pharmacy: WING, rooftop: WING, study: WING, brabant: WING };      // rooms with a size and a set of their own
 import { coverSheets } from './thrift.js';
 import { lookFor, RACKS, shelveVideos, WING, VAULT_SIZE as HUGE, AUTOPSY_SIZE as STUDIO, YARD_SIZE as RAILS, LAWN_SIZE as GARDEN, STATION_SIZE as STATION } from './plans.js';
 import { ROOMS, LOOKS, makeRooms, fetchRoom, here, MOD } from './rooms.js';
@@ -194,7 +194,7 @@ if (ground || den?.kind === 'gladio') { const X = -WX + .06, cz = 3.9; box(X - .
   signs.push({ w: 1.7, h: .3, x: X + .03, y: 1.0 - .22, z: cz - 2.1, ry: Math.PI / 2, style: 'white', board: 1, text: '' }); }
 /* east wall of the entrance: how the room works */
 const themed = huge || studio && !studio.wings || !den && !ground && lookFor(YEAR.label);          // on the themed floors the quote hangs beside the stairs instead
-if (!den?.art && !ground) signs.push({ ...(themed && !studio?.bays ? { w: 4.4, h: 1.77, x: 5.9, y: 2.1, z: SOUTH - .05, ry: Math.PI } : { w: 6.2, h: 2.5, x: core - .02, y: 2, z: 3.9, ry: -Math.PI / 2 }), style: 'wall', ...(den ? { text: den.blurb, sub: den.kind === 'picks' ? 'Scores and reviews from Steven\u2019s Pagebound.' : den.kind === 'secret' ? 'Steven\u2019s list rooms have the full lists.' : den.kind ? 'Grades and notes come from the Gladio dossier on this site.' : 'A fan\u2019s reading room. It is not run by or connected to the people it is named after.' } : ground || !YEAR.quote ? {} : { text: '\u201c' + YEAR.quote[0] + '\u201d', sub: 'Steven on ' + YEAR.quote[1] }) });
+if (!den?.art && !ground) signs.push({ ...(themed && !studio?.bays ? { w: 4.4, h: 1.77, x: 5.9, y: 2.1, z: SOUTH - .05, ry: Math.PI } : { w: 6.2, h: 2.5, x: core - .02, y: 2, z: 3.9, ry: -Math.PI / 2 }), style: 'wall', ...(den ? { text: den.blurb, sub: den.kind === 'picks' ? 'Scores and reviews from Steven\u2019s Pagebound.' : den.kind === 'secret' ? 'Steven\u2019s list rooms have the full lists.' : den.look === 'brabant' ? 'After the reading guide by IRC_NIC. Nobody has been convicted of these killings.' : den.kind ? 'Grades and notes come from the Gladio dossier on this site.' : 'A fan\u2019s reading room. It is not run by or connected to the people it is named after.' } : ground || !YEAR.quote ? {} : { text: '\u201c' + YEAR.quote[0] + '\u201d', sub: 'Steven on ' + YEAR.quote[1] }) });
 
 /* paintings: the five newest videos large on the far wall, older ones two deep down the sides */
 if (den?.art) { const hang = (v, x, y, z, ry, w) => art.push({ v, x, y, z, ry, nx: Math.sin(ry), nz: Math.cos(ry), w, h: w * 9 / 16 });
@@ -255,7 +255,7 @@ function place(s, gone) { s.mesh.setMatrixAt(s.k, M.compose(V.set(s.x, s.y, s.z)
 for (const f of FLOORS) { f.planSolid = f.solid.length; f.rooms = makeRooms({ scene, root: f.root, boxes: f.boxes, annex: f.annex, signs: f.signs, pins: f.pins, solid: f.solid, renderer, G: { slots: f.slots, paper: i => B[i]?.ap, WX: f.WX, NORTH: f.NORTH, SOUTH, CEIL: f.CEIL, NAVE: f.NAVE, LEN, ROWS: f.ROWS, rowZ: f.rowZ, ROWGAP: f.ROWGAP, hall: f.hall, den: !!f.den, curios: f.no === 0, ST, west: f.west, doors: f.doors, art: f.art, sections: f.den?.sections, core: f.core, lite } }); }
 const lookOf = f => f.den ? f.den.look : f.no && lookFor(f.title) || roomId;
 /* the things to click in each room. They come with its set. */
-const NOTES = { bayou: 'BAYOU', alley: 'ALLEY', gallery: 'STORE', autopsy: 'AUTOPSY', boxcar: 'YARD', backyard: 'LAWN', dig: 'JERRY', graveyard: 'GHOST', parlour: 'CORNER', backroom: 'GUM', pharmacy: 'PILLS', rooftop: 'RIDERS' };
+const NOTES = { bayou: 'BAYOU', alley: 'ALLEY', gallery: 'STORE', autopsy: 'AUTOPSY', boxcar: 'YARD', backyard: 'LAWN', brabant: 'BRABANT', dig: 'JERRY', graveyard: 'GHOST', parlour: 'CORNER', backroom: 'GUM', pharmacy: 'PILLS', rooftop: 'RIDERS' };
 const notesOf = (f, id) => id === 'study' ? [...MOD.CAFE, ...MOD.BREW] : id === 'screens' ? MOD.station(f.den) : id === 'bunker' ? MOD.VAULT(f.NORTH) : MOD[NOTES[id]] || [];
 function dressed(f) { if (f.no && !f.noted) { f.noted = true; f.art.push(...notesOf(f, lookOf(f))); } const id = lookOf(f), R = LOOKS[id]; if (f.look !== id) { f.look = id; f.rooms.dress(id); } else f.rooms.air(); for (const m of f.meshes) { const u = m.material.uniforms; u.fogN.value = R.near; u.fogF.value = R.far; u.tint.value.set(...R.tint); } }
 let roomId = 'library'; try { const k = localStorage.getItem('pr-walk-room'); if (ROOMS[k]) roomId = k; } catch (e) {}

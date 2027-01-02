@@ -34,6 +34,7 @@
       ['Ghost Stories for the End of the World', '/#list=Ghost%20Stories%20for%20the%20End%20of%20the%20World', '^$never'],
       ['Matt Christman', '/#list=Matt%20Christman', '^$never'],
       ['Plastic Pills', '/#list=Plastic%20Pills', '^$never'],
+      ['The Brabant Killers', '/#list=The%20Brabant%20Killers', '^$never'],
       ['TrueAnon', '/#list=TrueAnon', '^$never'],
       ['William T. Vollmann', '/#list=William%20T.%20Vollmann', '^$never']]],
     ['Tools', [
