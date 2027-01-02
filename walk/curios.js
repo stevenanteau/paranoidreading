@@ -37,7 +37,7 @@ export function curioSet({ G, real, mirror, pile, basic, keep, plane, wrap, tint
   const both = o => { real.add(o); const n = o.clone(); mirror.add(n); return n; };
   const shot = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = keep(new T.CanvasTexture(c)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
   const list = [], red = basic('#d7263d'), ball = keep(new T.SphereGeometry(.022, 10, 8));
-  G.art.forEach((a, i) => {
+  G.art.forEach((a, i) => { if (a.v.model) return;
     const map = a.v.photo ? shot(680, 512, g => g.drawImage(print(P4), 0, 0)) : shot(768, Math.round(768 * a.h / a.w), (g, w, h) => clipping(g, w, h, a.v, wrap));
     const m = new T.Mesh(plane, basic(tint, { map })); m.position.set(a.x, a.y, a.z); m.scale.set(a.w, a.h, 1); m.rotation.set(0, Math.PI, a.v.photo ? 0 : (i * 29 % 7 - 3) * .009); both(m);
     if (a.v.photo) list.push([a.x, a.y, G.SOUTH - .03, a.w + .16, a.h + .16, .06, 'wood', '#4a3629']);

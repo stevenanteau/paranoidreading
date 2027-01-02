@@ -2,6 +2,9 @@
    LOOK holds colours and lettering, SET builds the props, ICON is the emblem on the door. */
 import * as T from './three.module.min.js';
 import { stationSet } from './station.js';
+import { jerrySet } from './jerry.js';
+import { ghostSet } from './ghost.js';
+import { cornerSet } from './corner.js';
 import { Sound } from './sound.js';
 
 /* shelf, wall, ceiling and plinth materials, spread over the plain colours used in walk.js */
@@ -240,7 +243,7 @@ export function denSets(k) {
       card(shot(640, 400, g => { g.strokeStyle = '#f1ecdf'; g.lineWidth = 11; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(70, 190); g.lineTo(400, 190); g.lineTo(480, 130); g.lineTo(480, 250); g.lineTo(400, 190); g.stroke(); g.beginPath(); g.ellipse(235, 232, 78, 44, 0, 0, 7); g.stroke(); g.beginPath(); g.moveTo(505, 160); g.lineTo(560, 138); g.lineTo(560, 242); g.lineTo(505, 220); g.closePath(); g.stroke(); g.fillStyle = '#f1ecdf'; g.textAlign = 'center'; g.font = `62px ${type}`; g.fillText('W.A.S.T.E.', 320, 358); g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 2600; i++) g.fillRect(r() * 640, r() * 400, 1 + r() * 2, 1 + r() * 2); }), 1.5, .94, tx, 1.85, SOUTH - .03, Math.PI, { transparent: true });
       /* a typed sheet, for anyone who has not read the book */
       card(shot(1000, 700, (g, w, h) => { g.fillStyle = '#e8dfc8'; g.fillRect(0, 0, w, h); g.fillStyle = '#8c1f1a'; g.textBaseline = 'top'; g.font = `60px ${type}`; g.fillText('Found in the Zone', 44, 42); g.fillStyle = '#1b1916'; g.font = `33px ${type}`; ['Rocket, serial number 00000', 'Slothrop\u2019s map, with stars', 'Roulette wheel, from the casino', 'Pirate Prentice\u2019s banana breakfast', 'Byron, a light bulb. Immortal', 'Harmonica, lost down a toilet', 'Post horn, muted. See The Crying of Lot 49'].forEach((l, i) => g.fillText(l, 44, 146 + i * 74)); }), 1.6, 1.12, bx, 1.85, SOUTH - .03, Math.PI);
-      pile(list);
+      pile(list); cornerSet({ ...k, G: k.full });
     },
     /* the first set for that room, a funeral parlour after hours. No room uses it now. */
     funeral() {
@@ -330,7 +333,7 @@ export function denSets(k) {
     /* 4th Reich Archaeology: a trench, cut down to what was buried after the war */
     dig() {
       floor('dirt', 1, '#6b5240', 2.6); dome((g, w, h) => { sky(g, w, h, ['#05070c', '#0c1220', '#1d2433', '#3a3a3f']); stars(g, w, h, 500, .6); }); even('#ffdca6', 6);
-      const list = []; for (let i = 0; i < 7; i++) { const z = NORTH + .7 + i * (deep - 1.4) / 6; list.push([W + .09, 2.2, z, .16, 4.4, .22, 'wood', '#9b8066'], [WX - .09, 2.2, z, .16, 4.4, .22, 'wood', '#9b8066']); } for (const z of [NORTH + 1.6, SOUTH - 1.4]) list.push([0, 4.35, z, WX * 2, .2, .22, 'wood', '#9b8066']); list.push([0, .03, midZ, 1.5, .05, deep - 1.2, 'wood', '#a88c6f']);
+      const list = []; for (let i = 0; i < 7; i++) { const z = NORTH + .7 + i * (deep - 1.4) / 6; if (Math.abs(z + .5) < 1.9) continue; list.push([W + .09, 2.2, z, .16, 4.4, .22, 'wood', '#9b8066'], [WX - .09, 2.2, z, .16, 4.4, .22, 'wood', '#9b8066']); } for (const z of [NORTH + 1.6, SOUTH - 1.4]) list.push([0, 4.35, z, WX * 2, .2, .22, 'wood', '#9b8066']); list.push([0, .03, midZ, 1.5, .05, deep - 1.2, 'wood', '#a88c6f']);
       /* the excavation grid, pegged and strung */
       const cord = basic('#f2efe6'), x0 = -8.6, z0 = 1.6; for (let i = 0; i < 4; i++) { list.push([x0 + i * 1.3, .22, 3.5, .012, .012, 3.9, 'plain', '#f2efe6'], [x0 + 1.95, .22, z0 + i * 1.3, 3.9, .012, .012, 'plain', '#f2efe6']); for (let j = 0; j < 4; j++) list.push([x0 + i * 1.3, .15, z0 + j * 1.3, .05, .3, .05, 'wood', '#d8bf9e']); }
       /* what has come up so far: filing boxes, a strongbox, a film reel, bones */
@@ -375,7 +378,7 @@ export function denSets(k) {
       const steel = lam('#a9b0b5'), sp = add(cyl(.018, .018, 1.25, 8), lam('#b8946a'), 7.3, .95, 6.2); sp.rotation.set(-.25, 0, .18); const bl = add(new T.BoxGeometry(.22, .3, .02), steel, 7.43, .34, 6.38); bl.rotation.set(-.25, 0, .18); for (const s of [-.25, .25]) list.push([5.2 + s, 2.2, SOUTH - .12, .06, 4.5, .06, 'wood', '#c2a27c']); for (let i = 0; i < 11; i++) list.push([5.2, .35 + i * .38, SOUTH - .12, .5, .04, .05, 'wood', '#c2a27c']); pile(list);
       /* work lights */
       for (const [x, z, tx] of [[-4.2, 6.6, -1], [6.2, 2.3, 1], [-9.1, .9, 1]]) { for (const a of [0, 2.1, 4.2]) { const l = add(cyl(.016, .016, 1.75, 6), steel, x + Math.cos(a) * .2, .85, z + Math.sin(a) * .2); l.rotation.set(-Math.sin(a) * .23, 0, Math.cos(a) * .23); } add(new T.BoxGeometry(.36, .26, .12), lam('#e0a526'), x, 1.82, z); add(new T.BoxGeometry(.3, .2, .13), basic('#fff3d6'), x, 1.82, z); halo(x, 1.82, z, 1.7, 1.5, '#ffe2a8', .75); lamp(x, 2, z - .3, '#ffe0a6', 13, 8); }
-      motes(150, '#ffe6bd', .018, .03);
+      motes(150, '#ffe6bd', .018, .03); jerrySet({ ...k, G: k.full });
     },
     /* Ghost Stories for the End of the World: a supermarket parking lot, taped off. The room keeps its first name, graveyard, in the data. */
     graveyard() {
@@ -417,7 +420,7 @@ export function denSets(k) {
       side([[-2.15, .34], [2.15, .34], [2.18, .7], [1.95, .86], [1, .95], [-1.6, .97], [-2.15, .92]], 1.6, black); side([[-1.5, .97], [-1.02, 1.4], [.3, 1.4], [.95, .97]], 1.34, glass); part(-.36, 1.45, 0, 1.3, .05, 1.36, white); part(-.28, .68, 0, 1.75, .5, 1.74, white); part(2.22, .42, 0, .08, .16, 1.66, steel); part(-2.2, .45, 0, .08, .16, 1.66, steel); for (const s of [-1, 1]) { part(2.21, .68, s * .6, .05, .15, .34, basic('#fff1cf')); part(-2.2, .72, s * .62, .05, .13, .32, basic('#8c0f18')); for (const x of [-1.35, 1.35]) { const w = new T.Mesh(keep(cyl(.33, .33, .22, 24)), tyre), h = new T.Mesh(keep(cyl(.17, .17, .23, 18)), steel); for (const m of [w, h]) { m.rotation.x = Math.PI / 2; m.position.set(x, .33, s * .78); car.add(m); } } const l = new T.Mesh(plane, keep(new T.MeshBasicMaterial({ map: words('POLICE', 512, 128, '#e9eaec', '#14161c', 112) }))); l.position.set(-.28, .7, s * .878); l.rotation.y = s < 0 ? Math.PI : 0; l.scale.set(1.3, .32, 1); car.add(l); }
       const red = basic('#ff1f33'), blue = basic('#2456ff'); part(-.36, 1.54, -.36, .22, .13, .6, red); part(-.36, 1.54, .36, .22, .13, .6, blue); car.position.set(-8.55, 0, 4.5); car.rotation.y = -Math.PI / 2; real.add(car); mirror.add(car.clone()); block(-8.55, 4.5, 1.9, 4.6); for (const s of [-.6, .6]) halo(-8.55 + s, .68, 6.8, .9, .7, '#fff1cf', .7);
       const lr = lamp(-7.6, 2, 4.1, '#ff2433', 0, 11), lb = lamp(-7.6, 2, 4.9, '#2a55ff', 0, 11), hr = halo(-8.2, 1.56, 4.1, 2, 1.6, '#ff2433', 0), hb = halo(-8.9, 1.56, 4.1, 2, 1.6, '#2a55ff', 0); ticks.push(t => { const q = Math.sin(t * .0045), a = Math.max(0, q), b = Math.max(0, -q); lr.intensity = 20 * a; lb.intensity = 26 * b; hr.material.opacity = a * .9; hb.material.opacity = b * .9; red.color.setRGB(.12 + .88 * a, .01, .03); blue.color.setRGB(.02, .06, .15 + .85 * b); });
-      pile(list); motes(50, '#ffd9a0', .018, .03);
+      pile(list); motes(50, '#ffd9a0', .018, .03); ghostSet({ ...k, G: k.full });
     },
     /* the first set for that room, a churchyard on the last night. No room uses it now. */
     churchyard() {
