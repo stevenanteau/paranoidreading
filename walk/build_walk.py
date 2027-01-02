@@ -264,7 +264,7 @@ room.update(topics=tops, items=items, n=len(items), unit='sources, shelved by th
 # ---------- The Brabant Killers: the order of the reading guide, and the other files on the case ----------
 bg = json.load(open(P('data/brabant-guide.json'))); room = next(r for r in rooms if r['label'] == 'The Brabant Killers'); tops, items = [], []
 for x in bg['sections']: L = [where_is[i] for i in x['ids'] if i in where_is]; tops.append([x['t'], len(L)]); items += L
-room.update(topics=tops, items=items, n=len(items), best=[where_is[i] for i in ('z-7QH4GQJR', 'bk-tueurs-fous-leurquin') if i in where_is], unit='titles, in the order of the guide')
+room.update(topics=tops, items=items, n=len(items), best=[where_is[i] for i in ('z-7QH4GQJR', 'bk-tueurs-fous-leurquin') if i in where_is], unit='titles, from the reading guide by IRC_NIC')
 print('picks', len(top), 'lone', len(lone), '| videos', len(art), '| dossier', len(DOS), 'loose', len(left), 'articles', len(papers))
 
 save_sheet((n - 1) // 96)

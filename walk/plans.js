@@ -28,7 +28,7 @@ export const DEN_LOOKS = {
     paint: paint(['wood', '#a77f5b'], ['fence', '#b08a66'], ['plain', '#000000'], ['wood', '#c0946a'], '#4a3626'), pal: pal(['#2f6b3a', '#ffffff'], ['#f4efe6', '#1c1a17'], ['#1e2a20', '#ffffff'], '#ff9838') },
   study: { font: '"Limelight","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",' + inter, file: ['Limelight', 'limelight.woff2'], weight: 400, big: .9, fog: '#170b05', near: 9, far: 32, sky: ['#ffcf9a', '#3a1c0e', .95], sun: .15, tint: [1, .94, .85],
     paint: paint(['wood', '#7a4a2c'], ['plaster', '#8a5230'], ['wood', '#3a2013'], ['wood', '#80502f'], '#2a150b'), pal: pal(['#b8481a', '#fff1da'], ['#f6e6c8', '#2a150b'], ['#2a150b', '#ffd9a0'], '#ff9a3c') },
-  brabant: { font: inter, weight: 900, fog: '#101416', near: 11, far: 36, sky: ['#dfe8e4', '#2c302c', 1.05], sun: .15, tint: [1, 1, .97],
+  brabant: { font: inter, weight: 900, fog: '#07090b', near: 6, far: 25, sky: ['#9fb4bc', '#15171a', .4], sun: .03, tint: [1, 1, .97],
     paint: paint(['metal', '#6f7a76'], ['plaster', '#8e958b'], ['plaster', '#555a53'], ['metal', '#7d8984'], '#242824'), pal: pal(['#7a1f24', '#ffffff'], ['#ece6d2', '#1a1c1a'], ['#1d211e', '#f0ead8'], '#e8b65a') },
   gallery: { font: inter, weight: 900, fog: '#bfe3ff', near: 18, far: 50, sky: ['#ffffff', '#c9b08a', 1.9], sun: .7, tint: [1, 1, 1],
     paint: paint(['wood', '#a8632f'], ['plaster', '#f3dfa6'], ['plaster', '#f6ead0'], ['stone', '#efe3c4'], '#c8202c'), pal: pal(['#d8232f', '#ffffff'], ['#fff3cf', '#1c2a6b'], ['#1f49c4', '#ffffff'], '#ffd52e') },
