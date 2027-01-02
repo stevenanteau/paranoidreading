@@ -63,6 +63,14 @@ const ROOM = {
 const STEP = { autopsy: [1200, .13, .05], bayou: [2900, .09, .1], alley: [1100, .12, .05], library: [1500, .1, .035], dungeon: [700, .16, .06], archive: [1900, .07, .03], study: [420, .1, .07], gallery: [420, .09, .07], bunker: [420, .1, .07], backroom: [900, .11, .05], parlour: [1750, .11, .06], boxcar: [2600, .12, .09], rooftop: [2600, .1, .09], pharmacy: [2100, .08, .03], dig: [1700, .1, .1], graveyard: [1750, .11, .06], backyard: [3000, .05, .09], screens: [1250, .1, .045] };
 /* evens the rooms out, measured */
 const LEVEL = { bayou: 1.2, alley: 1.2, boxcar: 1.1, rooftop: .5, bunker: 1.1, archive: .65, library: .7, dungeon: 1.5, backroom: 1.5, pharmacy: 1.1, study: 1.1, gallery: 1.2, parlour: .9, dig: 3.4, graveyard: .9, backyard: 2.6 };
+/* a short tune for the jukebox, in front of whatever the room is doing: [bass, chord] four times over, a scale, a beat, where the chords fall, and beats to the bar */
+let tail = 0, song = null;
+function tune(C, scale, b, hits, beats, lead = 'triangle') {
+  const hz = m => 440 * 2 ** ((m - 69) / 12), to = gain(.0001, master); song?.gain.setTargetAtTime(0, now(), .1); song = to; to.gain.setTargetAtTime(1, now(), .1); let t = .15, at = scale.length >> 1; clearTimeout(tail); quiet = .12; if (bus) bus.gain.setTargetAtTime((LEVEL[look] || 1) * quiet, now(), .3);
+  const bars = Math.round(21 / (b * beats)); for (let n = 0; n < bars; n++) { const [root, K] = C[n % 4]; for (const q of hits) K.forEach((m, i) => ping('triangle', hz(m), .028, .01, b * 1.1, { to, at: t + q * b + i * .006, pan: -.2, wet: 0 })); for (let q = 0; q < beats; q++) { ping('sine', hz(root + [0, 7, 12, 7][q % 4]), .14, .01, b * .9, { to, at: t + q * b, pan: 0, wet: 0 }); burst('highpass', 6000, .7, q % 2 ? .035 : .018, .002, .05, { to, at: t + q * b, pan: .2, wet: 0 }); }
+    for (let q = 0; q < beats; q += Math.random() > .6 ? 1 : .5) if (Math.random() > .3) { at = Math.max(0, Math.min(scale.length - 1, at + Math.round(rand(-1.6, 1.6)))); ping(lead, hz(scale[at]), lead === 'sawtooth' ? .018 : .05, .015, b * 1.1, { to, at: t + q * b, pan: .15, wet: 0 }); } t += b * beats; }
+  tail = setTimeout(() => { quiet = 1; if (bus) bus.gain.setTargetAtTime(LEVEL[look] || 1, now(), .8); to.disconnect(); }, (t + 1.5) * 1000);
+}
 const CUE = {
   page() { burst('highpass', 2200, .6, .14, .02, .16, { slide: 5200, pan: 0, wet: .2 }); burst('bandpass', 900, 1, .1, .002, .05, { pan: 0 }); },
   flip() { burst('highpass', 1800, .6, .11, .05, .14, { slide: 4200, pan: 0, wet: .2 }); },
@@ -73,6 +81,13 @@ const CUE = {
   train() { for (const t of [0, 1.5, 2.1]) for (const f of [311, 370, 466, 554]) ping('sawtooth', f, .03, .08, t === 1.5 ? .35 : 1.3, { at: t, wet: 1, pan: -.4 }); for (let i = 0; i < 26; i++) { const t = 3 + i * .72, v = Math.sin(Math.min(1, i / 25) * Math.PI); for (const d of [0, .13]) burst('lowpass', 210, 1, .05 + .5 * v, .002, .12, { at: t + d, pan: -.6 + i / 21, wet: .4, kind: 'brown' }); } },
   coin() { ping('square', 1175, .03, .002, .07, { pan: 0, wet: .3 }); ping('square', 1480, .03, .002, .4, { at: .07, pan: 0, wet: .4 }); },
   star() { [523, 659, 784, 1047, 880, 1319].forEach((f, i) => { ping('triangle', f, .1, .004, .5, { at: .25 + i * .11, pan: 0, wet: .6 }); ping('square', f / 2, .015, .004, .3, { at: .25 + i * .11, pan: 0, wet: .3 }); }); },
+  grind() { const g = { to: master, pan: -.1, wet: .1 }; burst('bandpass', 1500, 1.2, .16, .05, 1.7, g); burst('bandpass', 420, 3, .2, .05, 1.7, { ...g, kind: 'brown' }); ping('sawtooth', 138, .018, .05, 1.7, { ...g, slide: 150 }); },
+  brew() { const g = { to: master, pan: -.1, wet: .1 }; for (let i = 0; i < 46; i++) ping('sine', 96 + Math.random() * 5, .05, .02, .12, { ...g, at: .1 + i * .1 }); burst('bandpass', 2600, 1, .03, .8, 5, { ...g, at: .6 }); for (let i = 0; i < 18; i++) ping('sine', rand(700, 1300), .012, .004, .05, { ...g, at: 1.6 + i * .2 + Math.random() * .1 }); },
+  steam() { burst('highpass', 2300, .7, .13, .08, 2.4, { to: master, pan: .1, slide: 4200, wet: .15 }); burst('bandpass', 900, 4, .06, .4, 1.8, { to: master, pan: .1, slide: 1500, wet: .1 }); },
+  bowl() { for (const [f, v, d] of [[196, .16, 8], [196.9, .1, 8], [541, .07, 6], [1046, .03, 4], [1712, .012, 2.4]]) ping('sine', f, v, .03, d, { to: master, pan: .2, wet: .9 }); },
+  juke0() { tune([[45, [60, 64, 67, 71]], [38, [60, 65, 69, 72]], [43, [59, 65, 69, 74]], [48, [59, 64, 67, 71]]], [69, 71, 72, 76, 79], .46, [0, 1.5, 2, 3.5], 4); },
+  juke1() { tune([[48, [55, 59, 64, 67]], [45, [57, 60, 64, 67]], [50, [57, 60, 65, 69]], [43, [55, 59, 65, 69]]], [67, 71, 72, 74, 76, 79], .4, [1, 2], 3); },
+  juke2() { tune([[41, [57, 60, 64, 67]], [43, [59, 62, 64, 67]], [40, [55, 59, 62, 67]], [45, [57, 60, 64, 67]]], [72, 74, 76, 79, 81, 84], .29, [0, .5, 1.5, 2.5, 3], 4, 'sawtooth'); },
   key() { [2637, 3136, 3951, 3520].forEach((f, i) => ping('sine', f, .08, .001, .55, { at: i * .07, pan: 0, wet: .7 })); }
 };
 function begin() {

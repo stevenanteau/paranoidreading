@@ -1,6 +1,7 @@
 /* The three rooms. walk.js decides where every shelf, sign and book goes; this file decides what they are made of.
    To add a room, add an entry to ROOMS. `paint` maps the plain colours used in walk.js to [texture, colour]. */
 import * as T from './three.module.min.js';
+import { lampPool, still as settle } from './thrift.js';
 import { DEN_LOOKS, DOOR, ICON, denSets } from './dens.js';
 import { furnish, pitOf } from './hall.js';
 import { curioSet } from './curios.js';
@@ -48,7 +49,8 @@ export function makeRooms({ scene, root, boxes, annex, signs, pins, solid, rende
   const sky = new T.HemisphereLight(0xffffff, 0x333333, 1), sun = new T.DirectionalLight(0xffffff, 1); sun.position.set(.4, 1, .7); root.add(sky, sun);
   const unit = new T.BoxGeometry(1, 1, 1), plane = new T.PlaneGeometry(1, 1), M = new T.Matrix4(), Q = new T.Quaternion(), V = new T.Vector3(), S = new T.Vector3();
   let R, ticks = [], trash = [], now = 0;
-  const keep = x => (trash.push(x), x);
+  const keep = x => (trash.push(x), x), lights = lampPool(root, G.lite ? 6 : 10), calm = settle([real, mirror], keep);
+  const empty = () => { calm.clear(); lights.clear(); for (const g of [real, mirror]) { g.traverse(o => o.isInstancedMesh && o.dispose()); g.clear(); } for (const x of trash) x.dispose?.(); trash = []; ticks = []; solid.length = baseSolid; };
   const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647);
 
   /* ---------- tiling textures, all grey so the colour comes from `paint` ---------- */
@@ -99,7 +101,7 @@ export function makeRooms({ scene, root, boxes, annex, signs, pins, solid, rende
   const basic = (color, o = {}) => keep(new T.MeshBasicMaterial({ color, ...o }));
   const glow = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.4)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })();
   const halo = (x, y, z, w, h, color, opacity = 1) => { const s = new T.Sprite(keep(new T.SpriteMaterial({ map: glow, color, opacity, blending: T.AdditiveBlending, depthWrite: false, fog: true }))); s.position.set(x, y, z); s.scale.set(w, h, 1); real.add(s); return s; };
-  const lamp = (x, y, z, color, power, reach) => { const l = new T.PointLight(color, power, reach, 1.6); l.position.set(x, y, z); real.add(l); return l; };
+  const lamp = (x, y, z, color, power, reach) => { const l = new T.PointLight(color, power, reach, 1.6); l.position.set(x, y, z); real.add(l); return lights.hang(l); };
   const add = (geo, mat, x, y, z, both) => { const m = new T.Mesh(keep(geo), mat); m.position.set(x, y, z); real.add(m); if (both) { const n = m.clone(); mirror.add(n); m.twin = n; } return m; };
 
   /* ---------- lettering ---------- */
@@ -241,12 +243,12 @@ export function makeRooms({ scene, root, boxes, annex, signs, pins, solid, rende
   const air = () => { scene.background.set(R.fog); scene.fog.color.set(R.fog); scene.fog.near = R.near; scene.fog.far = R.far; };
   function dress(id) {
     const N = LOOKS[id];
-    for (const g of [real, mirror]) { g.traverse(o => o.isInstancedMesh && o.dispose()); g.clear(); } for (const x of trash) x.dispose?.(); trash = []; solid.length = baseSolid;
+    empty();
     R = N; ticks = []; ticks.eye = new T.Vector3();
     air(); sky.color.set(R.sky[0]); sky.groundColor.set(R.sky[1]); sky.intensity = R.sky[2]; sun.intensity = R.sun;
     pile(boxes.filter(b => !((id === 'dungeon' || R.open) && b[6] === '#151515') && !(R.open && b[6] === '#0b0b0b')).map(b => { if (R.wallH && (b[6] === '#1b1b1b' || b[6] === '#202020')) b = [b[0], R.wallH / 2, b[2], b[3], R.wallH, b[5], b[6]]; const p = R.paint[b[6]] || ['plain', b[6]]; return [...b.slice(0, 6), ...p]; }));
     pile(annex.map(b => [...b.slice(0, 6), ...(R.paint[b[6]] || ['plain', b[6]])]), false);
-    drawSigns(); if (pins.length) strings(); const set = { renderer, scene, sky, sun, G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, flame, ticks, solid, unit, plane, rnd }; (DECOR[id] || (id === 'bunker' ? { bunker: () => vaultSet(set) } : id === 'autopsy' ? { autopsy: () => autopsySet(set) } : id === 'boxcar' ? { boxcar: () => yardSet(set) } : id === 'backyard' ? { backyard: () => lawnSet(set) } : id === 'gallery' ? { gallery: () => storeSet(set) } : id in FLOOR_LOOKS ? floorSets({ G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, ticks, solid, unit, plane, rnd }) : sets())[id])(); if (G.curios) curioSet({ G, real, mirror, pile, basic, keep, ticks, unit, plane, wrap, tint: R === ROOMS.dungeon ? '#d8c6b4' : '#ffffff' }); if (id in ROOMS) furnish({ G, real, mirror, pile, basic, keep, halo, lamp, add, flame, ticks, solid }, id, G.hall, true); if (G.hall) { turinSet(set); librarian(set, id); marxShelf(set, id, G.hall); bookClub(set, id, G.hall); } return R;
+    drawSigns(); if (pins.length) strings(); const set = { renderer, scene, sky, sun, G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, flame, ticks, solid, unit, plane, rnd }; (DECOR[id] || (id === 'bunker' ? { bunker: () => vaultSet(set) } : id === 'autopsy' ? { autopsy: () => autopsySet(set) } : id === 'boxcar' ? { boxcar: () => yardSet(set) } : id === 'backyard' ? { backyard: () => lawnSet(set) } : id === 'gallery' ? { gallery: () => storeSet(set) } : id in FLOOR_LOOKS ? floorSets({ G, real, mirror, pile, basic, keep, halo, lamp, add, floor, motes, ticks, solid, unit, plane, rnd }) : sets())[id])(); if (G.curios) curioSet({ G, real, mirror, pile, basic, keep, ticks, unit, plane, wrap, tint: R === ROOMS.dungeon ? '#d8c6b4' : '#ffffff' }); if (id in ROOMS) furnish({ G, real, mirror, pile, basic, keep, halo, lamp, add, flame, ticks, solid }, id, G.hall, true); if (G.hall) { turinSet(set); librarian(set, id); marxShelf(set, id, G.hall); bookClub(set, id, G.hall); } lights.ready(); calm.start(); return R;
   }
-  return { dress, air, tick(t, eye, still) { const dt = Math.min(.1, (t - now) / 1000); now = t; ticks.eye?.copy(eye); for (const f of ticks) f(still ? 1000 : t, still ? 0 : dt); }, get room() { return R; } };
+  return { dress, air, tick(t, eye, still) { const dt = Math.min(.1, (t - now) / 1000); now = t; ticks.eye?.copy(eye); for (const f of ticks) f(still ? 1000 : t, still ? 0 : dt); lights.tick(eye, still ? 1 : dt); calm.tick(); }, empty, saved: () => calm.saved, get room() { return R; } };
 }

@@ -92,7 +92,7 @@ def casefile(e, k):
     st = Image.new('RGBA', (int(w) + px(14), px(24)), (0, 0, 0, 0)); q = ImageDraw.Draw(st); q.rectangle((px(1), px(1), st.width - px(2), px(22)), outline=red + (235,), width=max(1, px(2))); q.text((px(7), px(6)), g, font=f, fill=red + (235,))
     st = st.rotate(7, expand=True, resample=Image.BICUBIC); im.paste(st, (px(85) - st.width // 2, px(205) - st.height // 2), st); return im
 
-for f in glob.glob(P('walk/atlas-*.webp')) + glob.glob(P('walk/large-*.webp')) + glob.glob(P('walk/gallery-*.webp')): os.remove(f)
+for f in glob.glob(P('walk/atlas-*.webp')) + glob.glob(P('walk/small-*.webp')) + glob.glob(P('walk/large-*.webp')) + glob.glob(P('walk/gallery-*.webp')): os.remove(f)
 MINE = json.load(open(P('walk/pagebound.json'))) if os.path.exists(P('walk/pagebound.json')) else []
 # Steven wants no self help anywhere in the library, no matter what. Pagebound's labels catch most of it, the words below catch titles
 # it has not labelled, and a book with no labels fetched yet waits until the next night.
@@ -109,10 +109,12 @@ cat_by = {(short(e['t']), last(e.get('by'))): e for e in cat['entries'] if e['x'
 
 out, sections, sheet, n, used, hi = [], [], None, 0, 0, []
 index = {}
+def save_sheet(k):                                                 # a sheet, and a small copy that loads first
+    sheet.save(P(f'walk/atlas-{k}.webp'), quality=84, method=6); sheet.resize((512, 512), Image.LANCZOS).save(P(f'walk/small-{k}.webp'), quality=72, method=6)
 def shelf(row, src, e, folder=False):                              # adds one book to the shelf sheets
     global sheet, n, used
     if n % (COLS * ROWS) == 0:
-        if sheet: sheet.save(P(f'walk/atlas-{n // 96 - 1}.webp'), quality=84, method=6)
+        if sheet: save_sheet(n // 96 - 1)
         sheet = Image.new('RGB', (SIZE, SIZE), (12, 12, 12))
     if src:
         im = Image.open(src).convert('RGB'); r = max(.5, min(1.0, im.width / im.height))
@@ -262,7 +264,7 @@ for x in ew['sections']:
 room.update(topics=tops, items=items, n=len(items), unit='sources, shelved by theme', sections=[dict(id=x['id'], t=x['t'], d=x['d']) for x in ew['sections']], videos=[dict(id=v['id'], t=v['t'], d=v['d'], s=v['s'], src=[where_is[i] for i in v['src'] if i in where_is], also=len(v.get('also', []))) for v in ew['videos']])
 print('picks', len(top), 'lone', len(lone), '| videos', len(art), '| dossier', len(DOS), 'loose', len(left), 'articles', len(papers))
 
-sheet.save(P(f'walk/atlas-{(n - 1) // 96}.webp'), quality=84, method=6)
+save_sheet((n - 1) // 96)
 
 # ---------- large covers, 20 to a sheet ----------
 LW, LH = 400, 600

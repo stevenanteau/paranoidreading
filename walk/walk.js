@@ -26,8 +26,10 @@ import { CORNER } from './corner.js';
 import { GUM } from './gumshoe.js';
 import { PILLS } from './pills.js';
 import { RIDERS } from './riders.js';
+import { BREW } from './brew.js';
 import { TURIN, turinBlock } from './turin.js';
-const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN, screens: STATION, dig: WING, graveyard: WING, parlour: WING, backroom: WING, pharmacy: WING, rooftop: WING }, SHOWN = { autopsy: AUTOPSY, boxcar: YARD, backyard: LAWN, screens: station, dig: JERRY, graveyard: GHOST, parlour: CORNER, backroom: GUM, pharmacy: PILLS, rooftop: RIDERS };      // rooms with a size and a set of their own
+const SIZED = { autopsy: STUDIO, boxcar: RAILS, backyard: GARDEN, screens: STATION, dig: WING, graveyard: WING, parlour: WING, backroom: WING, pharmacy: WING, rooftop: WING, study: WING }, SHOWN = { autopsy: AUTOPSY, boxcar: YARD, backyard: LAWN, screens: station, dig: JERRY, graveyard: GHOST, parlour: CORNER, backroom: GUM, pharmacy: PILLS, rooftop: RIDERS, study: BREW };      // rooms with a size and a set of their own
+import { coverSheets } from './thrift.js';
 import { ROOMS, LOOKS, makeRooms, loadLettering } from './rooms.js';
 
 const $ = id => document.getElementById(id);
@@ -248,7 +250,7 @@ const coverMat = tex => new T.ShaderMaterial({
       gl_FragColor = vec4(mix(c, fogC, smoothstep(fogN, fogF, vD)), 1.);
       #include <colorspace_fragment>
     }` });
-const atlases = [], PAGES = []; slots.forEach((s, i) => s.id = i);
+const atlases = []; slots.forEach((s, i) => s.id = i);
 for (const fl of FLOORS) { const root = fl.root = new T.Group(), real = new T.Group(), mirror = new T.Group(); mirror.scale.y = -1; root.add(real, mirror); root.visible = fl === F; scene.add(root);
 for (let a = 0; a * PER < B.length; a++) {
   const mine = fl.slots.filter(s => Math.floor(s.i / PER) === a); if (!mine.length) continue;
@@ -269,7 +271,7 @@ const w = fl.walls = new T.InstancedMesh(unit, new T.MeshBasicMaterial(), Math.m
 function place(s, gone) { s.mesh.setMatrixAt(s.k, M.compose(V.set(s.x, s.y, s.z), Q.setFromEuler(E.set(0, s.ry, s.rz || 0)), gone ? S.set(0, 0, 0) : S.set(s.w, s.h, s.d))); s.mesh.instanceMatrix.needsUpdate = true; }
 
 /* ---------- rooms ---------- */
-for (const f of FLOORS) { f.planSolid = f.solid.length; f.rooms = makeRooms({ scene, root: f.root, boxes: f.boxes, annex: f.annex, signs: f.signs, pins: f.pins, solid: f.solid, renderer, G: { slots: f.slots, paper: i => B[i]?.ap, WX: f.WX, NORTH: f.NORTH, SOUTH, CEIL: f.CEIL, NAVE: f.NAVE, LEN, ROWS: f.ROWS, rowZ: f.rowZ, ROWGAP: f.ROWGAP, hall: f.hall, den: !!f.den, curios: f.no === 0, ST, west: f.west, doors: f.doors, art: f.art, sections: f.den?.sections, core: f.core } }); }
+for (const f of FLOORS) { f.planSolid = f.solid.length; f.rooms = makeRooms({ scene, root: f.root, boxes: f.boxes, annex: f.annex, signs: f.signs, pins: f.pins, solid: f.solid, renderer, G: { slots: f.slots, paper: i => B[i]?.ap, WX: f.WX, NORTH: f.NORTH, SOUTH, CEIL: f.CEIL, NAVE: f.NAVE, LEN, ROWS: f.ROWS, rowZ: f.rowZ, ROWGAP: f.ROWGAP, hall: f.hall, den: !!f.den, curios: f.no === 0, ST, west: f.west, doors: f.doors, art: f.art, sections: f.den?.sections, core: f.core, lite } }); }
 const lookOf = f => f.den ? f.den.look : f.no && lookFor(f.title) || roomId;
 function dressed(f) { const id = lookOf(f), R = LOOKS[id]; if (f.look !== id) { f.look = id; f.rooms.dress(id); } else f.rooms.air(); for (const m of f.meshes) { const u = m.material.uniforms; u.fogN.value = R.near; u.fogF.value = R.far; u.tint.value.set(...R.tint); } }
 let roomId = 'library'; try { const k = localStorage.getItem('pr-walk-room'); if (ROOMS[k]) roomId = k; } catch (e) {}
@@ -286,10 +288,12 @@ $('room').onchange = async e => { shut(); await setRoom(e.target.value); if (!cl
 $('floor').innerHTML = `<optgroup label="Floors">${FLOORS.slice(0, TOP + 1).map(f => `<option value="${f.no}">${f.no ? `Floor ${f.no}, ${f.title}` : 'Ground floor, the library'}</option>`).join('')}</optgroup><optgroup label="Rooms">${FLOORS.filter(f => f.den?.kind).map(f => `<option value="${f.no}">${esc(f.title)}</option>`).join('')}</optgroup><optgroup label="List rooms">${FLOORS.filter(f => f.den && !f.den.kind).map(f => `<option value="${f.no}">${esc(f.title)}</option>`).join('')}</optgroup>`; $('floor').value = 0;
 $('floor').onchange = e => { const n = +e.target.value; e.target.value = F.no; if (held) putBack(); shut(); canvas.focus(); climb(n, () => FLOORS[n].den ? 0 : walkTo(0, 5.2, 0, .03)); };
 $('bHome').onclick = () => { canvas.focus(); travel(0); };
+/* the last few rooms stay as you left them, older ones are cleared away and built again when you come back */
+let kept = [];
 /* swap floors. This only happens inside the stairwell, behind a fade, or from a jump. */
 function setFloor(n) {
-  F.root.visible = false; F = FLOORS[n]; cam.far = F.WX > 10 ? 125 : 60; cam.updateProjectionMatrix(); dressed(F); F.root.visible = true; hover(null); $('floor').value = n; Sound.room(lookOf(F)); gate = null; $('bHome').hidden = n === 0; $('look').hidden = lookOf(F) !== roomId; where(); sizeMap();
-  tell(!n ? 'The library. Rooms open off the ends of the aisles, and two more either side of the stairs.' : F.den?.kind === 'gallery' ? 'Paranoid Video. The YouTube section is the back wall and the left wall: click a tape to watch it. The films in the racks can be picked up too.' : F.den?.kind === 'picks' ? `${F.title}: Steven\u2019s ${F.den.n} top picks. The records can be clicked too. The door behind you leads back to the library.` : F.den ? F.den.kind === 'gladio' ? `${F.title}: ${F.den.ap} academic papers, then the press and the Gladio dossier. ${night() ? 'It is after eight, so the readers have gone home. Somebody is still working.' : 'A navy band marks a paper.'} The door behind you leads back to the library.` : `${F.title}: ${F.den.n} titles. The door behind you leads back to the library.` : `Floor ${n}: the books Steven read in ${F.title}. To go back, take the stairs down behind you or press G.`);
+  F.root.visible = false; F = FLOORS[n]; if (n) { kept = [F, ...kept.filter(f => f !== F)]; for (const f of kept.splice(lite ? 1 : 3)) { f.rooms.empty(); f.look = null; } } cam.far = F.WX > 10 ? 125 : 60; cam.updateProjectionMatrix(); dressed(F); F.root.visible = true; hover(null); $('floor').value = n; Sound.room(lookOf(F)); gate = null; $('bHome').hidden = n === 0; $('look').hidden = lookOf(F) !== roomId; where(); sizeMap();
+  tell(!n ? 'The library. Rooms open off the ends of the aisles, and two more either side of the stairs.' : F.den?.kind === 'gallery' ? 'Paranoid Video. The YouTube section is the back wall and the left wall: click a tape to watch it. The films in the racks can be picked up too.' : F.den?.kind === 'picks' ? `${F.title}: Steven\u2019s ${F.den.n} top picks. Coffee is through the left arch and yoga is through the right one. The records can be clicked too. The door behind you leads back to the library.` : F.den ? F.den.kind === 'gladio' ? `${F.title}: ${F.den.ap} academic papers, then the press and the Gladio dossier. ${night() ? 'It is after eight, so the readers have gone home. Somebody is still working.' : 'A navy band marks a paper.'} The door behind you leads back to the library.` : `${F.title}: ${F.den.n} titles. The door behind you leads back to the library.` : `Floor ${n}: the books Steven read in ${F.title}. To go back, take the stairs down behind you or press G.`);
 }
 /* the locked door. Its key is pinned to the red string board by the entrance. */
 let hasKey = false; try { hasKey = localStorage.getItem('pr-walk-key') === '1'; } catch (e) {}
@@ -310,8 +314,7 @@ async function travel(n, then, pass) {
 $('rooms').onclick = e => { const b = e.target.closest('button'); if (b) setRoom(b.dataset.r); };
 
 /* ---------- load covers ---------- */
-let done = 0;
-const pages = Math.ceil(B.length / PER), ready = [...Array(pages).keys()].map(a => new T.TextureLoader().loadAsync(`atlas-${a}.webp`).then(t => { if (lite) { const c = document.createElement('canvas'); c.width = c.height = SIZE / 2; c.getContext('2d').drawImage(t.image, 0, 0, SIZE / 2, SIZE / 2); t.image = c; } t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); PAGES[a] = t; for (const m of atlases) if (m.page === a) { m.material.uniforms.map.value = t; m.material.uniforms.on.value = 1; m.tex = t; } }).catch(() => {}).finally(() => { done++; $('load').textContent = done < pages ? `Shelving covers, ${Math.round(done / pages * 100)}%` : `${B.length.toLocaleString()} titles in ${FLOORS.length} rooms`; }));
+const COVERS = coverSheets({ count: Math.ceil(B.length / PER), meshes: atlases, floor: () => F, eye: () => me, size: SIZE, lite, renderer, said: k => { $('load').textContent = k < 1 ? `Shelving covers, ${Math.round(k * 100)}%` : `${B.length.toLocaleString()} titles in ${FLOORS.length} rooms`; } });
 
 /* ---------- moving about ---------- */
 const me = { x: 0, z: 6.6, yaw: 0, pitch: .03 }, vel = { f: 0, s: 0, t: 0 }, keys = new Set();
@@ -424,7 +427,7 @@ const his = b => b.sc != null ? b : b.his || null;
 function opening(rv, max) { const P = rv.split(/\n+/).map(x => x.trim()).filter(x => x && !/^(EDIT|July \d|I had 4\.5|I.d give it|4\.5 (stars|rounded)|Headline)/i.test(x)), S = (P.join(' ').match(/[^.!?]+[.!?]+["\u201d')]*|[^.!?]+$/g) || []); let out = ''; for (const x of S) { if (out && (out + x).length > max) break; out += x; if (out.length > max) break; } out = out.trim(); return out.length > max * 1.5 ? out.slice(0, max).replace(/\s+\S*$/, '') + '\u2026' : out; }
 /* the back of a book, drawn when it is picked up: summary, his words if he has read it, and what to shelve it beside */
 function backOf(slot) {
-  const b = B[slot.i], mine = his(b), line = mine?.rv ? opening(mine.rv, b.s ? 230 : 420) : '', W = 760, H = Math.round(W * slot.h / slot.w), c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const b = B[slot.i], mine = his(b), line = mine?.rv ? opening(mine.rv, b.s ? 230 : 420) : '', W = 760, H = Math.round(W * slot.h / slot.w), c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
   const [bg, fg] = dress(b), P = W * .085, T0 = W - P * 2; g.fillStyle = bg; g.fillRect(0, 0, W, H); g.textBaseline = 'top';
   const wrap = (t, w) => { const L = []; let cur = ''; for (const x of t.split(' ')) { const n = cur ? cur + ' ' + x : x; if (g.measureText(n).width <= w || !cur) cur = n; else { L.push(cur); cur = x; } } L.push(cur); return L; };
   const near3 = b.tg.length ? kin(slot.i) : [], tw = (T0 - 40) / 3, th = tw * 1.5, foot = P * 1.5 + (near3.length ? th + 62 : 0), room = H - P - foot;
@@ -432,9 +435,9 @@ function backOf(slot) {
     g.fillStyle = fg; para(b.t, 900, 58, 10); para([by(b), yr(b)].filter(Boolean).join(', '), 600, 29, 26); if (ink) { g.fillRect(P, y - 12 * s, T0, 4); } y += 14 * s; if (b.s) para(b.s, 500, line ? 38 : 44, 22); if (line) { para('\u201c' + line + '\u201d', 720, 35, 8); } if (mine) para(`Steven, ${mine.sc} out of 5`, 500, 28, 12); else if (b.note) para(b.note, 500, 29, 14); return y; };
   let s = 1.12; while (s > .4 && lay(s) > room) s -= .03; lay(s, true);
   if (near3.length) { const y = H - foot + 8; g.fillStyle = fg; g.font = '700 28px "Inter Tight",Helvetica,Arial,sans-serif'; g.fillText('Shelve it beside', P, y);
-    near3.forEach((j, n) => { const o = B[j], q = j % PER, img = PAGES[Math.floor(j / PER)]?.image; if (!img) return; const z = Math.min(tw / o.w, th / o.h), w = o.w * z, h = o.h * z; g.drawImage(img, q % ACOL * CW, Math.floor(q / ACOL) * CH, o.w, o.h, P + n * (tw + 20), y + 44 + th - h, w, h); }); }
+    near3.forEach((j, n) => { const o = B[j], q = j % PER, a = Math.floor(j / PER), z = Math.min(tw / o.w, th / o.h), w = o.w * z, h = o.h * z, paint = img => { if (!img) return; const f = img.width / SIZE; g.drawImage(img, q % ACOL * CW * f, Math.floor(q / ACOL) * CH * f, o.w * f, o.h * f, P + n * (tw + 20), y + 44 + th - h, w, h); }; paint(COVERS.image(a)); COVERS.full(a).then(x => { if (x && t.live !== false) { paint(x.image); t.needsUpdate = true; } }); }); }
   g.fillStyle = fg; g.font = '900 25px "Inter Tight",Helvetica,Arial,sans-serif'; g.fillText('Paranoid Reading', P, H - P * .95); g.textAlign = 'right'; g.font = '600 23px "Inter Tight",Helvetica,Arial,sans-serif'; g.fillText(b.sec.label, W - P, H - P * .92);
-  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+  t.needsUpdate = true; return t;
 }
 /* turning it. 'auto' spins by itself and lingers on each face, 'rest' settles on one, 'free' follows a throw of the hand */
 const HM = new T.Matrix4(), SP = new T.Quaternion();
@@ -448,8 +451,8 @@ function turnHand(dt) {
   else if (!drag) { const a = Math.exp(-dt * 1.9); held.ry += held.vy * dt; held.rx = Math.max(-1.3, Math.min(1.3, held.rx + held.vx * dt)); held.vy *= a; held.vx *= a; }
 }
 /* swap in the large cover once it arrives */
-function sharpen(slot, m) { const b = B[slot.i]; if (!b.big) return; const [sheet, q, w, h] = b.big; new T.TextureLoader().load(`large-${sheet}.webp`, t => { if (handMesh !== m) { t.dispose(); return; } t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; m.bigTex = t; const u = m.front.material.uniforms; u.rect.value.set((q % 5 * 400 + 1) / 2000, 1 - (Math.floor(q / 5) * 600 + h - 1) / 2400, (w - 2) / 2000, (h - 2) / 2400); u.map.value = t; u.on.value = 1; }); }
-function dropHand() { if (!handMesh) return; handMesh.bigTex?.dispose(); for (const t of handMesh.own) t.dispose(); for (const m of handMesh.children) for (const x of [m.material].flat()) x.dispose(); scene.remove(handMesh); handMesh = null; }
+function sharpen(slot, m) { const b = B[slot.i], a = Math.floor(slot.i / PER); COVERS.pin(a); COVERS.full(a).then(t => { if (t && handMesh === m && !m.bigTex) { m.front.material.uniforms.map.value = t; m.front.material.uniforms.on.value = 1; } }); if (!b.big) return; const [sheet, q, w, h] = b.big; new T.TextureLoader().load(`large-${sheet}.webp`, t => { if (handMesh !== m) { t.dispose(); return; } t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; m.bigTex = t; const u = m.front.material.uniforms; u.rect.value.set((q % 5 * 400 + 1) / 2000, 1 - (Math.floor(q / 5) * 600 + h - 1) / 2400, (w - 2) / 2000, (h - 2) / 2400); u.map.value = t; u.on.value = 1; }); }
+function dropHand() { if (!handMesh) return; handMesh.bigTex?.dispose(); for (const t of handMesh.own) { t.live = false; t.dispose(); } COVERS.pin(-1); for (const m of handMesh.children) for (const x of [m.material].flat()) x.dispose(); scene.remove(handMesh); handMesh = null; }
 let told = false;
 function take(slot, quiet) {
   if (held) { place(held.slot); dropHand(); }
@@ -650,9 +653,9 @@ addEventListener('keyup', e => lift(code(e))); addEventListener('blur', () => { 
 /* ---------- sitting, the radio, links, the case and the surprises ---------- */
 const X = extras({ $, esc, me, FLOORS, B, Sound, tell, keep, canvas, by, shut, unlock, relock, walkTo, clear, free, travel, mood, level, lookFor, DESK, TEXTS, readCount: () => TEXTS.filter(x => read.includes(x.t)).length, pile: () => pile, get F() { return F; },
   hold: i => take(F.order.find(s => s.i === i) || slotOf[i]), still() { path = null; vel.f = vel.s = vel.t = 0; keys.clear(); lamp(); }, blink() { if (still) return; $('fade').classList.add('on'); setTimeout(() => $('fade').classList.remove('on'), 90); } });
-const SB = stringBoard({ $, esc, B, by, tell, Sound, canvas, cell: DB.cell, fold, hay, pages: a => ready[a].then(() => PAGES[a]?.image), pile: () => pile, root: FLOORS[0].root, solid: FLOORS[0].solid, spot: e => FLOORS[0].show.push(e), sign: [-2.2, 1.9, .32], wall: [9.72, 1.95, 3.9],
+const SB = stringBoard({ $, esc, B, by, tell, Sound, canvas, cell: DB.cell, fold, hay, pages: a => COVERS.full(a).then(t => t?.image || COVERS.image(a)), pile: () => pile, root: FLOORS[0].root, solid: FLOORS[0].solid, spot: e => FLOORS[0].show.push(e), sign: [-2.2, 1.9, .32], wall: [9.72, 1.95, 3.9],
   before() { if (held) putBack(); shut(); unlock(); path = null; vel.f = vel.s = vel.t = 0; keys.clear(); lamp(); }, after() { relock(); }, visit: i => visit(i, true) });
-Promise.all(ready).then(() => SB.refresh()); $('bBoard').onclick = () => SB.show();
+COVERS.ready.then(() => SB.refresh()); $('bBoard').onclick = () => SB.show();
 $('bSit').onclick = () => X.sit(); $('bRadio').onclick = () => X.radio(); $('bCase').onclick = () => X.dossier(); $('bLink').onclick = () => { const u = X.link(); shut(); canvas.focus(); X.copy(u); };
 
 /* ---------- floor plan ---------- */
@@ -679,11 +682,11 @@ function frame(now) {
   const v = path ? 3 : Math.hypot(vel.f, vel.s); const stride = Math.floor(bob / 3.1); bob += v * dt * 2.1; if (open && v > .6 && Math.floor(bob / 3.1) !== stride) Sound.step(); { const g = keyGroup.getObjectByName('glint'); g.scale.setScalar(.5 + .2 * Math.sin(now * .004)); }
   X.tick(now, open); pace(now, dt); cam.position.set(me.x, (X.sat ? (X.sat.floor ? .95 : 1.2) + (X.sat.y ?? rise()) : 1.62 + rise()) + (still ? 0 : Math.sin(bob * 2) * .008 * Math.min(1, v)), me.z); cam.rotation.set(me.pitch, me.yaw + (open || still ? 0 : Math.sin(now / 5200) * .09), F.den?.look === 'boxcar' && me.x < -10.3 && Math.abs(me.z + 23.1) < 2.2 && !still ? Math.sin(now * .0021) * .006 + Math.sin(now * .011) * .0015 : 0); cam.updateMatrixWorld();
   moveHand(dt); if (open) person(now, dt, v);
-  F.rooms.tick(now, cam.position, still);
+  F.rooms.tick(now, cam.position, still); COVERS.tick(now);
   if (now - lastAim > 80 && open) { lastAim = now; if (mode === 'lock') last = [innerWidth / 2, innerHeight / 2]; if (!drag?.far && !held && !path && last) { const a = reach(...last); hover(a?.slot && a.d < 7 ? a.slot : null); if (!hot) { const key = onKey(), d = key ? 'key' : artAt(...last, a?.d) || doorAt(...last, a?.d); canvas.classList.toggle('book', !!d); if (d !== gate) { gate = d; say(); } } else gate = null; } drawMap(); }
   renderer.render(scene, cam); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 if (location.hash && fromHashExists()) enter();
 function fromHashExists() { if (SB.is(location.hash.slice(1))) return true; if (X.spot(location.hash.slice(1))) return true; const id = decodeURIComponent(location.hash.slice(1)).replace(/^id=/, ''); return B.some(b => b.id === id); }
-window.__walk = { X,  get F() { return F; }, get mode() { return mode; }, Sound, takeKey, toggleSound, toggleMouse, video, FLOORS, CATN, climb, jump, travel, flip, setRoom, me, slots, B, take, visit, renderer, walkTo, clear, level, exhibit: onShow, ask, text, parenti, get hand() { return held; }, spin, state: () => ({ held: held && B[held.slot.i].t, path: !!path, floor: F.no, y: rise() }) };
+window.__walk = { X, COVERS,  get F() { return F; }, get mode() { return mode; }, Sound, takeKey, toggleSound, toggleMouse, video, FLOORS, CATN, climb, jump, travel, flip, setRoom, me, slots, B, take, visit, renderer, walkTo, clear, level, exhibit: onShow, ask, text, parenti, get hand() { return held; }, spin, state: () => ({ held: held && B[held.slot.i].t, path: !!path, floor: F.no, y: rise() }) };
